@@ -11,6 +11,7 @@ const locale = z.enum(LOCALES);
  */
 export const PAGE_KEYS = [
   'founder-story',
+  'barceloneta',
   'manifesto',
   'initiative-memory',
   'initiative-network',
@@ -42,8 +43,6 @@ const pages = defineCollection({
       .optional(),
     closingTitle: z.string().optional(),
     closingText: z.string().optional(),
-    // Founder story: first-person account of the Barcelona sanction and its annulment
-    barcelonaAccount: z.array(z.string()).optional(),
     // Privacy
     controllerIntro: z.string().optional(),
     contactIntro: z.string().optional(),
