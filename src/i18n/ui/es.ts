@@ -84,7 +84,7 @@ export const es: Dict = {
     storiesEyebrow: 'Historias',
     storiesTitle: 'Relatos publicados',
     noStories:
-      'Todavía no hemos publicado ninguna historia. La primera, sobre las tierras de nuestra familia en Oujda, está en preparación: solo saldrá cuando podamos acompañarla de sus fuentes.',
+      'El primer relato familiar, sobre nuestras tierras en Oujda, está en preparación. Se publicará cuando podamos acompañarlo de sus fuentes.',
     noStoriesCta: '¿Tienes un testimonio o un documento? Comparte tu historia.',
     draftBadge: 'Borrador (solo desarrollo)',
     methodEyebrow: 'Cómo contamos cada historia',

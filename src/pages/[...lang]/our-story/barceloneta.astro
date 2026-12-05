@@ -23,6 +23,7 @@ const sources = publishedBarcelonaSources;
 const featured = sources[FEATURED_BARCELONA_SOURCE];
 const timeline = BARCELONA_TIMELINE.map((entry) => ({
   ...entry,
+  reportedOn: 'reportedBy' in entry.when ? sources[entry.when.reportedBy]?.published : undefined,
   links: entry.sources.flatMap((id) => {
     const source = sources[id];
     return source ? [{
@@ -30,7 +31,7 @@ const timeline = BARCELONA_TIMELINE.map((entry) => ({
       label: id === FEATURED_BARCELONA_SOURCE ? ui.watchOnYouTube : source.programme ?? source.publisher,
     }] : [];
   }),
-})).filter(({ links }) => links.length > 0);
+})).filter(({ links, when, reportedOn }) => links.length > 0 && (!('reportedBy' in when) || reportedOn));
 const formatDate = new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: 'long', timeZone: 'UTC' });
 const dateLabel = (iso: string) => formatDate.format(new Date(iso));
 ---
@@ -41,6 +42,11 @@ const dateLabel = (iso: string) => formatDate.format(new Date(iso));
       <div class="wrap">
         <p class="eyebrow"><a href={localePath(locale, ROUTES.story)}>{t(locale).nav.story}</a></p>
         <h1>{page.data.title}</h1>
+        <nav class="btn-row case-nav">
+          <a class="btn btn--primary" href="#timeline">{ui.readTimeline}</a>
+          {featured && <a class="btn btn--ghost" href="#interview">{ui.watchInterview}</a>}
+          <a class="btn btn--ghost" href="#support">{ui.findSupport}</a>
+        </nav>
         <div class="case-intro prose">
           <Content />
           {sources['la-vanguardia'] && (
@@ -49,11 +55,6 @@ const dateLabel = (iso: string) => formatDate.format(new Date(iso));
             </p>
           )}
         </div>
-        <nav class="btn-row">
-          <a class="btn btn--primary" href="#timeline">{ui.readTimeline}</a>
-          {featured && <a class="btn btn--ghost" href="#interview">{ui.watchInterview}</a>}
-          <a class="btn btn--ghost" href="#support">{ui.findSupport}</a>
-        </nav>
       </div>
     </header>
 
@@ -61,15 +62,17 @@ const dateLabel = (iso: string) => formatDate.format(new Date(iso));
       <div class="wrap">
         <h2 id="timeline">{ui.timeline}</h2>
         <ol class="timeline" role="list">
-          {timeline.map(({ id, when, links, related, copy }) => (
-            <li id={id} class:list={{ 'reported-event': 'reported' in when }}>
+          {timeline.map(({ id, when, links, related, copy, reportedOn }) => (
+            <li id={id} class:list={{ 'reported-event': reportedOn }}>
               <p class="event-date">
-                {'dates' in when ? (
+                {reportedOn && (
                   <>
-                    {when.reported && <span class="report-label">{ui.reported}</span>}
-                    {when.dates.map((date) => <time datetime={date}>{dateLabel(date)}</time>)}
+                    <span class="report-label">{ui.reported}</span>
+                    <time datetime={reportedOn}>{dateLabel(reportedOn)}</time>
                   </>
-                ) : (
+                )}
+                {'dates' in when && when.dates.map((date) => <time datetime={date}>{dateLabel(date)}</time>)}
+                {'year' in when && (
                   <span>{'period' in when && <>{ui.early} </>}<time datetime={when.year}>{when.year}</time></span>
                 )}
               </p>
@@ -114,9 +117,9 @@ const dateLabel = (iso: string) => formatDate.format(new Date(iso));
                 <template>
                   <iframe
                     title={featured.title}
-                    src={`https://www.youtube-nocookie.com/embed/${featured.videoId}?autoplay=1&hl=${locale}`}
+                    src={`https://www.youtube-nocookie.com/embed/${featured.videoId}?hl=${locale}`}
                     referrerpolicy="strict-origin-when-cross-origin"
-                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allow="encrypted-media; picture-in-picture; fullscreen"
                     allowfullscreen
                   ></iframe>
                 </template>
@@ -184,8 +187,10 @@ const dateLabel = (iso: string) => formatDate.format(new Date(iso));
     font-size: clamp(2.35rem, 5vw + 0.65rem, 5rem);
     overflow-wrap: anywhere;
   }
-  .case-intro {
+  .case-nav {
     margin-bottom: 1.65rem;
+  }
+  .case-intro {
     color: var(--pj-ivory-dim);
   }
   .case-intro :global(p:first-child) {
@@ -200,6 +205,9 @@ const dateLabel = (iso: string) => formatDate.format(new Date(iso));
   }
   .case .section {
     padding-block: clamp(3rem, 6vw, 5.5rem);
+  }
+  :is(#timeline, #interview, #support, .timeline > li) {
+    scroll-margin-block-start: 4.5rem;
   }
   .timeline,
   .source-links,
@@ -259,6 +267,7 @@ const dateLabel = (iso: string) => formatDate.format(new Date(iso));
   }
   .featured {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
     align-items: center;
     border: 1px solid var(--pj-line);
@@ -296,6 +305,7 @@ const dateLabel = (iso: string) => formatDate.format(new Date(iso));
   }
   .player {
     aspect-ratio: 16 / 9;
+    inline-size: 100%;
     min-height: 12.5rem;
     min-width: 0;
     background: var(--pj-black-3);
@@ -303,12 +313,16 @@ const dateLabel = (iso: string) => formatDate.format(new Date(iso));
   }
   .player-prompt {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     place-content: center;
     justify-items: center;
     gap: 0.65rem;
     min-height: 100%;
     padding: 0.8rem;
     text-align: center;
+  }
+  .player-prompt .btn {
+    max-inline-size: 100%;
   }
   .player-prompt p {
     margin: 0;

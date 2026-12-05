@@ -22,11 +22,13 @@ To help fund the project, some pages show advertising served by **Google AdSense
 
 ## Pages without ads
 
-We never load advertising on our story and the stories we publish, on the participation and registration pages, the newsletter pages, form messages, the privacy policy or this page — in any language.
+Pegasus Justice keeps Google AdSense off our story and the stories we publish, the participation and registration pages, the newsletter pages, form messages, the privacy policy or this page — in any language.
 
 ## Other services
 
 The fonts are served from our own server. The “Share on WhatsApp” button is an ordinary link: nothing is sent to WhatsApp until you click it, and from then on WhatsApp’s own policy applies.
+
+The Barceloneta interview uses [YouTube’s privacy-enhanced player](https://support.google.com/youtube/answer/171780?hl=en). Your browser connects to YouTube when you choose to load the player. YouTube handles video playback and may show non-personalised ads inside the player.
 
 ## Server logs
 

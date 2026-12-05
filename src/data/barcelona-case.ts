@@ -152,7 +152,7 @@ export const BARCELONA_SUPPORT_URL = 'https://provivienda.org/nodiscriminacion/t
 
 interface TimelineEntry {
   id: string;
-  when: { period: 'early'; year: string } | { year: string } | { dates: readonly string[]; reported?: true };
+  when: { period: 'early'; year: string } | { year: string } | { dates: readonly string[] } | { reportedBy: BarcelonaSourceId };
   sources: readonly [BarcelonaSourceId, ...BarcelonaSourceId[]];
   related?: { id: string; label: Localized };
   copy: Record<Locale, { title: string; text: string }>;
@@ -237,7 +237,7 @@ export const BARCELONA_TIMELINE: readonly TimelineEntry[] = [
   },
   {
     id: 'judicial-follow-up',
-    when: { dates: ['2026-02-15'], reported: true },
+    when: { reportedBy: 'el-pais-2026' },
     sources: ['el-pais-2026'],
     copy: {
       en: { title: 'Judicial follow-up', text: 'El País reported that a court had annulled the municipal sanction. Redouane told the newspaper that the city had failed to submit the audio recordings he had provided with his complaint. The report also says he pursued the criminal route and that it had yet to advance when the article was published.' },
