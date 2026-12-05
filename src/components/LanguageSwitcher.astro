@@ -1,0 +1,108 @@
+---
+/**
+ * English · Français · Español · العربية
+ * Each link opens the equivalent page. When a translation is missing, the link
+ * goes to that language's homepage and says so (visibly and to screen readers).
+ */
+import { LOCALES, LOCALE_LABEL, dirOf, localePath, t, type Locale } from '../i18n';
+import type { Alternates } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+  alternates?: Alternates;
+}
+const { locale, alternates } = Astro.props;
+const ui = t(locale);
+---
+
+<nav class="lang-switcher" aria-label={ui.a11y.languages}>
+  <ul>
+    {
+      LOCALES.map((l, i) => {
+        const href = alternates ? (alternates[l] ?? localePath(l, '/')) : localePath(l, '/');
+        const missing = !!alternates && !alternates[l];
+        const current = l === locale;
+        return (
+          <li>
+            {i > 0 && <span class="sep" aria-hidden="true">·</span>}
+            {current ? (
+              <span class="lang current" lang={l} dir={dirOf(l)} aria-current="true">
+                {LOCALE_LABEL[l]}
+                <span class="visually-hidden" lang={locale}> ({ui.a11y.currentLanguage})</span>
+              </span>
+            ) : (
+              <a class:list={['lang', { missing }]} href={href} hreflang={l} lang={l} dir={dirOf(l)}>
+                {LOCALE_LABEL[l]}
+                {missing && (
+                  <>
+                    <span class="home-tag" aria-hidden="true">{t(l).lang.homeShort}</span>
+                    <span class="visually-hidden" lang={locale}> — {ui.a11y.notTranslated}</span>
+                  </>
+                )}
+              </a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>
+
+<style>
+  .lang-switcher ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.1rem 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lang-switcher li {
+    display: inline-flex;
+    align-items: center;
+  }
+  .sep {
+    color: var(--pj-ivory-mute);
+    padding-inline: 0.15rem;
+  }
+  .lang {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    min-height: 2.25rem;
+    align-items: center;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--pj-ivory-dim);
+    font-family: var(--font-body);
+  }
+  .lang[lang='ar'] {
+    font-family: var(--font-ar-body);
+    font-size: 1rem;
+  }
+  a.lang:hover {
+    color: var(--pj-ivory);
+    background: rgb(243 239 232 / 0.08);
+  }
+  .current {
+    color: var(--pj-ivory);
+    box-shadow: inset 0 0 0 1px var(--pj-ember);
+  }
+  .missing {
+    color: var(--pj-ivory-mute);
+  }
+  .home-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.05rem 0.35rem;
+    border: 1px dashed currentColor;
+    border-radius: 3px;
+  }
+</style>

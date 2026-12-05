@@ -1,0 +1,26 @@
+---
+import InitiativeLayout from '../../../layouts/InitiativeLayout.astro';
+import { DEFAULT_LOCALE, LOCALES, type Locale } from '../../../i18n';
+import { getInitiatives, type PageEntry } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const locale of LOCALES) {
+    for (const entry of await getInitiatives(locale)) {
+      paths.push({
+        params: { lang: locale === DEFAULT_LOCALE ? undefined : locale, slug: entry.data.urlSlug! },
+        props: { locale, entry },
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  locale: Locale;
+  entry: PageEntry;
+}
+const { locale, entry } = Astro.props;
+---
+
+<InitiativeLayout locale={locale} entry={entry} />

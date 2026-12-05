@@ -1,0 +1,84 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PRIVACY, SITE } from '../config/site';
+import { PRIVACY_VERSION } from '../config/forms';
+import { INTL_LOCALE, ROUTES, type Locale } from '../i18n';
+import { getPage, pageAlternates } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+  key: 'privacy' | 'cookies';
+}
+const { locale, key } = Astro.props;
+const page = await getPage(key, locale);
+const { data } = page;
+const { Content } = await render(page);
+const alternates = await pageAlternates(key, key === 'privacy' ? ROUTES.privacy : ROUTES.cookies);
+const updated = new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: 'long', timeZone: 'UTC' }).format(
+  new Date(PRIVACY.updatedAt),
+);
+const controller = PRIVACY.controller.trim();
+---
+
+<BaseLayout locale={locale} title={data.title} description={data.description} alternates={alternates}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">{data.eyebrow}</p>
+      <h1>{data.title}</h1>
+      {data.lede && <p class="lede">{data.lede}</p>}
+    </div>
+  </header>
+
+  <div class="wrap section">
+    <div class="prose policy">
+      {
+        key === 'privacy' && (
+          <div class="notice controller">
+            <p>
+              <strong>{data.controllerIntro}</strong>{' '}
+              {controller ? <>{controller} · </> : null}
+              <bdi dir="ltr">Pegasus Justice</bdi> (<bdi dir="ltr">pegasuslex.eu</bdi>)
+            </p>
+            <p>
+              {SITE.contactEmail ? (
+                <>
+                  <strong>{data.contactIntro}</strong>{' '}
+                  <a href={`mailto:${SITE.contactEmail}`} dir="ltr">{SITE.contactEmail}</a>
+                </>
+              ) : (
+                data.contactFallback
+              )}
+            </p>
+          </div>
+        )
+      }
+      <Content />
+      <p class="meta">
+        {key === 'privacy' && <>v<bdi>{PRIVACY_VERSION}</bdi> · </>}{data.updatedLabel}{' '}
+        <time datetime={PRIVACY.updatedAt}>{updated}</time>
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .policy :global(p),
+  .policy :global(li) {
+    color: var(--pj-ivory-dim);
+  }
+  .policy :global(li) {
+    margin-bottom: 0.5rem;
+  }
+  .policy :global(strong) {
+    color: var(--pj-ivory);
+  }
+  .controller {
+    margin-bottom: 2rem;
+  }
+  .meta {
+    margin-top: 2.5rem;
+    font-size: 0.9rem;
+    color: var(--pj-ivory-mute) !important;
+  }
+</style>

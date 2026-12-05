@@ -1,0 +1,116 @@
+---
+/**
+ * Barcelona: the original municipal sanction and its annulment.
+ * Three blocks kept apart: Redouane Mehdi's own account (per language),
+ * media coverage and the documented outcome (shared data, identical in every
+ * language — src/data/barcelona-case.ts).
+ */
+import { BARCELONA_CASE, type SourceLink } from '../data/barcelona-case';
+import { INTL_LOCALE, t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  account: readonly string[];
+}
+const { locale, account } = Astro.props;
+const ui = t(locale).story;
+const fmt = (iso: string) =>
+  new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
+const documents = [BARCELONA_CASE.sanction, BARCELONA_CASE.annulment].filter((s): s is SourceLink => !!s);
+const hasSources = documents.length > 0 || BARCELONA_CASE.media.length > 0;
+---
+
+<section class="barcelona" aria-labelledby="barcelona">
+  <h2 id="barcelona">{ui.barcelonaTitle}</h2>
+
+  <div class="block">
+    <h3>{ui.accountLabel}</h3>
+    {account.map((p) => <p>{p}</p>)}
+  </div>
+
+  {
+    BARCELONA_CASE.media.length > 0 && (
+      <div class="block">
+        <h3>{ui.mediaLabel}</h3>
+        <ul class="links">
+          {BARCELONA_CASE.media.map((m) => (
+            <li>
+              <a href={m.url} rel="noopener" lang={m.lang} hreflang={m.lang}><bdi>{m.title}</bdi></a>
+              <span class="src">
+                <bdi dir="auto">{m.publisher}</bdi> · <time datetime={m.date}>{fmt(m.date)}</time>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  {
+    documents.length > 0 && (
+      <div class="block">
+        <h3>{ui.outcomeLabel}</h3>
+        <ul class="links">
+          {documents.map((d) => (
+            <li>
+              <a href={d.url} rel="noopener" lang={d.lang} hreflang={d.lang}><bdi>{d.title}</bdi></a>
+              <span class="src">
+                <bdi dir="auto">{d.publisher}</bdi> · <time datetime={d.date}>{fmt(d.date)}</time>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  {!hasSources && <p class="pending">{ui.pendingSources}</p>}
+</section>
+
+<style>
+  .barcelona {
+    max-width: var(--measure);
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--pj-line);
+  }
+  .block {
+    margin-top: 1.5rem;
+    padding-inline-start: 1.1rem;
+    border-inline-start: 3px solid var(--pj-ember);
+  }
+  .block h3 {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--pj-ivory-mute);
+    margin-bottom: 0.5rem;
+  }
+  :global([dir='rtl']) .block h3 {
+    font-family: var(--font-ar-display);
+    letter-spacing: 0;
+    font-size: 1rem;
+  }
+  .block p {
+    color: var(--pj-ivory-dim);
+  }
+  .links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .links li {
+    margin-bottom: 0.75rem;
+  }
+  .src {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--pj-ivory-mute);
+  }
+  .pending {
+    margin-top: 1.25rem;
+    font-size: 0.95rem;
+    color: var(--pj-ivory-mute);
+  }
+</style>

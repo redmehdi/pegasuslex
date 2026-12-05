@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import RegistrationForm from '../../../components/RegistrationForm.astro';
+import { SITE, mailto } from '../../../config/site';
+import { ROUTES, allAlternates, localePath, localeStaticPaths, t, type Locale } from '../../../i18n';
+
+export const getStaticPaths = localeStaticPaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = t(locale);
+const p = ui.participate;
+const emailHref = mailto(`${ui.form.kinds.testimonio} — Pegasus Justice`);
+---
+
+<BaseLayout locale={locale} title={p.eyebrow} description={`${p.title}. ${p.lede}`} alternates={allAlternates(ROUTES.participate)}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">{p.eyebrow}</p>
+      <h1>{p.title}</h1>
+      <p class="lede">{p.lede}</p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="ways">
+    <div class="wrap">
+      <h2 id="ways">{p.waysTitle}</h2>
+      <ul class="ways" role="list">
+        {p.ways.map((w) => <li><h3>{w.title}</h3><p>{w.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="register" aria-labelledby="register-title">
+    <div class="wrap reg-grid">
+      <div class="reg-intro">
+        <h2 id="register-title">{p.registerTitle}</h2>
+        <p set:html={p.registerIntro} />
+        <p>{p.registerTestimony}</p>
+        {
+          SITE.contactEmail && (
+            <p>
+              {p.preferEmail} <a href={emailHref!} dir="ltr">{SITE.contactEmail}</a>.
+            </p>
+          )
+        }
+        <p class="privacy-note">
+          {p.privacyNote} <a href={localePath(locale, ROUTES.privacy)}>{p.moreInfo}</a>.
+        </p>
+      </div>
+      <div class="reg-form">
+        <RegistrationForm locale={locale} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ways {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    gap: 2rem 3rem;
+  }
+  @media (min-width: 48rem) {
+    .ways {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 72rem) {
+    .ways {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .ways li {
+    border-top: 2px solid var(--pj-ember);
+    padding-top: 1rem;
+  }
+  .ways p {
+    color: var(--pj-ivory-dim);
+    margin: 0;
+  }
+  .reg-grid {
+    display: grid;
+    gap: 2.5rem 4rem;
+  }
+  @media (min-width: 60rem) {
+    .reg-grid {
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    }
+  }
+  .reg-intro p {
+    color: var(--pj-ivory-dim);
+  }
+  .reg-intro :global(strong) {
+    color: var(--pj-ivory);
+  }
+  .privacy-note {
+    font-size: 0.92rem;
+    color: var(--pj-ivory-mute) !important;
+  }
+  .reg-form {
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border: 1px solid var(--pj-line);
+    background: var(--pj-black);
+  }
+</style>

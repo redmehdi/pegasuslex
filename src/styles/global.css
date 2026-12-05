@@ -290,7 +290,11 @@ a:hover {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  white-space: nowrap;
+  max-width: 100%;
+}
+[dir='rtl'] .status {
+  letter-spacing: 0;
+  font-size: 0.85rem;
 }
 .status--progress {
   color: var(--pj-ember-bright);

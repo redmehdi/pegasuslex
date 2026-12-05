@@ -1,36 +1,49 @@
 ---
+import { render } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
-import { INITIATIVES, statusClass } from '../data/initiatives';
+import AiExample from '../components/AiExample.astro';
+import { ROUTES, localePath, t, type Locale } from '../i18n';
+import { getInitiatives, pageAlternates, type PageEntry } from '../lib/content';
 
 interface Props {
-  slug: string;
-  description: string;
+  locale: Locale;
+  entry: PageEntry;
 }
-const { slug, description } = Astro.props;
-const index = INITIATIVES.findIndex((i) => i.slug === slug);
-const initiative = INITIATIVES[index];
-if (!initiative) throw new Error(`Iniciativa desconocida: ${slug}`);
-const next = INITIATIVES[(index + 1) % INITIATIVES.length];
+const { locale, entry } = Astro.props;
+const { data } = entry;
+const ui = t(locale);
+const { Content } = await render(entry);
+const all = await getInitiatives(locale);
+const index = all.findIndex((e) => e.id === entry.id);
+const next = all[(index + 1) % all.length]!;
+const alternates = await pageAlternates(data.translationKey, `/initiatives/${data.urlSlug}/`);
 ---
 
-<BaseLayout title={initiative.title} description={description}>
+<BaseLayout locale={locale} title={data.title} description={data.description} alternates={alternates}>
   <header class="page-head">
     <div class="wrap">
-      <p class="eyebrow"><a href="/iniciativas/">Iniciativa {initiative.number}</a></p>
-      <h1>{initiative.title}</h1>
-      <p class="lede">{initiative.summary}</p>
-      <p><span class={statusClass(initiative.status)}>Estado: {initiative.statusLabel}</span></p>
+      <p class="eyebrow"><a href={localePath(locale, ROUTES.initiatives)}>{ui.initiatives.initiative} {data.number}</a></p>
+      <h1>{data.title}</h1>
+      <p class="lede">{data.summary}</p>
+      <p>
+        <span class={data.status === 'active' ? 'status status--progress' : 'status status--planned'}>
+          {ui.status.label}: {ui.status[data.status ?? 'preparing']}
+        </span>
+      </p>
     </div>
   </header>
 
   <div class="wrap initiative-body">
-    <slot />
+    <div class="prose">
+      <Content />
+    </div>
+    {data.translationKey === 'initiative-ai' && <AiExample locale={locale} />}
   </div>
 
-  <nav class="wrap next" aria-label="Siguiente iniciativa">
-    <a href={`/iniciativas/${next.slug}/`}>
-      <span class="next-label">Siguiente iniciativa</span>
-      <span class="next-title">{next.number} · {next.title} →</span>
+  <nav class="wrap next" aria-label={ui.initiatives.next}>
+    <a href={localePath(locale, `/initiatives/${next.data.urlSlug}/`)}>
+      <span class="next-label">{ui.initiatives.next}</span>
+      <span class="next-title">{next.data.number} · {next.data.title} <span class="arrow">→</span></span>
     </a>
   </nav>
 </BaseLayout>
@@ -42,21 +55,17 @@ const next = INITIATIVES[(index + 1) % INITIATIVES.length];
   .initiative-body {
     padding-block: clamp(2.5rem, 6vw, 4.5rem);
   }
-  .initiative-body :global(section) {
-    max-width: var(--measure);
-    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
-  }
-  .initiative-body :global(section > p),
-  .initiative-body :global(section li) {
+  .prose :global(p),
+  .prose :global(li) {
     color: var(--pj-ivory-dim);
   }
-  .initiative-body :global(li) {
+  .prose :global(li) {
     margin-bottom: 0.5rem;
   }
-  .initiative-body :global(li::marker) {
+  .prose :global(li::marker) {
     color: var(--pj-ember-bright);
   }
-  .initiative-body :global(strong) {
+  .prose :global(strong) {
     color: var(--pj-ivory);
   }
   .next {
@@ -75,9 +84,20 @@ const next = INITIATIVES[(index + 1) % INITIATIVES.length];
     letter-spacing: 0.14em;
     color: var(--pj-ivory-mute);
   }
+  :global([dir='rtl']) .next-label {
+    letter-spacing: 0;
+    font-size: 0.95rem;
+  }
   .next-title {
     font-family: var(--font-display);
     font-size: clamp(1.4rem, 1.2vw + 1rem, 2rem);
     font-weight: 700;
+  }
+  :global([dir='rtl']) .next-title {
+    font-family: var(--font-ar-display);
+  }
+  :global([dir='rtl']) .arrow {
+    display: inline-block;
+    transform: scaleX(-1);
   }
 </style>

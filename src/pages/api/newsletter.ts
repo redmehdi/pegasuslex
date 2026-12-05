@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
-import { MESSAGES, asLocale } from '../../config/forms';
+import { asLocale } from '../../config/forms';
+import { ROUTES, localePath, t } from '../../i18n';
 import {
   failure,
   isBot,
@@ -19,13 +20,13 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   try {
     form = await request.formData();
   } catch {
-    return respond(request, failure('es', 'invalid'));
+    return respond(request, failure('en', 'invalid'));
   }
   const locale = asLocale(form.get('locale'));
   const source = String(form.get('source') ?? 'web').slice(0, 32);
-  const okPage = locale === 'ary' ? '/darija/newsletter/shukran/' : '/newsletter/gracias/';
-  const message = (mailed: boolean) =>
-    mailed ? MESSAGES[locale].newsletterCheckEmail : MESSAGES[locale].newsletterPending;
+  const okPage = localePath(locale, ROUTES.newsletterThanks);
+  const msgs = t(locale).messages;
+  const message = (mailed: boolean) => (mailed ? msgs.newsletterCheckEmail : msgs.newsletterPending);
 
   if (isBot(form)) {
     return respond(request, { ok: true, status: 200, message: message(mailEnabled()), redirect: okPage });

@@ -3,20 +3,37 @@ import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 
+/** Pages that must never appear in the sitemap (results, forms, errors). */
+const NOT_IN_SITEMAP = ['/404', '/participate/thanks/', '/newsletter/', '/form-error/', '/api/'];
+
 export default defineConfig({
   site: 'https://pegasuslex.eu',
-  // Páginas estáticas por defecto; solo las rutas de formularios
-  // (`export const prerender = false`) se ejecutan en el servidor Node.
+  // Pages are pre-rendered (static). Only the form routes (`prerender = false`)
+  // run on the Node server.
   output: 'static',
   adapter: node({ mode: 'standalone' }),
   trailingSlash: 'ignore',
   build: {
     format: 'directory',
   },
+  // Old URLs (Spanish-only site and Darija pages) → new multilingual URLs.
+  redirects: {
+    '/nuestra-lucha': '/es/our-story/',
+    '/iniciativas': '/es/initiatives/',
+    '/iniciativas/memoria-y-tierra-oujda': '/es/initiatives/memory-and-land-oujda/',
+    '/iniciativas/red-de-migrantes-y-diasporas': '/es/initiatives/migrant-diaspora-network/',
+    '/iniciativas/ia-para-defender-derechos': '/es/initiatives/ai-for-rights/',
+    '/iniciativas/asociacion-pegasus': '/es/initiatives/pegasus-association/',
+    '/manifiesto': '/es/manifesto/',
+    '/colabora': '/es/participate/',
+    '/privacidad': '/es/privacy/',
+    '/darija': '/ar/',
+    '/darija/manifiesto': '/ar/manifesto/',
+  },
   security: {
-    // Protección CSRF de Astro (comprueba Sec-Fetch-Site / Origin en los POST).
+    // Astro's CSRF protection (checks Sec-Fetch-Site / Origin on POST).
     checkOrigin: true,
-    // Cabeceras X-Forwarded-Host de confianza (proxy de Hostinger).
+    // Trusted X-Forwarded-Host values (Hostinger proxy).
     allowedDomains: [
       { hostname: 'pegasuslex.eu', protocol: 'https' },
       { hostname: 'www.pegasuslex.eu', protocol: 'https' },
@@ -25,15 +42,10 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) =>
-        !page.includes('/404') &&
-        !page.includes('/gracias/') &&
-        !page.includes('/formulario/') &&
-        !page.includes('/newsletter/') &&
-        !page.includes('/api/'),
+      filter: (page) => !NOT_IN_SITEMAP.some((p) => page.includes(p)),
       i18n: {
-        defaultLocale: 'es',
-        locales: { es: 'es', darija: 'ary' },
+        defaultLocale: 'en',
+        locales: { en: 'en', fr: 'fr', es: 'es', ar: 'ar' },
       },
     }),
   ],

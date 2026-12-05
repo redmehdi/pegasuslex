@@ -1,0 +1,141 @@
+---
+/** Fictional letter + what the future app would explain. Clearly labelled as fiction. */
+import { t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const x = t(locale).aiExample;
+---
+
+<section class="example-section" aria-labelledby="ai-example">
+  <h2 id="ai-example">{x.title}</h2>
+  <p class="fiction-flag" role="note"><strong>{x.flagStrong}</strong> {x.flag}</p>
+
+  <div class="example">
+    <figure class="letter">
+      <figcaption>{x.letterCaption}</figcaption>
+      <div class="letter-body">
+        <p class="l-org">{x.letterOrg}</p>
+        <p>{x.letterRef}</p>
+        <p>{x.letterGreeting}</p>
+        <p>{x.letterP1Before} <mark class="m-decision">{x.letterDecision}</mark>{x.letterP1After}</p>
+        <p>{x.letterP2Before} <mark class="m-deadline">{x.letterDeadline}</mark>{x.letterP2After}</p>
+      </div>
+    </figure>
+
+    <div class="explanation">
+      <h3>{x.appTitle}</h3>
+      <dl>
+        <dt><span class="key key--decision" aria-hidden="true"></span>{x.decisionLabel}</dt>
+        <dd>{x.decisionText}</dd>
+        <dt><span class="key key--deadline" aria-hidden="true"></span>{x.deadlineLabel}</dt>
+        <dd>{x.deadlineText}</dd>
+        <dt>{x.sourcesLabel}</dt>
+        <dd>{x.sourcesText}</dd>
+        <dt>{x.questionsLabel}</dt>
+        <dd><ul>{x.questions.map((q) => <li>{q}</li>)}</ul></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .example-section {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .fiction-flag {
+    max-width: var(--measure);
+    padding: 0.75rem 1rem;
+    border: 1px dashed var(--pj-ember-bright);
+  }
+  .example {
+    display: grid;
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 56rem) {
+    .example {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .letter {
+    margin: 0;
+  }
+  .letter figcaption {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--pj-ivory-mute);
+    margin-bottom: 0.6rem;
+  }
+  :global([dir='rtl']) .letter figcaption {
+    letter-spacing: 0;
+    font-size: 0.95rem;
+  }
+  .letter-body {
+    background: var(--pj-ivory);
+    color: #1d1b18;
+    padding: 1.75rem;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    box-shadow: 0 20px 50px rgb(0 0 0 / 0.5);
+  }
+  :global([dir='rtl']) .letter-body {
+    font-family: var(--font-ar-body);
+    font-size: 1.05rem;
+    line-height: 1.9;
+  }
+  .l-org {
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 0.85rem;
+  }
+  mark {
+    padding: 0.05em 0.15em;
+    color: inherit;
+  }
+  .m-decision {
+    background: #f2c9c4;
+    box-shadow: inset 0 -2px 0 var(--pj-ember);
+  }
+  .m-deadline {
+    background: #e9dcb6;
+    box-shadow: inset 0 -2px 0 #8a6d1d;
+  }
+  .explanation {
+    padding: 1.75rem;
+    border: 1px solid var(--pj-line);
+    background: var(--pj-black-2);
+  }
+  .explanation dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font-weight: 700;
+    color: var(--pj-ivory);
+  }
+  .explanation dd {
+    margin: 0.25rem 0 0;
+    color: var(--pj-ivory-dim);
+  }
+  .explanation dd ul {
+    margin: 0.25rem 0 0;
+    padding-inline-start: 1.2rem;
+  }
+  .key {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 2px;
+  }
+  .key--decision {
+    background: #f2c9c4;
+  }
+  .key--deadline {
+    background: #e9dcb6;
+  }
+</style>

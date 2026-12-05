@@ -1,0 +1,44 @@
+---
+import { LOCALE_LABEL, dirOf, localePath, t, type Locale } from '../i18n';
+import type { Alternates } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+  missing: Locale[];
+  alternates: Alternates;
+}
+const { locale, missing } = Astro.props;
+const ui = t(locale);
+---
+
+<aside class="wrap missing-note" aria-labelledby="missing-title">
+  <div class="notice">
+    <p id="missing-title"><strong>{ui.lang.missingTitle}</strong></p>
+    <p>{ui.lang.missingText}</p>
+    <ul>
+      {
+        missing.map((l) => (
+          <li>
+            <a href={localePath(l, '/')} hreflang={l} lang={l} dir={dirOf(l)}>
+              {LOCALE_LABEL[l]} — {t(l).nav.home}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</aside>
+
+<style>
+  .missing-note {
+    padding-top: 1.5rem;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

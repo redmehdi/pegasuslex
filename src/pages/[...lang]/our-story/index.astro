@@ -1,0 +1,161 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BarcelonaCase from '../../../components/BarcelonaCase.astro';
+import { ROUTES, localePath, localeStaticPaths, t, type Locale } from '../../../i18n';
+import { getPage, getVisibleStories, pageAlternates, storyPath } from '../../../lib/content';
+
+export const getStaticPaths = localeStaticPaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = t(locale);
+const page = await getPage('founder-story', locale);
+const { Content } = await render(page);
+const alternates = await pageAlternates('founder-story', ROUTES.story);
+const stories = await getVisibleStories(locale);
+---
+
+<BaseLayout locale={locale} title={page.data.title} description={page.data.description} ogType="article" alternates={alternates}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">{page.data.eyebrow}</p>
+      <h1>{page.data.title}</h1>
+    </div>
+  </header>
+
+  <section class="section origin">
+    <div class="wrap">
+      <div class="prose founder">
+        <Content />
+      </div>
+      <BarcelonaCase locale={locale} account={page.data.barcelonaAccount ?? []} />
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="method">
+    <div class="wrap">
+      <p class="eyebrow">{ui.story.methodEyebrow}</p>
+      <h2 id="method">{ui.story.methodTitle}</h2>
+      <ol class="method" role="list">
+        {
+          ui.story.method.map((m, i) => (
+            <li>
+              <span class="n" aria-hidden="true">0{i + 1}</span>
+              <h3>{m.title}</h3>
+              <p>{m.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="stories">
+    <div class="wrap">
+      <p class="eyebrow">{ui.story.storiesEyebrow}</p>
+      <h2 id="stories">{ui.story.storiesTitle}</h2>
+      {
+        stories.length === 0 ? (
+          <div class="notice">
+            <p>{ui.story.noStories}</p>
+            <p><a href={localePath(locale, `${ROUTES.participate}#register`)}>{ui.story.noStoriesCta}</a></p>
+          </div>
+        ) : (
+          <ul class="story-list" role="list">
+            {stories.map((s) => (
+              <li>
+                <a href={storyPath(s)}>
+                  <h3>
+                    {s.data.title}
+                    {s.data.draft && <span class="status status--progress">{ui.story.draftBadge}</span>}
+                  </h3>
+                  <p>{s.data.description}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .founder :global(h2) {
+    font-size: 1.05rem;
+    font-family: var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--pj-ivory-mute);
+    margin-top: 0;
+  }
+  :global([dir='rtl']) .founder :global(h2) {
+    font-family: var(--font-ar-display);
+    letter-spacing: 0;
+    font-size: 1.15rem;
+  }
+  .founder :global(p) {
+    color: var(--pj-ivory-dim);
+  }
+  .founder :global(h2 + p),
+  .founder :global(h2 + p + p) {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1vw + 1rem, 1.6rem);
+    line-height: 1.5;
+    color: var(--pj-ivory);
+  }
+  :global([dir='rtl']) .founder :global(h2 + p),
+  :global([dir='rtl']) .founder :global(h2 + p + p) {
+    font-family: var(--font-ar-body);
+    line-height: 1.9;
+  }
+  .method {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 48rem) {
+    .method {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .method li {
+    border-top: 2px solid var(--pj-ember);
+    padding-top: 1rem;
+  }
+  .method .n {
+    display: block;
+    font-family: var(--font-display);
+    color: var(--pj-ember-bright);
+    margin-bottom: 0.5rem;
+  }
+  .method p {
+    color: var(--pj-ivory-dim);
+    margin: 0;
+  }
+  .story-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .story-list a {
+    display: block;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--pj-line);
+    text-decoration: none;
+  }
+  .story-list h3 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  .story-list p {
+    color: var(--pj-ivory-dim);
+    margin: 0;
+  }
+</style>
