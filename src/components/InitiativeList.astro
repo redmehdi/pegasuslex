@@ -1,0 +1,100 @@
+---
+import { INITIATIVES, statusClass } from '../data/initiatives';
+
+interface Props {
+  headingLevel?: 'h2' | 'h3';
+}
+const { headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+---
+
+<ol class="initiatives" role="list">
+  {
+    INITIATIVES.map((i) => (
+      <li>
+        <a class="card" href={`/iniciativas/${i.slug}/`}>
+          <span class="num" aria-hidden="true">{i.number}</span>
+          <Heading class="card-title">{i.title}</Heading>
+          <p>{i.summary}</p>
+          <span class="meta">
+            <span class={statusClass(i.status)}>{i.statusLabel}</span>
+            <span class="more" aria-hidden="true">Leer más →</span>
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .initiatives {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--pj-line);
+    border: 1px solid var(--pj-line);
+  }
+  @media (min-width: 48rem) {
+    .initiatives {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background: var(--pj-black);
+    color: var(--pj-ivory);
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: 0;
+    height: 2px;
+    background: var(--pj-ember);
+    transition: width 0.35s ease;
+  }
+  .card:hover,
+  .card:focus-visible {
+    background: var(--pj-black-2);
+  }
+  .card:hover::before,
+  .card:focus-visible::before {
+    width: 100%;
+  }
+  .num {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: var(--pj-ember-bright);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-size: clamp(1.4rem, 1vw + 1.1rem, 1.85rem);
+    margin-bottom: 0.6rem;
+  }
+  .card p {
+    color: var(--pj-ivory-dim);
+    flex: 1;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .more {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--pj-ivory);
+  }
+</style>

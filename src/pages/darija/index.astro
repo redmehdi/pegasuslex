@@ -1,0 +1,196 @@
+---
+import '@fontsource-variable/noto-naskh-arabic/wght.css';
+import '@fontsource-variable/noto-kufi-arabic/wght.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+
+const initiatives = [
+  {
+    href: '/iniciativas/memoria-y-tierra-oujda/',
+    n: '01',
+    title: 'الذاكرة والأرض فوجدة',
+    text: 'كنجمعو الحكايات ديال الكبار ديالنا وكنبنيو أرشيف عمومي ديال الوثائق، وكنشرحو آش كتثبت كل وثيقة وشنو باقي ما عرفناهش.',
+    status: 'خدامين عليها',
+  },
+  {
+    href: '/iniciativas/red-de-migrantes-y-diasporas/',
+    n: '02',
+    title: 'شبكة المهاجرين والجالية',
+    text: 'نربطو الناس بالجمعيات والمترجمين والخدمات حسب البلاد والمدينة واللغة. وجدة ومليلية يقدرو يكونو أول تجربة.',
+    status: 'كنوجدو ليها',
+  },
+  {
+    href: '/iniciativas/ia-para-defender-derechos/',
+    n: '03',
+    title: 'الذكاء الاصطناعي فخدمة الحقوق',
+    text: 'تطبيقات فالمستقبل كتشرح الرسائل الرسمية بكلام ساهل، كتبيّن فين القرار وفين الآجال، وكتعطيك روابط لمصادر رسمية مراجعة.',
+    status: 'فمرحلة التصميم',
+  },
+  {
+    href: '/iniciativas/asociacion-pegasus/',
+    n: '04',
+    title: 'جمعية Pegasus',
+    text: 'مشروع ديال جمعية كتجمع العائلات، المدافعين على الحقوق، المحامين، المترجمين، الجمعيات والمطورين.',
+    status: 'مقترح باقي كيتوجد',
+  },
+];
+
+const ways = ['تشارك شهادة ديال العائلة ديالك', 'تترجم', 'تراجع المصادر والوثائق', 'تبني التكنولوجيا', 'تربطنا بجمعية'];
+---
+
+<BaseLayout
+  lang="ary"
+  title="Pegasus Justice · العدالة كنّدافعو عليها واقفين"
+  bareTitle
+  description="من وجدة، معركة على الذاكرة والأرض والعدالة. شهادات، وثائق وأدوات باش ندافعو على الحقوق فالمغرب، فإفريقيا وفأوروبا."
+>
+  <Hero
+    eyebrow="Pegasus Justice · وجدة"
+    title="العدالة كنّدافعو عليها واقفين"
+    subtitle="من وجدة، معركة على الذاكرة والأرض والعدالة"
+    primary={{ href: '#3lach', label: 'تعرّف على النضال ديالنا' }}
+    secondary={{ href: '#kifach-t3awen', label: 'بغيت نعاون' }}
+    artLabel="رسمة ديال عود بجنحين، كحل، واقف ثابت وراسو مرفوع؛ خيط ديال الضو حمر كيدوز على الجناح."
+  />
+
+  <section class="section" id="3lach" aria-labelledby="3lach-title">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">علاش كاين هاد المشروع</p>
+        <h2 id="3lach-title">آش وقع للأراضي ديال جدودنا؟</h2>
+      </div>
+      <div class="prose">
+        <p class="opening">
+          درت Pegasus Justice حيت فالعائلة ديالي، هادي أجيال وحنا كنسوّلو راسنا: آش وقع للأراضي
+          ديال جدودنا؟ القصة اللي حكاو لينا الكبار ديالنا كترجع لوقت الاستعمار. بغينا نسمعو ليهم،
+          نجمعو الوثائق اللي نقدرو نطّلعو عليها، ونفهمو آش وقع.
+        </p>
+        <p>
+          هاد الموقع تزاد باش يبقى أثر ديال هاد البحث، ويحلّ الباب لعائلات أخرى حتى هي كتدافع على
+          حقوقها وكتقلّب على أجوبة. بدينا من وجدة، والهدف هو ندافعو على حقوق الناس والعائلات فالمغرب،
+          فإفريقيا وفأوروبا.
+        </p>
+        <p>
+          <a href="/nuestra-lucha/" hreflang="es">قرا القصة كاملة <span class="lang-note">(بالإسبانية)</span></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="mobadarat">
+    <div class="wrap">
+      <p class="eyebrow">المبادرات</p>
+      <h2 id="mobadarat">ربعة ديال الجبهات</h2>
+      <p class="section-note">كل مبادرة كتقول بصراحة فين وصلات. الصفحات المفصّلة موجودة دابا بالإسبانية.</p>
+      <ol class="cards" role="list">
+        {
+          initiatives.map((i) => (
+            <li>
+              <a href={i.href} hreflang="es">
+                <span class="num" aria-hidden="true">{i.n}</span>
+                <h3>{i.title}</h3>
+                <p>{i.text}</p>
+                <span class="status status--planned">{i.status}</span>
+                <span class="lang-note"> · بالإسبانية</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="kifach-t3awen" aria-labelledby="t3awen-title">
+    <div class="wrap two-col">
+      <div>
+        <p class="eyebrow">عاون معانا</p>
+        <h2 id="t3awen-title">هاد النضال كيتدار بزاف ديال اليدين</h2>
+      </div>
+      <div class="prose">
+        <p>ما خاصكش تكون خبير. يكفي تبغي الأسئلة ديال عائلاتنا تلقى جواب. تقدر:</p>
+        <ul>{ways.map((w) => <li>{w}</li>)}</ul>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/darija/manifiesto/">قرا البيان ديالنا</a>
+          <a class="btn btn--ghost" href="/colabora/" hreflang="es">صفحة التعاون <span class="lang-note">(بالإسبانية)</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .two-col {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 56rem) {
+    .two-col {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 4rem;
+    }
+  }
+  .opening {
+    font-size: clamp(1.25rem, 0.8vw + 1rem, 1.55rem);
+    color: var(--pj-ivory);
+    border-inline-start: 3px solid var(--pj-ember);
+    padding-inline-start: 1.1rem;
+  }
+  .prose p:not(.opening),
+  .prose li {
+    color: var(--pj-ivory-dim);
+  }
+  .prose li::marker {
+    color: var(--pj-ember-bright);
+  }
+  .lang-note {
+    font-size: 0.85em;
+    color: var(--pj-ivory-mute);
+  }
+  .section-note {
+    color: var(--pj-ivory-mute);
+    max-width: 50ch;
+    margin-bottom: 2rem;
+  }
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--pj-line);
+    border: 1px solid var(--pj-line);
+  }
+  @media (min-width: 48rem) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .cards a {
+    display: block;
+    height: 100%;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--pj-black);
+    text-decoration: none;
+  }
+  .cards a:hover,
+  .cards a:focus-visible {
+    background: var(--pj-black-2);
+  }
+  .cards .num {
+    display: block;
+    color: var(--pj-ember-bright);
+    font-family: var(--font-display);
+    margin-bottom: 0.5rem;
+  }
+  .cards p {
+    color: var(--pj-ivory-dim);
+  }
+  .cards .status {
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.9rem;
+  }
+  .btn-row {
+    margin-top: 1.75rem;
+  }
+</style>

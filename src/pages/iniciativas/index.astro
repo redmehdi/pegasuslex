@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InitiativeList from '../../components/InitiativeList.astro';
+---
+
+<BaseLayout
+  title="Iniciativas"
+  description="Memoria y tierra en Oujda, red de migrantes y diásporas, IA para defender derechos y la futura Asociación Pegasus: qué buscan y en qué punto están."
+>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Iniciativas</p>
+      <h1>Lo que estamos construyendo</h1>
+      <p class="lede">
+        Cuatro líneas de trabajo que nacen en Oujda y miran a Marruecos, África y Europa. Cada una
+        dice con honestidad en qué punto está.
+      </p>
+    </div>
+  </header>
+  <section class="section" aria-label="Lista de iniciativas">
+    <div class="wrap">
+      <InitiativeList headingLevel="h2" />
+    </div>
+  </section>
+</BaseLayout>

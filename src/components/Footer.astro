@@ -1,0 +1,115 @@
+---
+import { SITE } from '../config/site';
+import Logo from './Logo.astro';
+
+interface Props {
+  lang: 'es' | 'ary';
+}
+const { lang } = Astro.props;
+const isDarija = lang === 'ary';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div>
+      <p class="brand"><Logo /> <span dir="ltr">Pegasus Justice</span></p>
+      {
+        isDarija ? (
+          <p class="tag">مبادرة مستقلة. بدات من وجدة، على الذاكرة، الأرض والعدالة.</p>
+        ) : (
+          <p class="tag">Iniciativa independiente. Desde Oujda, por la memoria, la tierra y la justicia.</p>
+        )
+      }
+    </div>
+    <nav aria-label={isDarija ? 'روابط إضافية' : 'Enlaces del pie de página'}>
+      <ul>
+        {
+          isDarija ? (
+            <>
+              <li><a href="/darija/">الصفحة الرئيسية</a></li>
+              <li><a href="/darija/manifiesto/">البيان ديالنا</a></li>
+              <li><a href="/" lang="es" dir="ltr">Español</a></li>
+            </>
+          ) : (
+            <>
+              <li><a href="/nuestra-lucha/">Nuestra lucha</a></li>
+              <li><a href="/iniciativas/">Iniciativas</a></li>
+              <li><a href="/manifiesto/">Manifiesto</a></li>
+              <li><a href="/colabora/">Colabora</a></li>
+              <li><a href="/darija/" lang="ary" dir="rtl" hreflang="ary">الدارجة</a></li>
+            </>
+          )
+        }
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap legal">
+    <p>
+      © {year} {SITE.name} ·{' '}
+      {
+        isDarija
+          ? 'هاد الموقع ما كيقدمش استشارة قانونية.'
+          : 'Este sitio no ofrece asesoramiento jurídico.'
+      }
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--pj-line);
+    background: var(--pj-black-2);
+    padding-block: 3rem 1.5rem;
+    font-size: 0.95rem;
+    color: var(--pj-ivory-dim);
+  }
+  .grid {
+    display: grid;
+    gap: 2rem;
+  }
+  @media (min-width: 48rem) {
+    .grid {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--pj-ivory);
+    margin-bottom: 0.5rem;
+  }
+  .tag {
+    max-width: 38ch;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+  a {
+    display: inline-block;
+    padding-block: 0.4rem;
+    color: var(--pj-ivory-dim);
+  }
+  a:hover {
+    color: var(--pj-ivory);
+  }
+  .legal {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--pj-line);
+    font-size: 0.85rem;
+    color: var(--pj-ivory-mute);
+  }
+  .legal p {
+    margin: 0;
+  }
+</style>

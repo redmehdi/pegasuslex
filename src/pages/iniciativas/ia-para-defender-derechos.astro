@@ -1,0 +1,231 @@
+---
+import InitiativeLayout from '../../layouts/InitiativeLayout.astro';
+import '@fontsource-variable/noto-naskh-arabic/wght.css';
+---
+
+<InitiativeLayout
+  slug="ia-para-defender-derechos"
+  description="Aplicaciones futuras que usan modelos de lenguaje para explicar cartas oficiales en lenguaje claro, señalar decisiones y plazos, enlazar a fuentes oficiales revisadas y preparar preguntas para un profesional."
+>
+  <section aria-labelledby="proposito">
+    <h2 id="proposito">Propósito</h2>
+    <p>
+      Una carta oficial puede decidir sobre tu residencia, tu vivienda o tu trabajo, y llegar
+      escrita en un idioma que no dominas o en un lenguaje que nadie entiende a la primera. Queremos
+      construir aplicaciones que usen modelos de lenguaje para ayudarte a entenderla, sin sustituir
+      a un profesional.
+    </p>
+  </section>
+
+  <section aria-labelledby="que-hara">
+    <h2 id="que-hara">Qué harán estas aplicaciones</h2>
+    <ul>
+      <li><strong>Explicar la carta en lenguaje claro</strong>, en tu idioma.</li>
+      <li><strong>Señalar dónde la carta indica su decisión</strong> y dónde fija los plazos.</li>
+      <li><strong>Enlazar a fuentes oficiales</strong> que expliquen el procedimiento.</li>
+      <li><strong>Ayudarte a preparar preguntas</strong> para un abogado, una asociación o un servicio público.</li>
+      <li><strong>Decir lo que no sabe</strong>: si algo no está claro, la aplicación lo indicará en vez de adivinar.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="ejemplo" class="example-section">
+    <h2 id="ejemplo">Un ejemplo ilustrativo</h2>
+    <p class="fiction-flag" role="note">
+      <strong>Ejemplo ficticio.</strong> La carta, el organismo, la persona y el procedimiento son
+      inventados para mostrar cómo funcionaría la herramienta. No es una explicación jurídica real.
+    </p>
+
+    <div class="example">
+      <figure class="letter">
+        <figcaption>Carta de ejemplo (ficticia)</figcaption>
+        <div class="letter-body">
+          <p class="l-org">OFICINA MUNICIPAL DE TRÁMITES DE VILLAFICTICIA</p>
+          <p>Expediente n.º 0000/EJEMPLO</p>
+          <p>Estimada Sra. Ejemplo:</p>
+          <p>
+            Revisada su solicitud de inscripción en el padrón, <mark class="m-decision">se le
+            requiere para que aporte un justificante de domicilio</mark>, ya que el documento
+            presentado no permite comprobar su residencia.
+          </p>
+          <p>
+            Deberá aportarlo <mark class="m-deadline">en el plazo de diez días hábiles desde la
+            recepción de esta carta</mark>. Si no lo hace, se entenderá que desiste de su solicitud.
+          </p>
+        </div>
+      </figure>
+
+      <div class="explanation">
+        <h3>Lo que te diría la aplicación</h3>
+        <dl>
+          <dt><span class="key key--decision" aria-hidden="true"></span>Qué decide la carta</dt>
+          <dd>
+            Todavía no te han rechazado. Te piden un documento más: algo que demuestre dónde vives.
+          </dd>
+          <dt><span class="key key--deadline" aria-hidden="true"></span>Qué plazo tienes</dt>
+          <dd>
+            Diez días hábiles desde que recibiste la carta. Si no respondes, la solicitud se
+            archiva. Apunta la fecha en que la recibiste.
+          </dd>
+          <dt>Fuentes</dt>
+          <dd>
+            En la aplicación real, aquí aparecería el enlace a la norma o guía oficial aplicable,
+            con su fecha y la fecha en que una persona la revisó.
+          </dd>
+          <dt>Preguntas para un profesional</dt>
+          <dd>
+            <ul>
+              <li>¿Qué documentos sirven como justificante de domicilio en mi caso?</li>
+              <li>¿Cómo cuento los días hábiles desde que recibí la carta?</li>
+              <li>¿Puedo pedir más tiempo si no consigo el documento?</li>
+            </ul>
+          </dd>
+        </dl>
+        <div class="darija" lang="ary" dir="rtl">
+          <p class="darija-label" lang="es" dir="ltr">La misma explicación en dariya:</p>
+          <p>
+            الطلب ديالك باقي ما ترفضش. طالبين منك وثيقة وحدة زايدة كتبيّن فين ساكن. عندك عشرة
+            أيام ديال الخدمة من النهار اللي وصلاتك فيه الرسالة.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="fuentes">
+    <h2 id="fuentes">Fuentes revisadas por personas</h2>
+    <p>
+      Las respuestas se apoyarán en fuentes oficiales organizadas por país. Cada fuente será revisada
+      por una persona antes de usarse y se mostrará con su fecha de publicación y la fecha de su
+      última revisión. Si una norma cambia, la fuente se actualiza o se retira.
+    </p>
+  </section>
+
+  <section aria-labelledby="idiomas">
+    <h2 id="idiomas">Idiomas</h2>
+    <ul>
+      <li><strong>Para empezar:</strong> español y dariya.</li>
+      <li><strong>Previstos:</strong> árabe y francés.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="estado">
+    <h2 id="estado">Dónde estamos</h2>
+    <p>
+      Estamos diseñando la herramienta. Empezaremos con cartas de ejemplo como la de arriba. Solo
+      trabajaremos con documentos reales de personas cuando estén definidas las reglas de acceso,
+      conservación y borrado de datos. Esta web no recoge ni guarda ninguna carta.
+    </p>
+  </section>
+</InitiativeLayout>
+
+<style>
+  .example-section {
+    max-width: none !important;
+  }
+  .fiction-flag {
+    max-width: var(--measure);
+    padding: 0.75rem 1rem;
+    border: 1px dashed var(--pj-ember-bright);
+    color: var(--pj-ivory) !important;
+  }
+  .example {
+    display: grid;
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 56rem) {
+    .example {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .letter {
+    margin: 0;
+  }
+  .letter figcaption {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--pj-ivory-mute);
+    margin-bottom: 0.6rem;
+  }
+  .letter-body {
+    background: var(--pj-ivory);
+    color: #1d1b18;
+    padding: 1.75rem;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    box-shadow: 0 20px 50px rgb(0 0 0 / 0.5);
+  }
+  .letter-body p {
+    color: #1d1b18 !important;
+  }
+  .l-org {
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 0.85rem;
+  }
+  mark {
+    padding: 0.05em 0.15em;
+    color: inherit;
+  }
+  .m-decision {
+    background: #f2c9c4;
+    box-shadow: inset 0 -2px 0 var(--pj-ember);
+  }
+  .m-deadline {
+    background: #e9dcb6;
+    box-shadow: inset 0 -2px 0 #8a6d1d;
+  }
+  .explanation {
+    padding: 1.75rem;
+    border: 1px solid var(--pj-line);
+    background: var(--pj-black-2);
+  }
+  .explanation dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font-weight: 700;
+    color: var(--pj-ivory);
+  }
+  .explanation dd {
+    margin: 0.25rem 0 0;
+    color: var(--pj-ivory-dim);
+  }
+  .explanation dd ul {
+    margin: 0.25rem 0 0;
+    padding-inline-start: 1.2rem;
+  }
+  .key {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 2px;
+  }
+  .key--decision {
+    background: #f2c9c4;
+  }
+  .key--deadline {
+    background: #e9dcb6;
+  }
+  .darija {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--pj-line);
+    font-family: var(--font-ar-body);
+    font-size: 1.15rem;
+    line-height: 1.9;
+  }
+  .darija p {
+    margin: 0;
+  }
+  .darija-label {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: var(--pj-ivory-mute) !important;
+    margin-bottom: 0.4rem !important;
+    text-align: start;
+  }
+</style>

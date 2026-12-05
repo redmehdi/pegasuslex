@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getVisibleStories } from '../../lib/stories';
+
+const stories = await getVisibleStories();
+---
+
+<BaseLayout
+  title="Nuestra lucha"
+  description="Por qué nace Pegasus Justice: una familia de Oujda que lleva generaciones preguntándose qué pasó con las tierras de sus abuelos."
+>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Nuestra lucha</p>
+      <h1>¿Qué pasó con las tierras de nuestros abuelos?</h1>
+    </div>
+  </header>
+
+  <section class="section origin" aria-labelledby="por-que-la-cree">
+    <div class="wrap origin-grid">
+      <h2 id="por-que-la-cree" class="side-title">Por qué creé esta web</h2>
+      <div class="prose">
+        <p class="opening">
+          Creé Pegasus Justice porque en mi familia llevamos generaciones preguntándonos qué pasó con
+          las tierras de nuestros abuelos. La historia que nos contaron nuestros mayores se remonta a
+          la época colonial. Queremos escucharles, recuperar los documentos que podamos consultar y
+          entender lo que ocurrió. Esta web nace para dejar constancia de esa búsqueda y abrir un
+          espacio para otras familias que también defienden sus derechos y buscan respuestas.
+        </p>
+        <p>
+          No escribo desde la certeza, sino desde la pregunta. Lo que sabemos hoy es lo que nos
+          contaron quienes vinieron antes. Ese relato merece respeto, y por eso lo trato como lo que
+          es: un testimonio. Mi tarea es escucharlo bien, ponerlo por escrito y contrastarlo con todo
+          documento que podamos encontrar.
+        </p>
+        <p>
+          No publicaré nombres, acusaciones ni conclusiones que no pueda sostener con fuentes. Cuando
+          algo esté documentado, lo diré y mostraré el documento. Cuando solo sea memoria familiar,
+          también lo diré. Y lo que siga sin respuesta quedará a la vista, como pregunta abierta.
+        </p>
+        <p>
+          Empiezo por Oujda porque es donde está mi familia. Pero sé que no somos los únicos. Hay
+          muchas familias en Marruecos, en África y en Europa con preguntas parecidas y sin un lugar
+          donde ordenarlas. Si es tu caso, este espacio también es tuyo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="metodo">
+    <div class="wrap">
+      <p class="eyebrow">Cómo contamos cada historia</p>
+      <h2 id="metodo">Cuatro piezas, siempre separadas</h2>
+      <ol class="method" role="list">
+        <li>
+          <h3>Testimonio</h3>
+          <p>Lo que recuerdan y cuentan nuestros mayores, con su consentimiento y en sus palabras.</p>
+        </li>
+        <li>
+          <h3>Cronología</h3>
+          <p>Los hechos en orden, cada uno marcado como documentado, testimonio o por verificar.</p>
+        </li>
+        <li>
+          <h3>Documentos fuente</h3>
+          <p>Qué establece cada documento, quién lo conserva y qué no llega a demostrar.</p>
+        </li>
+        <li>
+          <h3>Preguntas abiertas</h3>
+          <p>Lo que todavía no sabemos, escrito con claridad para poder investigarlo.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="historias">
+    <div class="wrap">
+      <p class="eyebrow">Historias</p>
+      <h2 id="historias">Relatos publicados</h2>
+      {
+        stories.length === 0 ? (
+          <div class="notice">
+            <p>
+              Todavía no hemos publicado ninguna historia. La primera, sobre las tierras de nuestra
+              familia en Oujda, está en preparación: solo saldrá cuando podamos acompañarla de sus
+              fuentes.
+            </p>
+            <p>
+              <a href="/colabora/">¿Tienes un testimonio o un documento? Comparte tu historia.</a>
+            </p>
+          </div>
+        ) : (
+          <ul class="story-list" role="list">
+            {stories.map((s) => (
+              <li>
+                <a href={`/nuestra-lucha/${s.id}/`}>
+                  <h3>
+                    {s.data.title}
+                    {s.data.draft && <span class="status status--progress">Borrador (solo desarrollo)</span>}
+                  </h3>
+                  <p>{s.data.description}</p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .origin-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 56rem) {
+    .origin-grid {
+      grid-template-columns: 16rem minmax(0, 1fr);
+      gap: 4rem;
+    }
+  }
+  .side-title {
+    font-size: 1.1rem;
+    font-family: var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--pj-ivory-mute);
+  }
+  .opening {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1vw + 1rem, 1.65rem);
+    line-height: 1.5;
+    color: var(--pj-ivory);
+    margin-bottom: 1.6em;
+  }
+  .prose p:not(.opening) {
+    color: var(--pj-ivory-dim);
+  }
+  .method {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    gap: 2rem;
+    counter-reset: m;
+  }
+  @media (min-width: 48rem) {
+    .method {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .method li {
+    counter-increment: m;
+    border-top: 2px solid var(--pj-ember);
+    padding-top: 1rem;
+  }
+  .method li::before {
+    content: '0' counter(m);
+    display: block;
+    font-family: var(--font-display);
+    color: var(--pj-ember-bright);
+    margin-bottom: 0.5rem;
+  }
+  .method p {
+    color: var(--pj-ivory-dim);
+    margin: 0;
+  }
+  .story-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .story-list a {
+    display: block;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--pj-line);
+    text-decoration: none;
+  }
+  .story-list h3 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+  .story-list p {
+    color: var(--pj-ivory-dim);
+    margin: 0;
+  }
+</style>

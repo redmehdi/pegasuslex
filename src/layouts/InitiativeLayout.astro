@@ -1,0 +1,83 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { INITIATIVES, statusClass } from '../data/initiatives';
+
+interface Props {
+  slug: string;
+  description: string;
+}
+const { slug, description } = Astro.props;
+const index = INITIATIVES.findIndex((i) => i.slug === slug);
+const initiative = INITIATIVES[index];
+if (!initiative) throw new Error(`Iniciativa desconocida: ${slug}`);
+const next = INITIATIVES[(index + 1) % INITIATIVES.length];
+---
+
+<BaseLayout title={initiative.title} description={description}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow"><a href="/iniciativas/">Iniciativa {initiative.number}</a></p>
+      <h1>{initiative.title}</h1>
+      <p class="lede">{initiative.summary}</p>
+      <p><span class={statusClass(initiative.status)}>Estado: {initiative.statusLabel}</span></p>
+    </div>
+  </header>
+
+  <div class="wrap initiative-body">
+    <slot />
+  </div>
+
+  <nav class="wrap next" aria-label="Siguiente iniciativa">
+    <a href={`/iniciativas/${next.slug}/`}>
+      <span class="next-label">Siguiente iniciativa</span>
+      <span class="next-title">{next.number} · {next.title} →</span>
+    </a>
+  </nav>
+</BaseLayout>
+
+<style>
+  .page-head .eyebrow a {
+    color: inherit;
+  }
+  .initiative-body {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .initiative-body :global(section) {
+    max-width: var(--measure);
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .initiative-body :global(section > p),
+  .initiative-body :global(section li) {
+    color: var(--pj-ivory-dim);
+  }
+  .initiative-body :global(li) {
+    margin-bottom: 0.5rem;
+  }
+  .initiative-body :global(li::marker) {
+    color: var(--pj-ember-bright);
+  }
+  .initiative-body :global(strong) {
+    color: var(--pj-ivory);
+  }
+  .next {
+    padding-bottom: clamp(3rem, 7vw, 5rem);
+  }
+  .next a {
+    display: block;
+    padding: 1.75rem 0;
+    border-top: 1px solid var(--pj-line);
+    text-decoration: none;
+  }
+  .next-label {
+    display: block;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--pj-ivory-mute);
+  }
+  .next-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 1.2vw + 1rem, 2rem);
+    font-weight: 700;
+  }
+</style>
