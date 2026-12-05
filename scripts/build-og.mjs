@@ -8,10 +8,10 @@ import sharp from 'sharp';
 const artPath = process.argv[2] ?? 'src/assets/pegasus-placeholder.svg';
 
 const EDITIONS = {
-  en: { lines: ['We stand up', 'for justice.'], sub: 'Memory, land and justice · from Oujda', rtl: false },
-  fr: { lines: ['Nous nous levons', 'pour la justice.'], sub: 'Mémoire, terre et justice · depuis Oujda', rtl: false },
-  es: { lines: ['La justicia se', 'defiende de pie.'], sub: 'Memoria, tierra y justicia · desde Oujda', rtl: false },
-  ar: { lines: ['نقف دفاعًا', 'عن العدالة.'], sub: 'الذاكرة والأرض والعدالة · من وجدة', rtl: true },
+  en: { lines: ['Dignity travels', 'with you.'], sub: 'Evidence, rights and practical support', rtl: false },
+  fr: { lines: ['La dignité vous', 'accompagne.'], sub: 'Des sources, des droits et du soutien', rtl: false },
+  es: { lines: ['La dignidad', 'viaja contigo.'], sub: 'Pruebas, derechos y apoyo', rtl: false },
+  ar: { lines: ['كرامتك ترافقك', 'أينما ذهبت'], sub: 'التوثيق والحقوق والدعم', rtl: true },
 };
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');

@@ -41,10 +41,20 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   try {
     await saveRegistration(data, locale, ipHash);
-    if (data.newsletter) await subscribe(data.email, data.name, locale, 'registration', ipHash);
   } catch (err) {
     return respond(request, serverFailure(locale, err));
   }
+
+  // The registration is durable. A newsletter failure must not prompt a duplicate submission.
+  if (data.newsletter) {
+    try {
+      await subscribe(data.email, data.name, locale, 'registration', ipHash);
+    } catch (err) {
+      const code = err instanceof Error && 'code' in err ? err.code : undefined;
+      console.error('[registration] newsletter opt-in failed:', code ?? 'unknown error');
+    }
+  }
+
   return respond(request, success);
 };
 

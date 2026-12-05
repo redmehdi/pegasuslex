@@ -2,8 +2,7 @@ import type { Dict } from './en';
 
 export const fr: Dict = {
   meta: {
-    siteDescription:
-      'Depuis Oujda, un combat pour la mémoire, la terre et la justice. Témoignages, documents et outils pour défendre les droits des personnes au Maroc, en Afrique et en Europe.',
+    siteDescription: 'Pegasus Justice documente les discriminations et crée des ressources multilingues pour aider chacun à comprendre ses droits et à trouver du soutien.',
     ogImageAlt:
       'Pegasus Justice : un cheval ailé sombre sur fond noir, avec une fine ligne de lumière rouge le long de son aile.',
   },
@@ -24,7 +23,7 @@ export const fr: Dict = {
     initiatives: 'Initiatives',
     directory: 'Annuaire',
     manifesto: 'Manifeste',
-    participate: 'Participer',
+    participate: 'Rejoignez-nous',
     privacy: 'Confidentialité',
     cookies: 'Cookies',
   },
@@ -34,34 +33,28 @@ export const fr: Dict = {
     missingText: 'Lisez-la dans une autre langue ou rendez-vous à la page d’accueil :',
   },
   footer: {
-    tagline: 'Une initiative indépendante. Depuis Oujda, pour la mémoire, la terre et la justice.',
+    tagline: 'Une initiative indépendante pour la dignité, la rigueur des sources et l’accès aux droits.',
     legal: 'Ce site ne fournit pas de conseil juridique.',
   },
   home: {
-    eyebrow: 'Pegasus Justice · Oujda',
-    title: 'Nous nous levons pour la justice.',
-    subtitle: 'Depuis Oujda, un combat pour la mémoire, la terre et la justice',
-    ctaPrimary: 'Découvrir notre histoire',
-    ctaSecondary: 'Je veux participer',
+    eyebrow: 'Pegasus Justice',
+    title: 'La dignité vous accompagne.',
+    subtitle: 'Nous documentons les discriminations et créons des ressources multilingues pour les personnes qui défendent leurs droits.',
+    ctaPrimary: 'Rejoignez-nous',
+    ctaSecondary: 'Pourquoi Pegasus ?',
     artLabel:
       'Illustration d’un cheval ailé sombre, campé sur ses jambes, la tête haute ; une fine ligne de lumière rouge parcourt le bord de son aile.',
-    whyEyebrow: 'Pourquoi ce projet',
-    whyTitle: 'Une question que ma famille se pose depuis des générations',
-    whyQuestion: '« Qu’est-il arrivé aux terres de nos grands-parents ? »',
-    whyP1:
-      'Nos aînés font remonter cette histoire à l’époque coloniale. J’ai créé Pegasus Justice pour les écouter, réunir les documents que nous pouvons consulter et comprendre ce qui s’est passé — avec rigueur, sans rien tenir pour prouvé avant qu’il ne le soit.',
-    whyP2:
-      'La recherche commence à Oujda, mais elle ne nous appartient pas seulement. Nous voulons ouvrir un espace aux autres familles qui défendent leurs droits au Maroc, en Afrique et en Europe.',
-    whyLink: 'Lire l’histoire complète de la naissance de ce projet',
-    initiativesEyebrow: 'Initiatives',
-    initiativesTitle: 'Quatre axes de travail',
-    initiativesNote: 'Chaque initiative indique où elle en est. Aucune ne promet plus que ce que nous pouvons faire aujourd’hui.',
-    nextEyebrow: 'Prochaine étape',
-    nextTitle: 'Lisez ce que nous défendons. Et si cela vous touche, rejoignez-nous.',
-    nextText:
-      'Le manifeste énonce nos quatre engagements : dignité, mémoire, preuves et solidarité. Participer, c’est partager un témoignage, traduire, vérifier des sources ou construire des outils.',
+    whyTitle: 'Pourquoi Pegasus ?',
+    whyLead: 'Ses ailes représentent la liberté de se déplacer. Notre travail part des besoins des personnes à leur arrivée.',
+    whyP1: 'À Barcelone, Redouane Mehdi et son colocataire ont reçu deux réponses différentes pour le même appartement. Il a documenté cet écart et saisi la mairie.',
+    whyP2: 'Pegasus Justice applique cette démarche à la défense des droits : consigner les faits, vérifier les sources et aider chacun à trouver un soutien fiable.',
+    whyLink: 'Découvrir l’idée derrière Pegasus Justice',
+    initiativesTitle: 'Ce que nous construisons',
+    initiativesNote: 'Découvrez nos projets et leur état d’avancement.',
+    nextTitle: 'Mettez vos compétences à contribution',
+    nextText: 'Partagez un témoignage, traduisez une ressource, relisez des sources ou aidez-nous à créer des outils. Dites-nous comment vous souhaitez participer.',
     nextManifesto: 'Lire le manifeste',
-    nextParticipate: 'Je veux participer',
+    nextParticipate: 'Rejoignez-nous',
   },
   status: {
     active: 'En cours',
@@ -73,7 +66,7 @@ export const fr: Dict = {
   initiatives: {
     eyebrow: 'Initiatives',
     title: 'Ce que nous construisons',
-    lede: 'Quatre axes de travail nés à Oujda et tournés vers le Maroc, l’Afrique et l’Europe. Chacun dit honnêtement où il en est.',
+    lede: 'Notre travail associe des dossiers publics, un réseau d’aide et des outils pratiques pour les personnes qui défendent leurs droits.',
     listLabel: 'Liste des initiatives',
     readMore: 'Lire la suite',
     initiative: 'Initiative',
@@ -81,18 +74,13 @@ export const fr: Dict = {
   },
   story: {
     eyebrow: 'Notre histoire',
-    storiesEyebrow: 'Récits',
     storiesTitle: 'Récits publiés',
-    noStories:
-      'Le premier récit familial, sur nos terres à Oujda, est en préparation. Il paraîtra dès que nous pourrons l’accompagner de ses sources.',
-    noStoriesCta: 'Vous avez un témoignage ou un document ? Partagez votre histoire.',
     draftBadge: 'Brouillon (développement uniquement)',
-    methodEyebrow: 'Comment nous racontons chaque histoire',
-    methodTitle: 'Quatre éléments, toujours distincts',
+    methodTitle: 'Comment nous documentons un cas',
     method: [
-      { title: 'Témoignage', text: 'Ce dont nos aînés se souviennent et qu’ils racontent, avec leur accord et dans leurs mots.' },
+      { title: 'Témoignage', text: 'Ce que les personnes ont vécu, raconté dans leurs propres mots et avec leur consentement.' },
       { title: 'Chronologie', text: 'Les faits dans l’ordre, chacun marqué comme documenté, témoignage ou à vérifier.' },
-      { title: 'Documents sources', text: 'Ce que chaque document établit, qui le conserve et ce qu’il ne prouve pas.' },
+      { title: 'Documents sources', text: 'Ce que chaque source établit, qui la détient et quand elle a été publiée.' },
       { title: 'Questions ouvertes', text: 'Ce que nous ne savons pas encore, formulé clairement pour pouvoir l’étudier.' },
     ],
   },
@@ -164,20 +152,19 @@ export const fr: Dict = {
     verifiedOn: 'Vérifié le',
   },
   participate: {
-    eyebrow: 'Participer',
-    title: 'Ce combat se mène à plusieurs mains',
-    lede: 'Pas besoin d’être expert. Il suffit de vouloir que les questions de nos familles trouvent une réponse.',
+    eyebrow: 'Rejoignez-nous',
+    title: 'Contribuez à Pegasus Justice',
+    lede: 'Racontez votre expérience, proposez vos compétences ou mettez-nous en contact avec une association.',
     waysTitle: 'Façons de participer',
     ways: [
-      { title: 'Partager un témoignage', text: 'Si votre famille garde une histoire de terres, de déplacements ou de droits niés, nous voulons l’entendre — avec votre accord et à votre rythme.' },
+      { title: 'Partager un témoignage', text: 'Si vous avez subi une discrimination ou rencontré des difficultés à faire valoir vos droits, vous pouvez partager votre expérience en privé et à votre rythme.' },
       { title: 'Traduire', text: 'Darija, arabe, français, espagnol, tamazight ou d’autres langues : aidez-nous à rendre chaque témoignage et chaque guide compréhensibles.' },
       { title: 'Vérifier des sources', text: 'Historiens, archivistes, juristes : aidez-nous à lire les documents, à les situer dans leur contexte et à signaler ce qu’ils ne prouvent pas.' },
       { title: 'Construire des outils', text: 'Développeurs, designers et spécialistes des données pour l’archive, l’annuaire et les futurs outils d’IA.' },
       { title: 'Mettre en lien une association', text: 'Si vous faites partie d’une organisation qui accompagne des migrants, des diasporas ou des familles, parlons de collaboration.' },
     ],
-    registerTitle: 'Inscrivez-vous',
-    registerIntro:
-      '<strong>Partagez votre histoire</strong> ou dites-nous <strong>comment vous souhaitez aider</strong>. Nous lisons chaque inscription et répondons par courriel.',
+    registerTitle: 'Rejoindre Pegasus Justice',
+    registerIntro: 'Inscrivez-vous et dites-nous comment vous aimeriez contribuer. Laissez votre adresse e-mail pour que l’équipe puisse vous recontacter.',
     registerTestimony:
       'Pour partager un témoignage, quelques lignes suffisent pour commencer. N’envoyez ni documents originaux ni données sensibles par ce formulaire : nous verrons ensemble comment le faire en toute sécurité.',
     preferEmail: 'Vous préférez le courriel ? Écrivez-nous à',
@@ -187,7 +174,7 @@ export const fr: Dict = {
   form: {
     name: 'Nom',
     email: 'Courriel',
-    kind: 'Comment souhaitez-vous aider ?',
+    kind: 'Comment souhaitez-vous participer ?',
     kindPlaceholder: 'Choisissez une option',
     kinds: {
       testimonio: 'Partager un témoignage',

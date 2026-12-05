@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import Pegasus from '../../../assets/pegasus-placeholder.svg';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { ROUTES, localePath, localeStaticPaths, t, type Locale } from '../../../i18n';
 import { getPage, getVisibleStories, pageAlternates, storyPath } from '../../../lib/content';
@@ -15,13 +16,19 @@ const barcelona = await getPage('barceloneta', locale);
 const { Content } = await render(page);
 const alternates = await pageAlternates('founder-story', ROUTES.story);
 const stories = await getVisibleStories(locale);
+const join = localePath(locale, `${ROUTES.participate}#register`);
 ---
 
 <BaseLayout locale={locale} title={page.data.title} description={page.data.description} ogType="article" alternates={alternates}>
-  <header class="page-head">
-    <div class="wrap">
-      <p class="eyebrow">{page.data.eyebrow}</p>
-      <h1>{page.data.title}</h1>
+  <header class="page-head origin-head">
+    <div class="wrap origin-grid">
+      <div>
+        <p class="eyebrow">{page.data.eyebrow}</p>
+        <h1>{page.data.title}</h1>
+        <p class="lede">{page.data.lede}</p>
+        <a class="btn btn--primary" href={join}>{ui.nav.participate}</a>
+      </div>
+      <Pegasus class="origin-art" aria-hidden="true" width={720} height={720} />
     </div>
   </header>
 
@@ -39,13 +46,11 @@ const stories = await getVisibleStories(locale);
 
   <section class="section section--tint" aria-labelledby="method">
     <div class="wrap">
-      <p class="eyebrow">{ui.story.methodEyebrow}</p>
       <h2 id="method">{ui.story.methodTitle}</h2>
       <ol class="method" role="list">
         {
-          ui.story.method.map((m, i) => (
+          ui.story.method.map((m) => (
             <li>
-              <span class="n" aria-hidden="true">0{i + 1}</span>
               <h3>{m.title}</h3>
               <p>{m.text}</p>
             </li>
@@ -55,37 +60,57 @@ const stories = await getVisibleStories(locale);
     </div>
   </section>
 
-  <section class="section" aria-labelledby="stories">
-    <div class="wrap">
-      <p class="eyebrow">{ui.story.storiesEyebrow}</p>
-      <h2 id="stories">{ui.story.storiesTitle}</h2>
-      {
-        stories.length === 0 ? (
-          <div class="notice">
-            <p>{ui.story.noStories}</p>
-            <p><a href={localePath(locale, `${ROUTES.participate}#register`)}>{ui.story.noStoriesCta}</a></p>
-          </div>
-        ) : (
-          <ul class="story-list" role="list">
-            {stories.map((s) => (
-              <li>
-                <a href={storyPath(s)}>
-                  <h3>
-                    {s.data.title}
-                    {s.data.draft && <span class="status status--progress">{ui.story.draftBadge}</span>}
-                  </h3>
-                  <p>{s.data.description}</p>
-                </a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
-    </div>
-  </section>
+  {stories.length > 0 && (
+    <section class="section" aria-labelledby="stories">
+      <div class="wrap">
+        <h2 id="stories">{ui.story.storiesTitle}</h2>
+        <ul class="story-list" role="list">
+          {stories.map((s) => (
+            <li>
+              <a href={storyPath(s)}>
+                <h3>
+                  {s.data.title}
+                  {s.data.draft && <span class="status status--progress">{ui.story.draftBadge}</span>}
+                </h3>
+                <p>{s.data.description}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 </BaseLayout>
 
 <style>
+  .origin-head {
+    background: radial-gradient(ellipse at center, rgb(196 59 50 / 0.1), transparent 70%);
+  }
+  .origin-grid {
+    display: grid;
+    align-items: center;
+  }
+  .origin-grid h1 {
+    font-size: clamp(2.4rem, 5vw + 0.65rem, 5.2rem);
+  }
+  .origin-grid :global(.origin-art) {
+    display: none;
+  }
+  @media (min-width: 48rem) {
+    .origin-grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 2rem;
+    }
+    .origin-grid :global(.origin-art) {
+      display: block;
+      width: 100%;
+      justify-self: end;
+      max-width: 27rem;
+    }
+    :global([dir='rtl']) .origin-grid :global(.origin-art) {
+      transform: scaleX(-1);
+    }
+  }
   .notice--case {
     margin-top: 2rem;
   }
@@ -93,30 +118,22 @@ const stories = await getVisibleStories(locale);
     font-size: clamp(1.3rem, 0.8vw + 1rem, 1.6rem);
   }
   .founder :global(h2) {
-    font-size: 1.05rem;
-    font-family: var(--font-body);
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--pj-ivory-mute);
-    margin-top: 0;
+    font-size: clamp(1.55rem, 2vw + 0.7rem, 2.1rem);
+    margin-top: 1.45em;
   }
-  :global([dir='rtl']) .founder :global(h2) {
-    font-family: var(--font-ar-display);
-    letter-spacing: 0;
-    font-size: 1.15rem;
+  .founder :global(h2:first-child) {
+    margin-top: 0;
   }
   .founder :global(p) {
     color: var(--pj-ivory-dim);
   }
-  .founder :global(h2 + p),
-  .founder :global(h2 + p + p) {
+  .founder :global(h2:first-child + p) {
     font-family: var(--font-display);
     font-size: clamp(1.3rem, 1vw + 1rem, 1.6rem);
     line-height: 1.5;
     color: var(--pj-ivory);
   }
-  :global([dir='rtl']) .founder :global(h2 + p),
-  :global([dir='rtl']) .founder :global(h2 + p + p) {
+  :global([dir='rtl']) .founder :global(h2:first-child + p) {
     font-family: var(--font-ar-body);
     line-height: 1.9;
   }
@@ -135,12 +152,6 @@ const stories = await getVisibleStories(locale);
   .method li {
     border-top: 2px solid var(--pj-ember);
     padding-top: 1rem;
-  }
-  .method .n {
-    display: block;
-    font-family: var(--font-display);
-    color: var(--pj-ember-bright);
-    margin-bottom: 0.5rem;
   }
   .method p {
     color: var(--pj-ivory-dim);

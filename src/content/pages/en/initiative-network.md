@@ -6,8 +6,8 @@ number: '02'
 order: 2
 status: preparing
 title: Migrant and diaspora network
-summary: Connecting people with associations, interpreters and services by country, city and language. Oujda and Melilla as a possible first pilot.
-description: A network connecting migrants and diasporas with verified associations, interpreters and services by country, city and language. A possible first pilot — Oujda and Melilla.
+summary: Connecting people with associations, interpreters and services by country, city and language.
+description: A network connecting migrants and diasporas with verified associations, interpreters and services by country, city and language.
 ---
 
 ## Purpose
@@ -21,11 +21,11 @@ Anyone who crosses a border, or whose family lives on the other side, often lose
 - **Practical information.** What services are offered, how to make contact and on what terms.
 - **Dated.** Each entry shows when it was last verified, so no one relies on outdated information.
 
-## A possible first pilot: Oujda and Melilla
+## Starting city by city
 
-Oujda is where our story begins, and Melilla is one of the closest points of contact between Morocco and Europe. We propose these two cities as a possible first pilot: small enough to verify every entry by hand, significant enough to learn from.
+We plan to begin where contributors can verify organisations’ services, languages and contact details directly.
 
-If the pilot works, the same structure can grow city by city: first in other regions of Morocco, then in African countries of origin and transit, and in the European cities where diasporas live.
+As the network grows, local contributors will help keep entries current and identify the gaps people encounter when seeking support.
 
 ## The verified directory
 

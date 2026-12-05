@@ -2,9 +2,9 @@
 translationKey: manifesto
 lang: es
 eyebrow: Manifiesto
-title: Lo que vivieron nuestros abuelos merece ser recordado.
-titleSecond: Lo que sigue sin respuesta merece ser investigado.
-description: Lo que vivieron nuestros abuelos merece ser recordado. Lo que sigue sin respuesta merece ser investigado. Cuatro compromisos —dignidad, memoria, pruebas y solidaridad.
+title: Toda persona merece que la escuchen.
+titleSecond: Toda persona debe poder entender sus derechos.
+description: Pegasus Justice se compromete con la dignidad, el testimonio, el rigor de las fuentes y la solidaridad con quienes defienden sus derechos.
 commitments:
   - id: dignity
     title: Dignidad
@@ -12,10 +12,10 @@ commitments:
       - Toda persona tiene derecho a ser escuchada y tratada con respeto, venga de donde venga y hable la lengua que hable.
       - Contamos cada historia con el consentimiento de quien la vivió. No exponemos a nadie para ganar atención.
   - id: memory
-    title: Memoria
+    title: Testimonio
     body:
-      - Lo que recuerdan nuestros mayores forma parte de la historia, aunque no esté en ningún archivo.
-      - Lo recogemos antes de que se pierda y lo guardamos con cuidado, en sus palabras y en su idioma.
+      - Los relatos de primera mano nos ayudan a entender cómo afectan las normas y las decisiones a la vida de las personas.
+      - Conservamos los testimonios con el consentimiento de quienes los comparten, en sus propias palabras y en su idioma.
   - id: evidence
     title: Pruebas
     body:
@@ -24,8 +24,8 @@ commitments:
   - id: solidarity
     title: Solidaridad
     body:
-      - Empezamos en Oujda, pero nuestra lucha no termina en nuestra familia.
-      - Abrimos este espacio a otras familias y comunidades de Marruecos, África y Europa que defienden sus derechos.
+      - Ayudamos a las personas a encontrar información fiable y a contactar con quienes puedan ofrecerles apoyo.
+      - Acogemos a las personas y comunidades que defienden sus derechos, vivan donde vivan.
 closingTitle: La justicia se defiende de pie.
 closingText: Si compartes estos compromisos, hay sitio para ti.
 ---

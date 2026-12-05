@@ -2,9 +2,9 @@
 translationKey: manifesto
 lang: en
 eyebrow: Manifesto
-title: What our grandparents lived through deserves to be remembered.
-titleSecond: What remains unanswered deserves to be investigated.
-description: What our grandparents lived through deserves to be remembered. What remains unanswered deserves to be investigated. Four commitments — dignity, memory, evidence and solidarity.
+title: Everyone deserves to be heard.
+titleSecond: Everyone should be able to understand their rights.
+description: Pegasus Justice commits to dignity, testimony, evidence and solidarity as people document discrimination and defend their rights.
 commitments:
   - id: dignity
     title: Dignity
@@ -12,10 +12,10 @@ commitments:
       - Every person has the right to be heard and treated with respect, wherever they come from and whatever language they speak.
       - We tell every story with the consent of those who lived it. We do not expose anyone to attract attention.
   - id: memory
-    title: Memory
+    title: Testimony
     body:
-      - What our elders remember is part of history, even when it is in no archive.
-      - We gather it before it is lost, and we keep it with care, in their words and in their language.
+      - First-hand accounts help us understand how rules and decisions affect people’s lives.
+      - We preserve people’s accounts with their consent, in their own words and languages.
   - id: evidence
     title: Evidence
     body:
@@ -24,8 +24,8 @@ commitments:
   - id: solidarity
     title: Solidarity
     body:
-      - We began in Oujda, but our fight does not end with our own family.
-      - We open this space to other families and communities in Morocco, across Africa and in Europe who are defending their rights.
+      - We help people find reliable information and connect with others who can support them.
+      - We welcome people and communities defending their rights wherever they live.
 closingTitle: We stand up for justice.
 closingText: If you share these commitments, there is a place for you.
 ---

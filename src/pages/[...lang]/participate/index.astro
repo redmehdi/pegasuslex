@@ -17,9 +17,9 @@ const emailHref = mailto(`${ui.form.kinds.testimonio} — Pegasus Justice`);
 <BaseLayout locale={locale} title={p.eyebrow} description={`${p.title}. ${p.lede}`} alternates={allAlternates(ROUTES.participate)}>
   <header class="page-head">
     <div class="wrap">
-      <p class="eyebrow">{p.eyebrow}</p>
       <h1>{p.title}</h1>
       <p class="lede">{p.lede}</p>
+      <a class="btn btn--primary" href="#register">{ui.nav.participate}</a>
     </div>
   </header>
 
@@ -36,7 +36,7 @@ const emailHref = mailto(`${ui.form.kinds.testimonio} — Pegasus Justice`);
     <div class="wrap reg-grid">
       <div class="reg-intro">
         <h2 id="register-title">{p.registerTitle}</h2>
-        <p set:html={p.registerIntro} />
+        <p>{p.registerIntro}</p>
         <p>{p.registerTestimony}</p>
         {
           SITE.contactEmail && (
@@ -57,6 +57,9 @@ const emailHref = mailto(`${ui.form.kinds.testimonio} — Pegasus Justice`);
 </BaseLayout>
 
 <style>
+  #register {
+    scroll-margin-block-start: 4.5rem;
+  }
   .ways {
     list-style: none;
     padding: 0;

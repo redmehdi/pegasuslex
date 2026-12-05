@@ -14,6 +14,7 @@ const ui = t(locale);
 const h = ui.home;
 const barcelona = await getPage('barceloneta', locale);
 const to = (p: string) => localePath(locale, p);
+const join = to(`${ROUTES.participate}#register`);
 ---
 
 <BaseLayout locale={locale} title={`Pegasus Justice · ${h.title}`} bareTitle alternates={allAlternates('/')}>
@@ -21,19 +22,16 @@ const to = (p: string) => localePath(locale, p);
     eyebrow={h.eyebrow}
     title={h.title}
     subtitle={h.subtitle}
-    primary={{ href: to(ROUTES.story), label: h.ctaPrimary }}
-    secondary={{ href: to(ROUTES.participate), label: h.ctaSecondary }}
+    primary={{ href: join, label: h.ctaPrimary }}
+    secondary={{ href: to(ROUTES.story), label: h.ctaSecondary }}
     artLabel={h.artLabel}
   />
 
   <section class="section why" aria-labelledby="why">
     <div class="wrap two-col">
-      <div>
-        <p class="eyebrow">{h.whyEyebrow}</p>
-        <h2 id="why">{h.whyTitle}</h2>
-      </div>
+      <h2 id="why">{h.whyTitle}</h2>
       <div class="prose">
-        <p class="big-q">{h.whyQuestion}</p>
+        <p class="origin-lead">{h.whyLead}</p>
         <p>{h.whyP1}</p>
         <p>{h.whyP2}</p>
         <p><a href={to(ROUTES.story)}>{h.whyLink}</a></p>
@@ -45,10 +43,7 @@ const to = (p: string) => localePath(locale, p);
   <section class="section section--tint" aria-labelledby="initiatives">
     <div class="wrap">
       <div class="section-head">
-        <div>
-          <p class="eyebrow">{h.initiativesEyebrow}</p>
-          <h2 id="initiatives">{h.initiativesTitle}</h2>
-        </div>
+        <h2 id="initiatives">{h.initiativesTitle}</h2>
         <p class="section-note">{h.initiativesNote}</p>
       </div>
       <InitiativeList locale={locale} />
@@ -57,15 +52,12 @@ const to = (p: string) => localePath(locale, p);
 
   <section class="section" aria-labelledby="next-step">
     <div class="wrap two-col">
-      <div>
-        <p class="eyebrow">{h.nextEyebrow}</p>
-        <h2 id="next-step">{h.nextTitle}</h2>
-      </div>
+      <h2 id="next-step">{h.nextTitle}</h2>
       <div class="cta-actions">
         <p>{h.nextText}</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href={to(ROUTES.manifesto)}>{h.nextManifesto}</a>
-          <a class="btn btn--ghost" href={to(ROUTES.participate)}>{h.nextParticipate}</a>
+          <a class="btn btn--primary" href={join}>{h.nextParticipate}</a>
+          <a class="btn btn--ghost" href={to(ROUTES.manifesto)}>{h.nextManifesto}</a>
         </div>
       </div>
     </div>
@@ -84,7 +76,7 @@ const to = (p: string) => localePath(locale, p);
       align-items: start;
     }
   }
-  .big-q {
+  .origin-lead {
     font-family: var(--font-display);
     font-size: clamp(1.5rem, 1.4vw + 1rem, 2.1rem);
     line-height: 1.25;
@@ -92,11 +84,11 @@ const to = (p: string) => localePath(locale, p);
     border-inline-start: 3px solid var(--pj-ember);
     padding-inline-start: 1.1rem;
   }
-  :global([dir='rtl']) .big-q {
+  :global([dir='rtl']) .origin-lead {
     font-family: var(--font-ar-display);
     line-height: 1.6;
   }
-  .prose p:not(.big-q) {
+  .prose p:not(.origin-lead) {
     color: var(--pj-ivory-dim);
   }
   .section-head {

@@ -1,31 +1,28 @@
 ---
 translationKey: initiative-memory
 lang: en
-urlSlug: memory-and-land-oujda
+urlSlug: stories-and-evidence
 number: '01'
 order: 1
 status: active
-title: Memory and land in Oujda
-summary: Gathering our elders’ accounts and building a public archive of documents, explaining what each source proves and what remains open.
-description: Preserving the accounts of families in Oujda and building a public archive of documents that explains what each source establishes and which questions remain open.
+title: Stories and evidence
+summary: Build public case records from people’s accounts, timelines and sources that readers can check for themselves.
+description: A public archive of sourced cases about discrimination and access to rights, built with consent and clear links to the evidence.
 ---
 
 ## Purpose
 
-Our elders hold a part of history that is written down nowhere. If we do not gather it now, it will be lost. This initiative exists to preserve those accounts and set them beside the documents we can consult, so that anyone can see what is known, how it is known and what is still missing.
+When someone describes unequal treatment, the details can easily disappear into a series of calls, messages and forms. A case record brings them together so readers can understand what happened, where the information comes from and which questions remain open.
 
-## What we do
+## How we build the record
 
-- **Record testimonies** from our elders, always with their consent, in their language and reviewed by the person who gives them.
-- **Find and catalogue documents**: family papers and records we can consult in public archives.
-- **Explain each source**: what it establishes, what it does not prove, who holds it and when it dates from.
-- **Publish only what can be shared**, respecting people’s privacy and the rights attached to each document.
-- **Keep open questions visible**, so that no one mistakes a hypothesis for a fact.
+- **Listen with consent.** People decide whether and how to share their experience.
+- **Trace the sequence.** Give events a date or period and identify when each source was published.
+- **Show the source.** Link readers to the original reporting or documents and explain what each establishes.
+- **Review what we can publish.** Check permissions and protect the private information people entrust to us.
 
-## Where we are
+## The first case
 
-We are in the listening and gathering phase. We have not yet published documents or conclusions. The public archive will open once the first sources have been reviewed and we can explain clearly what each one shows.
+[The flat in Barceloneta](/our-story/barceloneta/) puts this method into practice. It brings together the rental inquiry, the municipal complaint, the interviews and the later reporting on the judicial outcome.
 
-## How to help
-
-If you are from Oujda or your family has a similar story, if you can read old documents or know the archives where we should look, [write to us from the Get involved page](/participate/).
+[Join us](/participate/#register) to share an account, translate material or help review sources.

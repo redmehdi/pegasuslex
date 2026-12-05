@@ -1,20 +1,18 @@
 ---
-# REVISIÓN HUMANA OBLIGATORIA antes de publicar: texto en primera persona de Redouane Mehdi.
 translationKey: founder-story
 lang: es
-eyebrow: Nuestra lucha
-title: ¿Qué pasó con las tierras de nuestros abuelos?
-description: Por qué nace Pegasus Justice — una familia de Oujda que lleva generaciones preguntándose qué pasó con las tierras de sus abuelos, contado en primera persona por su fundador, Redouane Mehdi.
+eyebrow: Nuestra historia
+title: La idea detrás de Pegasus Justice
+description: Por qué Pegasus Justice eligió el caballo alado para representar la libertad de moverse y ayuda a documentar la discriminación, entender los derechos y encontrar apoyo.
+lede: La libertad de moverse. La dignidad de que te escuchen.
 ---
 
-## Por qué creé esta web
+## ¿Por qué Pegasus?
 
-Me llamo Redouane Mehdi.
+El caballo alado está presente en nuestro nombre y en nuestra forma de trabajar. Sus alas representan la libertad de moverse. Sus patas se apoyan con firmeza en el suelo: ante la discriminación, hace falta una manera concreta de dejar constancia de lo ocurrido, entender las opciones y saber a quién acudir.
 
-Creé Pegasus Justice porque en mi familia llevamos generaciones preguntándonos qué pasó con las tierras de nuestros abuelos. La historia que nos contaron nuestros mayores se remonta a la época colonial. Queremos escucharles, recuperar los documentos que podamos consultar y entender lo que ocurrió. Esta web nace para dejar constancia de esa búsqueda y abrir un espacio para otras familias que también defienden sus derechos y buscan respuestas.
+## La experiencia que orienta nuestro trabajo
 
-No escribo desde la certeza, sino desde la pregunta. Lo que sabemos hoy es lo que nos contaron quienes vinieron antes. Ese relato merece respeto, y por eso lo trato como lo que es: un testimonio. Mi tarea es escucharlo bien, ponerlo por escrito y contrastarlo con todo documento que podamos encontrar.
+Cuando el ingeniero informático Redouane Mehdi solicitó alquilar un piso en Barcelona, la inmobiliaria le dijo que había elegido a otra persona. Su compañero de piso preguntó por la misma vivienda y le ofrecieron una visita. Redouane documentó el trato desigual y llevó su denuncia a la Oficina para la No Discriminación del Ayuntamiento.
 
-No publicaré nombres, acusaciones ni conclusiones que no pueda sostener con fuentes. Cuando algo esté documentado, lo diré y mostraré el documento. Cuando solo sea memoria familiar, también lo diré. Y lo que siga sin respuesta quedará a la vista, como pregunta abierta.
-
-Empiezo por Oujda porque es donde está mi familia. Pero sé que no somos los únicos. Hay muchas familias en Marruecos, en África y en Europa —muchas de ellas, familias migrantes— con preguntas parecidas y sin un lugar donde ordenarlas. Si es tu caso, este espacio también es tuyo.
+Esa experiencia da a Pegasus Justice un punto de partida concreto. El proyecto mantiene un registro público de casos respaldados por fuentes, prepara un directorio de organizaciones de apoyo y diseña herramientas multilingües para facilitar la comprensión de la información oficial.

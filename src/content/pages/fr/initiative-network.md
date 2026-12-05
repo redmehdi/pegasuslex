@@ -6,8 +6,8 @@ number: '02'
 order: 2
 status: preparing
 title: Réseau des migrants et des diasporas
-summary: Mettre les personnes en lien avec des associations, des interprètes et des services selon le pays, la ville et la langue. Oujda et Melilla, premier pilote possible.
-description: 'Un réseau qui met les migrants et les diasporas en lien avec des associations, des interprètes et des services vérifiés selon le pays, la ville et la langue. Premier pilote possible : Oujda et Melilla.'
+summary: Mettre les personnes en lien avec des associations, des interprètes et des services selon le pays, la ville et la langue.
+description: Un réseau qui met les migrants et les diasporas en lien avec des associations, des interprètes et des services vérifiés selon le pays, la ville et la langue.
 ---
 
 ## Objectif
@@ -21,11 +21,11 @@ Quiconque traverse une frontière, ou dont la famille vit de l’autre côté, p
 - **Des informations pratiques.** Quels services sont proposés, comment prendre contact et à quelles conditions.
 - **Datées.** Chaque fiche indique sa dernière vérification, pour que personne ne se fie à des données périmées.
 
-## Un premier pilote possible : Oujda et Melilla
+## Commencer ville par ville
 
-Oujda est le point de départ de notre histoire, et Melilla l’un des points de contact les plus proches entre le Maroc et l’Europe. Nous proposons ces deux villes comme premier pilote possible : assez petit pour vérifier chaque fiche à la main, assez significatif pour en tirer des enseignements.
+Nous prévoyons de commencer là où des personnes peuvent vérifier directement les services, les langues de travail et les coordonnées des organismes.
 
-Si le pilote fonctionne, la même structure pourra s’étendre ville après ville : d’abord dans d’autres régions du Maroc, puis dans les pays africains d’origine et de transit, et dans les villes européennes où vivent les diasporas.
+À mesure que le réseau s’étendra, les personnes qui contribuent localement aideront à tenir les fiches à jour et à repérer les difficultés d’accès à l’aide.
 
 ## L’annuaire vérifié
 

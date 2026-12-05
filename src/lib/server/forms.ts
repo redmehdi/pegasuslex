@@ -45,12 +45,19 @@ export function failure(
   return { ok: false, status, message: t(locale).messages[kind], errors, redirect: errorPage(locale) };
 }
 
+const unavailableDbCodes = new Set([
+  'ER_ACCESS_DENIED_ERROR', 'ER_DBACCESS_DENIED_ERROR', 'ER_BAD_DB_ERROR',
+  'ECONNREFUSED', 'ECONNRESET', 'ETIMEDOUT', 'EHOSTUNREACH', 'ENOTFOUND', 'EAI_AGAIN',
+]);
+
 export function serverFailure(locale: Locale, err: unknown): FormResult {
   if (err instanceof DbNotConfiguredError) {
     console.error('[forms] database not configured');
     return failure(locale, 'unavailable');
   }
-  console.error('[forms] database error:', (err as Error)?.message ?? err);
+  const code = err instanceof Error && 'code' in err && typeof err.code === 'string' ? err.code : undefined;
+  console.error('[forms] database error:', code ?? 'unknown error');
+  if (code && unavailableDbCodes.has(code)) return failure(locale, 'unavailable');
   return failure(locale, 'error');
 }
 

@@ -2,15 +2,15 @@
 
 Public website of **Pegasus Justice** — <https://pegasuslex.eu>.
 
-An independent initiative born in Oujda, Morocco: memory, land and justice. The site is
-published in four complete editions:
+An independent initiative that documents discrimination and builds multilingual resources
+for people defending their rights. The site is published in four editions:
 
 | Edition | URL | Homepage headline |
 | ------- | --- | ----------------- |
-| English (default) | `https://pegasuslex.eu/` | We stand up for justice. |
-| Français | `https://pegasuslex.eu/fr/` | Nous nous levons pour la justice. |
-| Español | `https://pegasuslex.eu/es/` | La justicia se defiende de pie. |
-| العربية (Modern Standard Arabic, RTL) | `https://pegasuslex.eu/ar/` | نقف دفاعًا عن العدالة. |
+| English (default) | `https://pegasuslex.eu/` | Dignity travels with you. |
+| Français | `https://pegasuslex.eu/fr/` | La dignité vous accompagne. |
+| Español | `https://pegasuslex.eu/es/` | La dignidad viaja contigo. |
+| العربية (Modern Standard Arabic, RTL) | `https://pegasuslex.eu/ar/` | كرامتك ترافقك أينما ذهبت |
 
 Moroccan Darija may be added later for selected stories, guides or community resources.
 
@@ -32,7 +32,7 @@ cp .env.example .env   # then fill in DB_* (and SMTP_* if you want emails)
 npm run dev        # dev server at http://localhost:4321 (shows drafts, marked BORRADOR)
 npm run check      # Astro + TypeScript diagnostics
 npm run build      # astro check + build: public pages → dist/, Node server → dist-server/
-npm start          # run the production server (dist-server/entry.mjs), port 8080 by default
+npm start          # run the production server with .env if present, port 8080 by default
 npm run preview    # same, through Astro's preview command
 ```
 
@@ -90,7 +90,9 @@ How it works:
   says that confirmation will be requested by email before anything is sent. Configure SMTP
   before promoting the newsletter.
 - If the database is not configured or unreachable, the forms answer «El formulario no está
-  disponible en este momento» (HTTP 503). The rest of the site keeps working.
+  disponible en este momento» (HTTP 503). For `ER_ACCESS_DENIED_ERROR`, verify the database
+  user, password, database access and allowed source host in hPanel. The rest of the site
+  keeps working.
 - **Reading submissions:** hPanel → Databases → **phpMyAdmin** → tables `registrations` and
   `newsletter_subscribers` (Export → CSV for a list of confirmed subscribers:
   `WHERE status = 'confirmado'`). Each subscriber has an `unsubscribe_token`. Every
@@ -341,7 +343,7 @@ equivalents: `/manifiesto` → `/es/manifesto/`, `/darija` → `/ar/`, etc. (see
 
 **Needs human review before publication**
 
-- The founder's first-person copy in all four languages
+- The founder's origin story in all four languages
   (`src/content/pages/*/founder-story.md`).
 - All Arabic editorial copy (`src/i18n/ui/ar.ts`, `src/content/pages/ar/`), by a native
   editor of Modern Standard Arabic.

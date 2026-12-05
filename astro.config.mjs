@@ -4,7 +4,10 @@ import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
 
 /** Pages that must never appear in the sitemap (results, forms, errors). */
-const NOT_IN_SITEMAP = ['/404', '/participate/thanks/', '/newsletter/', '/form-error/', '/api/'];
+const NOT_IN_SITEMAP = [
+  '/404', '/participate/thanks/', '/newsletter/', '/form-error/', '/api/',
+  '/memory-and-land-oujda', '/memoria-y-tierra-oujda',
+];
 
 export default defineConfig({
   site: 'https://pegasuslex.eu',
@@ -24,7 +27,11 @@ export default defineConfig({
   redirects: {
     '/nuestra-lucha': '/es/our-story/',
     '/iniciativas': '/es/initiatives/',
-    '/iniciativas/memoria-y-tierra-oujda': '/es/initiatives/memory-and-land-oujda/',
+    '/iniciativas/memoria-y-tierra-oujda': '/es/initiatives/stories-and-evidence/',
+    '/initiatives/memory-and-land-oujda': '/initiatives/stories-and-evidence/',
+    '/fr/initiatives/memory-and-land-oujda': '/fr/initiatives/stories-and-evidence/',
+    '/es/initiatives/memory-and-land-oujda': '/es/initiatives/stories-and-evidence/',
+    '/ar/initiatives/memory-and-land-oujda': '/ar/initiatives/stories-and-evidence/',
     '/iniciativas/red-de-migrantes-y-diasporas': '/es/initiatives/migrant-diaspora-network/',
     '/iniciativas/ia-para-defender-derechos': '/es/initiatives/ai-for-rights/',
     '/iniciativas/asociacion-pegasus': '/es/initiatives/pegasus-association/',

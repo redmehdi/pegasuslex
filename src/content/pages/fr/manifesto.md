@@ -2,9 +2,9 @@
 translationKey: manifesto
 lang: fr
 eyebrow: Manifeste
-title: Ce qu’ont vécu nos grands-parents mérite d’être rappelé.
-titleSecond: Ce qui reste sans réponse mérite d’être examiné.
-description: Ce qu’ont vécu nos grands-parents mérite d’être rappelé. Ce qui reste sans réponse mérite d’être examiné. Quatre engagements — dignité, mémoire, preuves et solidarité.
+title: Chacun mérite d’être entendu.
+titleSecond: Chacun doit pouvoir comprendre ses droits.
+description: Pegasus Justice s’engage pour la dignité, le témoignage, la rigueur des sources et la solidarité avec les personnes qui défendent leurs droits.
 commitments:
   - id: dignity
     title: Dignité
@@ -12,10 +12,10 @@ commitments:
       - Toute personne a le droit d’être écoutée et traitée avec respect, d’où qu’elle vienne et quelle que soit la langue qu’elle parle.
       - Nous racontons chaque histoire avec l’accord de celles et ceux qui l’ont vécue. Nous n’exposons personne pour attirer l’attention.
   - id: memory
-    title: Mémoire
+    title: Témoignage
     body:
-      - Ce dont se souviennent nos aînés fait partie de l’histoire, même lorsque cela ne figure dans aucune archive.
-      - Nous le recueillons avant qu’il ne se perde, et nous le conservons avec soin, dans leurs mots et dans leur langue.
+      - Les récits de première main nous aident à comprendre les effets des règles et des décisions sur la vie des personnes.
+      - Nous conservons les témoignages avec l’accord des personnes, dans leurs propres mots et leurs propres langues.
   - id: evidence
     title: Preuves
     body:
@@ -24,8 +24,8 @@ commitments:
   - id: solidarity
     title: Solidarité
     body:
-      - Nous avons commencé à Oujda, mais notre combat ne s’arrête pas à notre famille.
-      - Nous ouvrons cet espace à d’autres familles et communautés du Maroc, d’Afrique et d’Europe qui défendent leurs droits.
+      - Nous aidons chacun à trouver des informations fiables et à entrer en contact avec des personnes qui peuvent lui apporter du soutien.
+      - Nous accueillons les personnes et les communautés qui défendent leurs droits, où qu’elles vivent.
 closingTitle: Nous nous levons pour la justice.
 closingText: Si vous partagez ces engagements, vous avez votre place parmi nous.
 ---

@@ -4,8 +4,7 @@
  */
 export const en = {
   meta: {
-    siteDescription:
-      'From Oujda, a fight for memory, land and justice. Testimonies, documents and tools to defend people’s rights in Morocco, Africa and Europe.',
+    siteDescription: 'Pegasus Justice documents discrimination and builds multilingual resources to help people understand their rights and find support.',
     ogImageAlt:
       'Pegasus Justice: a dark winged horse on a black background, with a thin red line of light along its wing.',
   },
@@ -26,7 +25,7 @@ export const en = {
     initiatives: 'Initiatives',
     directory: 'Directory',
     manifesto: 'Manifesto',
-    participate: 'Get involved',
+    participate: 'Join us',
     privacy: 'Privacy',
     cookies: 'Cookies',
   },
@@ -36,34 +35,28 @@ export const en = {
     missingText: 'Read it in another language, or go to the homepage:',
   },
   footer: {
-    tagline: 'An independent initiative. From Oujda, for memory, land and justice.',
+    tagline: 'An independent initiative for dignity, evidence and access to rights.',
     legal: 'This website does not provide legal advice.',
   },
   home: {
-    eyebrow: 'Pegasus Justice · Oujda',
-    title: 'We stand up for justice.',
-    subtitle: 'From Oujda, a fight for memory, land and justice',
-    ctaPrimary: 'Read our story',
-    ctaSecondary: 'I want to help',
+    eyebrow: 'Pegasus Justice',
+    title: 'Dignity travels with you.',
+    subtitle: 'We document discrimination and build multilingual resources for people defending their rights.',
+    ctaPrimary: 'Join us',
+    ctaSecondary: 'Why Pegasus?',
     artLabel:
       'Illustration of a dark winged horse, standing firm with its head raised; a thin red line of light runs along the edge of its wing.',
-    whyEyebrow: 'Why this exists',
-    whyTitle: 'A question my family has been asking for generations',
-    whyQuestion: '“What happened to our grandparents’ land?”',
-    whyP1:
-      'Our elders trace this story back to the colonial period. I created Pegasus Justice to listen to them, gather the documents we can consult and understand what happened — carefully, and without treating anything as proven before it is.',
-    whyP2:
-      'The search begins in Oujda, but it is not ours alone. We want to open a space for other families defending their rights in Morocco, across Africa and in Europe.',
-    whyLink: 'Read the full story of why this project began',
-    initiativesEyebrow: 'Initiatives',
-    initiativesTitle: 'Four lines of work',
-    initiativesNote: 'Each initiative says where it stands. None promises more than we can do today.',
-    nextEyebrow: 'Next step',
-    nextTitle: 'Read what we stand for. And if this touches you, join us.',
-    nextText:
-      'The manifesto sets out our four commitments: dignity, memory, evidence and solidarity. Helping can mean sharing a testimony, translating, reviewing sources or building technology.',
+    whyTitle: 'Why Pegasus?',
+    whyLead: 'Its wings stand for the freedom to move. Our work starts with what people need when they arrive.',
+    whyP1: 'In Barcelona, Redouane Mehdi and his flatmate got different answers about the same flat. He documented the difference and took his complaint to the city.',
+    whyP2: 'Pegasus Justice brings that approach to the work of defending rights: keep a record, check the evidence and help people find reliable support.',
+    whyLink: 'Explore the idea behind Pegasus Justice',
+    initiativesTitle: 'What we’re building',
+    initiativesNote: 'Explore the work and see where each initiative stands.',
+    nextTitle: 'Put your skills to work',
+    nextText: 'Share a testimony, translate a resource, review sources or help build the tools. Tell us where you’d like to contribute.',
     nextManifesto: 'Read the manifesto',
-    nextParticipate: 'I want to help',
+    nextParticipate: 'Join us',
   },
   status: {
     active: 'In progress',
@@ -75,7 +68,7 @@ export const en = {
   initiatives: {
     eyebrow: 'Initiatives',
     title: 'What we are building',
-    lede: 'Four lines of work that begin in Oujda and look towards Morocco, Africa and Europe. Each one says honestly where it stands.',
+    lede: 'Our work brings together public records, a support network and practical tools for people defending their rights.',
     listLabel: 'List of initiatives',
     readMore: 'Read more',
     initiative: 'Initiative',
@@ -83,18 +76,13 @@ export const en = {
   },
   story: {
     eyebrow: 'Our story',
-    storiesEyebrow: 'Stories',
     storiesTitle: 'Published accounts',
-    noStories:
-      'The first family account, about our land in Oujda, is in preparation. It will appear once we can publish it with its sources.',
-    noStoriesCta: 'Do you have a testimony or a document? Share your story.',
     draftBadge: 'Draft (development only)',
-    methodEyebrow: 'How we tell each story',
-    methodTitle: 'Four parts, always kept separate',
+    methodTitle: 'How we document a case',
     method: [
-      { title: 'Testimony', text: 'What our elders remember and tell, with their consent and in their own words.' },
+      { title: 'Testimony', text: 'What people experienced, shared in their own words and with their consent.' },
       { title: 'Timeline', text: 'Events in order, each marked as documented, testimony or to be verified.' },
-      { title: 'Source documents', text: 'What each document establishes, who holds it and what it does not prove.' },
+      { title: 'Source documents', text: 'What each source establishes, who holds it and when it was published.' },
       { title: 'Open questions', text: 'What we still do not know, written clearly so it can be investigated.' },
     ],
   },
@@ -166,20 +154,19 @@ export const en = {
     verifiedOn: 'Verified on',
   },
   participate: {
-    eyebrow: 'Get involved',
-    title: 'This fight takes many hands',
-    lede: 'You do not need to be an expert. You only need to want our families’ questions answered.',
+    eyebrow: 'Join us',
+    title: 'Build with Pegasus Justice',
+    lede: 'Share an experience, put your skills to work or connect us with an organisation.',
     waysTitle: 'Ways to help',
     ways: [
-      { title: 'Share a testimony', text: 'If your family holds a story about land, displacement or rights denied, we want to hear it — with your consent and at your own pace.' },
+      { title: 'Share a testimony', text: 'If you’ve experienced discrimination or had difficulty accessing your rights, you can share your experience privately and at your own pace.' },
       { title: 'Translate', text: 'Darija, Arabic, French, Spanish, Tamazight or other languages: help make every testimony and every guide understood.' },
       { title: 'Review sources', text: 'Historians, archivists, lawyers: help us read documents, place them in context and point out what they do not prove.' },
       { title: 'Build technology', text: 'Developers, designers and data specialists for the archive, the directory and the future AI tools.' },
       { title: 'Connect an association', text: 'If you are part of an organisation supporting migrants, diasporas or families, let us talk about working together.' },
     ],
-    registerTitle: 'Register',
-    registerIntro:
-      '<strong>Share your story</strong> or tell us <strong>how you would like to help</strong>. We read every registration and reply by email.',
+    registerTitle: 'Join Pegasus Justice',
+    registerIntro: 'Register your interest and tell us how you’d like to contribute. Leave your email so the team can follow up.',
     registerTestimony:
       'If you want to share a testimony, a few lines are enough to start. Do not send original documents or sensitive data through this form: we will talk about how to do that safely.',
     preferEmail: 'Prefer email? Write to us at',
@@ -189,7 +176,7 @@ export const en = {
   form: {
     name: 'Name',
     email: 'Email',
-    kind: 'How would you like to help?',
+    kind: 'How would you like to take part?',
     kindPlaceholder: 'Choose an option',
     kinds: {
       testimonio: 'Share a testimony',
@@ -212,7 +199,7 @@ export const en = {
     consentBefore: 'I have read the',
     consentLink: 'privacy policy',
     consentAfter: 'and agree that Pegasus Justice stores these details in order to reply to me.',
-    submit: 'Send my registration',
+    submit: 'Send registration',
     sending: 'Sending…',
     required: 'All fields without “(optional)” are required.',
     honeypot: 'Do not fill in this field',
