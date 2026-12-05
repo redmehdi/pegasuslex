@@ -8,7 +8,7 @@ interface Props {
 const { lang } = Astro.props;
 const isDarija = lang === 'ary';
 const nav = isDarija ? NAV_DARIJA : NAV_ES;
-const path = Astro.url.pathname;
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 
 const isCurrent = (href: string) =>
   href === '/' || href === '/darija/' ? path === href : path.startsWith(href);

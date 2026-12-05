@@ -1,6 +1,7 @@
 ---
 import { SITE } from '../config/site';
 import Logo from './Logo.astro';
+import NewsletterForm from './NewsletterForm.astro';
 
 interface Props {
   lang: 'es' | 'ary';
@@ -9,6 +10,8 @@ const { lang } = Astro.props;
 const isDarija = lang === 'ary';
 const year = new Date().getFullYear();
 ---
+
+<NewsletterForm lang={lang} source={isDarija ? 'pie-darija' : 'pie'} />
 
 <footer class="site-footer">
   <div class="wrap grid">
@@ -29,6 +32,7 @@ const year = new Date().getFullYear();
             <>
               <li><a href="/darija/">الصفحة الرئيسية</a></li>
               <li><a href="/darija/manifiesto/">البيان ديالنا</a></li>
+              <li><a href="/privacidad/" hreflang="es">الخصوصية (بالإسبانية)</a></li>
               <li><a href="/" lang="es" dir="ltr">Español</a></li>
             </>
           ) : (
@@ -37,6 +41,7 @@ const year = new Date().getFullYear();
               <li><a href="/iniciativas/">Iniciativas</a></li>
               <li><a href="/manifiesto/">Manifiesto</a></li>
               <li><a href="/colabora/">Colabora</a></li>
+              <li><a href="/privacidad/">Privacidad</a></li>
               <li><a href="/darija/" lang="ary" dir="rtl" hreflang="ary">الدارجة</a></li>
             </>
           )

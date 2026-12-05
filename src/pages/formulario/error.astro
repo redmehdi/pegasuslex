@@ -1,0 +1,14 @@
+---
+import ResultPage from '../../components/ResultPage.astro';
+---
+
+<ResultPage title="No hemos podido guardar tu envío" eyebrow="Formulario" back={{ href: '/colabora/#registro', label: 'Volver al formulario' }}>
+  <p>Puede deberse a alguna de estas razones:</p>
+  <ul>
+    <li>Falta un campo obligatorio o el correo no es válido.</li>
+    <li>No marcaste la casilla de consentimiento.</li>
+    <li>Has enviado varios formularios seguidos: espera unos minutos.</li>
+    <li>El servicio no está disponible ahora mismo: inténtalo más tarde.</li>
+  </ul>
+  <p>Vuelve atrás con el navegador para recuperar lo que escribiste.</p>
+</ResultPage>
