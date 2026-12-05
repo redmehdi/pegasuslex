@@ -40,8 +40,12 @@ Dans une base de données MySQL chez l’hébergeur web de Pegasus Justice (Host
 - Lettre d’information : tant que vous restez abonné. Lorsque vous vous désinscrivez, nous cessons de vous écrire.
 - Abonnements non confirmés : supprimés au bout de 30 jours.
 
+## Publicité
+
+Certaines pages affichent des annonces de **Google AdSense**. Sur ces pages, Google (Google Ireland Limited) reçoit des données techniques de votre navigateur, comme votre adresse IP, et peut utiliser des cookies, selon les choix que vous faites dans le message de consentement de Google. Google traite ces données sous sa propre responsabilité, comme l’expliquent sa [politique de confidentialité](https://policies.google.com/privacy?hl=fr) et la page [comment Google utilise les informations des sites qui utilisent ses services](https://policies.google.com/technologies/partner-sites?hl=fr). Les données que vous nous envoyez par nos formulaires ne sont jamais transmises à Google ni utilisées à des fins publicitaires. La page d’inscription n’affiche jamais d’annonces. Détails dans la [politique relative aux cookies](/fr/cookies/).
+
 ## Vos droits
 
 Vous pouvez demander à accéder à vos données, à les rectifier ou à les supprimer, à en limiter l’usage ou à vous y opposer, ou à les recevoir dans un format portable. Chaque lettre d’information contient un lien de désinscription. Si vous estimez que nous n’avons pas traité vos données correctement, vous pouvez saisir l’autorité de protection des données compétente.
 
-Le site ne dépose aucun cookie : voir la [politique relative aux cookies](/fr/cookies/).
+Les cookies et la publicité sont expliqués dans la [politique relative aux cookies](/fr/cookies/).

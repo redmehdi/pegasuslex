@@ -40,8 +40,12 @@ En una base de datos MySQL del alojamiento web de Pegasus Justice (Hostinger), q
 - Boletín: mientras sigas suscrito. Al darte de baja dejamos de enviarte correos.
 - Suscripciones no confirmadas: se eliminan pasados 30 días.
 
+## Publicidad
+
+Algunas páginas muestran anuncios de **Google AdSense**. En esas páginas, Google (Google Ireland Limited) recibe datos técnicos de tu navegador, como tu dirección IP, y puede usar cookies según las opciones que elijas en el mensaje de consentimiento de Google. Google trata esos datos bajo su propia responsabilidad, como explican su [política de privacidad](https://policies.google.com/privacy?hl=es) y la página sobre [cómo usa Google la información de los sitios que utilizan sus servicios](https://policies.google.com/technologies/partner-sites?hl=es). Los datos que nos envías por nuestros formularios nunca se comparten con Google ni se usan para publicidad. La página de registro nunca muestra anuncios. Más detalles en la [política de cookies](/es/cookies/).
+
 ## Tus derechos
 
 Puedes pedirnos acceder a tus datos, corregirlos, borrarlos, limitar su uso, oponerte a él o recibirlos en un formato portable. Cada boletín incluye un enlace para darte de baja. Si crees que no hemos tratado bien tus datos, puedes reclamar ante la autoridad de protección de datos competente.
 
-El sitio no instala cookies: consulta la [política de cookies](/es/cookies/).
+Las cookies y la publicidad se explican en la [política de cookies](/es/cookies/).

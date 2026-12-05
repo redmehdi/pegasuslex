@@ -6,8 +6,8 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MissingTranslation from '../components/MissingTranslation.astro';
-import { SITE } from '../config/site';
-import { LOCALES, OG_LOCALE, dirOf, t, type Locale } from '../i18n';
+import { ADSENSE, SITE, adsAllowed } from '../config/site';
+import { LOCALES, OG_LOCALE, dirOf, splitPath, t, type Locale } from '../i18n';
 import type { Alternates } from '../lib/content';
 
 export interface Props {
@@ -53,6 +53,10 @@ const hreflangs = alternates
 const xDefault = alternates?.en ? new URL(alternates.en, Astro.site).href : null;
 const ogAlternateLocales = hreflangs.filter((h) => h.lang !== locale).map((h) => OG_LOCALE[h.lang]);
 const missing = alternates ? LOCALES.filter((l) => !alternates[l]) : [];
+
+// AdSense: same exclusions in every language (checked on the language-neutral path).
+// No ads on noindex pages (drafts, results, newsletter, 404).
+const showAds = !noindex && adsAllowed(splitPath(path).path);
 ---
 
 <!doctype html>
@@ -85,6 +89,16 @@ const missing = alternates ? LOCALES.filter((l) => !alternates[l]) : [];
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={desc} />
     <meta name="twitter:image" content={ogImageUrl} />
+    {
+      showAds && (
+        <script
+          is:inline
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE.client}`}
+          crossorigin="anonymous"
+        />
+      )
+    }
     <slot name="head" />
   </head>
   <body>

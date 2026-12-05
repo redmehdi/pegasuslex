@@ -3,34 +3,31 @@ translationKey: cookies
 lang: fr
 eyebrow: Cookies
 title: Politique relative aux cookies
-lede: En bref — ce site n’utilise pas de cookies.
-description: Pegasus Justice ne dépose aucun cookie et n’utilise ni mesure d’audience, ni publicité, ni traceurs tiers. Ce que cela signifie, et ce qui pourrait le changer.
+lede: 'Pegasus Justice ne dépose aucun cookie qui lui soit propre. Certaines pages affichent des annonces Google : Google peut y utiliser des cookies, uniquement dans la limite de vos choix de consentement.'
+description: Quels cookies sont utilisés sur pegasuslex.eu — aucun qui nous soit propre, et des cookies publicitaires Google AdSense sur certaines pages, sous réserve de votre consentement.
 updatedLabel: Mise à jour
 ---
 
-## Les cookies sur ce site
+## Nos propres cookies
 
-Ce site **ne dépose aucun cookie** — ni pour la mesure d’audience, ni pour la publicité, ni pour mémoriser des préférences. C’est pourquoi il n’y a pas de bandeau cookies : il n’y a rien à accepter ni à refuser.
+Pegasus Justice **ne dépose aucun cookie qui lui soit propre** : ni mesure d’audience, ni outil de statistiques, ni cookie de préférences. L’envoi d’un formulaire ou l’abonnement à la lettre d’information ne crée pas non plus de cookie ; ce que vous envoyez est conservé comme décrit dans la [politique de confidentialité](/fr/privacy/).
 
-## Ce que nous n’utilisons pas
+## Publicité (Google AdSense)
 
-- **Aucun outil de mesure d’audience ou de statistiques.**
-- **Aucune publicité**, ni aucune régie publicitaire.
-- **Aucun module de réseaux sociaux ni contenu tiers intégré** qui se chargerait à l’ouverture d’une page.
-- **Aucune police ni script externe** : les polices de caractères sont servies depuis notre propre serveur.
+Pour contribuer au financement du projet, certaines pages affichent des annonces diffusées par **Google AdSense** (Google Ireland Limited). Sur ces pages, Google peut utiliser des cookies ou des technologies similaires pour afficher des annonces, limiter leur répétition, mesurer leurs performances et prévenir la fraude — et, si vous l’acceptez, pour les personnaliser.
 
-## Lorsque vous utilisez les formulaires
+- **Votre consentement d’abord.** Les visiteurs de l’Espace économique européen, du Royaume-Uni et de Suisse voient un message de consentement de Google avant toute utilisation de cookies publicitaires non essentiels. Si vous refusez, Google peut tout de même afficher des annonces non personnalisées, qui n’utilisent que les cookies nécessaires à la limitation de la répétition, à la prévention de la fraude et aux statistiques.
+- **Modifier votre choix.** Vous pouvez rouvrir le message de consentement depuis le lien « Paramètres de confidentialité et des cookies » que Google affiche sur les pages avec annonces, gérer vos préférences publicitaires sur [adssettings.google.com](https://adssettings.google.com/) ou supprimer les cookies dans votre navigateur.
+- **En savoir plus :** [comment Google utilise les informations des sites qui utilisent ses services](https://policies.google.com/technologies/partner-sites?hl=fr) et [comment Google utilise les cookies publicitaires](https://policies.google.com/technologies/ads?hl=fr).
 
-L’envoi du formulaire d’inscription ou l’abonnement à la lettre d’information ne crée aucun cookie. Ce que vous envoyez est conservé comme décrit dans la [politique de confidentialité](/fr/privacy/).
+## Pages sans publicité
 
-## Liens vers d’autres services
+Nous ne chargeons jamais de publicité sur notre histoire et les récits que nous publions, sur les pages de participation et d’inscription, les pages de la lettre d’information, les messages des formulaires, la politique de confidentialité ni sur cette page — dans aucune langue.
 
-Le bouton « Partager sur WhatsApp » est un simple lien. Rien n’est transmis à WhatsApp tant que vous ne cliquez pas. Une fois sur WhatsApp ou tout autre site externe, c’est la politique de ce site qui s’applique.
+## Autres services
+
+Les polices sont servies depuis notre propre serveur. Le bouton « Partager sur WhatsApp » est un simple lien : rien n’est transmis à WhatsApp tant que vous ne cliquez pas, et c’est ensuite la politique de WhatsApp qui s’applique.
 
 ## Journaux du serveur
 
 Comme tout site web, notre hébergeur peut conserver des journaux techniques standard (par exemple l’heure d’une requête et l’adresse IP) pour la sécurité et le bon fonctionnement du service. Ce ne sont pas des cookies et ils ne servent pas à profiler les visiteurs.
-
-## Si cela change
-
-Si nous ajoutons un jour un outil nécessitant des cookies, nous mettrons d’abord cette page à jour et nous demanderons votre consentement avant de déposer tout cookie non essentiel.
