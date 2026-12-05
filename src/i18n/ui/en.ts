@@ -49,7 +49,7 @@ export const en = {
     whyTitle: 'Why Pegasus?',
     whyLead: 'Its wings stand for the freedom to move. Our work starts with what people need when they arrive.',
     whyP1: 'In Barcelona, Redouane Mehdi and his flatmate got different answers about the same flat. He documented the difference and took his complaint to the city.',
-    whyP2: 'Pegasus Justice brings that approach to the work of defending rights: keep a record, check the evidence and help people find reliable support.',
+    whyP2: 'Pegasus Justice builds on that approach by preserving accounts, checking sources and helping people find reliable support.',
     whyLink: 'Explore the idea behind Pegasus Justice',
     initiativesTitle: 'What we’re building',
     initiativesNote: 'Explore the work and see where each initiative stands.',

@@ -116,6 +116,8 @@ commit it). `PUBLIC_CONTACT_EMAIL` is read **at build time**; all the others are
 | `DB_NAME` | yes | `u123456789_pegasus` |
 | `DB_USER` | yes | `u123456789_pegasus` |
 | `DB_PASSWORD` | yes | The database user's password. |
+| `DB_TLS` | for MySQL over TLS | Set to `true` and use the database server’s DNS hostname in `DB_HOST`. |
+| `DB_TLS_CA_FILE` | for a private CA | Path to the provider’s PEM CA certificate, if required. The file also enables TLS. |
 | `IP_HASH_SALT` | recommended | Random secret: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
 | `SITE_URL` | recommended | `https://pegasuslex.eu`. Used in email links. Use the preview URL while testing. |
 | `SMTP_HOST` | for newsletter | `smtp.hostinger.com` |
@@ -175,7 +177,7 @@ email). Its SMTP server is `smtp.hostinger.com`, port `465`.
       language switcher from `/our-story/`; Arabic right-to-left on a phone.
 - [ ] `/sitemap-index.xml`, `/robots.txt`, `/privacy/`, `/cookies/` load. `/manifiesto` redirects to `/es/manifesto/`.
 - [ ] `/es/our-story/que-paso-con-las-tierras-de-nuestros-abuelos/` returns **404** (draft).
-- [ ] **Get involved → Register**: send a test. A green message appears and a row is added
+- [ ] **Join us**: send a test. A success message appears and a row is added
       in phpMyAdmin → `registrations`.
 - [ ] **Footer newsletter**: subscribe with your own address. A confirmation email arrives
       and the link → «Confirmar» sets `status = confirmado`.
@@ -193,8 +195,8 @@ nameservers to Hostinger or add the DNS records hPanel shows. Enable SSL, make
 
 The build produces two folders:
 
-- `dist/` — every public page (`index.html` at the root), `ads.txt`, `robots.txt`, the
-  sitemap and `.htaccess`. Hostinger can serve this folder **as static files**, and the
+- `dist/` — every public page (`index.html` at the root), `ads.txt`, `robots.txt` and the
+  sitemap. Hostinger can serve this folder **as static files**, and the
   whole site works this way **except the forms**.
 - `dist-server/` — the small Node server that handles the forms (`/api/registration`,
   `/api/newsletter`, newsletter confirm/unsubscribe). It lives outside `dist/` so its code is
@@ -205,9 +207,10 @@ it is serving a folder that has no `index.html`. Check that the output directory
 `dist` and that the latest build is deployed.
 
 **For the forms to work**, Hostinger must *run* the Node server (start command `npm start`,
-entry file `dist-server/entry.mjs`). If the forms answer with a connection error or a
-404/405, the app is being served as static files only: change the deployment in hPanel to a
-running Node.js application. The forms cannot work without the server.
+entry file `dist-server/entry.mjs`) and route requests for `/api/` to it. A GET request to
+`/api/registration` should return 405 because the endpoint accepts POST only. A 404 on
+POST means the registration endpoint isn't being reached. A 503 indicates the endpoint
+is running but the database connection is unavailable.
 
 ### Settings to confirm in hPanel
 
@@ -216,7 +219,7 @@ here:
 
 - [ ] The exact **Node 22 patch version** offered (needs ≥ 22.23.4).
 - [ ] Where to set the **start command / entry file** for a Node.js Web App (`npm start` →
-      `node ./dist-server/entry.mjs`). The server listens on `PORT`, which Hostinger
+  `node --env-file-if-exists=.env ./dist-server/entry.mjs`). The server listens on `PORT`, which Hostinger
       normally provides. If it needs a fixed host, set `HOST=0.0.0.0`.
 - [ ] The MySQL **host** to use from the Node.js app (`localhost` or the hostname shown in
       hPanel). Also check whether remote access must be enabled.

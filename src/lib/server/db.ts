@@ -1,6 +1,6 @@
 import mysql, { type Pool } from 'mysql2/promise';
 import schemaSql from '../../../db/schema.sql?raw';
-import { dbConfig } from './env';
+import { dbConfig } from './db-config.mjs';
 
 let pool: Pool | null = null;
 let schemaReady: Promise<void> | null = null;

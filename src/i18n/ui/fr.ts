@@ -47,7 +47,7 @@ export const fr: Dict = {
     whyTitle: 'Pourquoi Pegasus ?',
     whyLead: 'Ses ailes représentent la liberté de se déplacer. Notre travail part des besoins des personnes à leur arrivée.',
     whyP1: 'À Barcelone, Redouane Mehdi et son colocataire ont reçu deux réponses différentes pour le même appartement. Il a documenté cet écart et saisi la mairie.',
-    whyP2: 'Pegasus Justice applique cette démarche à la défense des droits : consigner les faits, vérifier les sources et aider chacun à trouver un soutien fiable.',
+    whyP2: 'Pegasus Justice s’appuie sur cette démarche pour consigner les faits, vérifier les sources et aider chacun à trouver un soutien fiable.',
     whyLink: 'Découvrir l’idée derrière Pegasus Justice',
     initiativesTitle: 'Ce que nous construisons',
     initiativesNote: 'Découvrez nos projets et leur état d’avancement.',

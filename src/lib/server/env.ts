@@ -4,20 +4,6 @@
  */
 const read = (key: string): string => (process.env[key] ?? '').trim();
 
-export function dbConfig() {
-  const host = read('DB_HOST');
-  const user = read('DB_USER');
-  const database = read('DB_NAME');
-  if (!host || !user || !database) return null;
-  return {
-    host,
-    port: Number(read('DB_PORT') || 3306),
-    user,
-    password: process.env.DB_PASSWORD ?? '',
-    database,
-  };
-}
-
 export function smtpConfig() {
   const host = read('SMTP_HOST');
   const user = read('SMTP_USER');

@@ -47,7 +47,7 @@ export const es: Dict = {
     whyTitle: '¿Por qué Pegasus?',
     whyLead: 'Sus alas representan la libertad de moverse. Nuestro trabajo parte de lo que necesita la gente al llegar.',
     whyP1: 'En Barcelona, Redouane Mehdi y su compañero de piso recibieron respuestas distintas sobre la misma vivienda. Redouane documentó la diferencia y llevó su denuncia al Ayuntamiento.',
-    whyP2: 'Pegasus Justice aplica ese enfoque a la defensa de los derechos: dejar constancia de lo ocurrido, comprobar las fuentes y ayudar a encontrar apoyo fiable.',
+    whyP2: 'Pegasus Justice sigue ese enfoque para dejar constancia de lo ocurrido, comprobar las fuentes y ayudar a encontrar apoyo fiable.',
     whyLink: 'Conoce la idea detrás de Pegasus Justice',
     initiativesTitle: 'Lo que estamos construyendo',
     initiativesNote: 'Conoce el trabajo y el estado de cada iniciativa.',
