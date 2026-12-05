@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props {
+  lang?: 'es' | 'ary';
+  title: string;
+  eyebrow: string;
+  back: { href: string; label: string };
+}
+const { lang = 'es', title, eyebrow, back } = Astro.props;
+---
+
+<BaseLayout lang={lang} title={title} noindex>
+  <section class="section">
+    <div class="wrap result">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <div class="body"><slot /></div>
+      <a class="btn btn--ghost" href={back.href}>{back.label}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .result {
+    max-width: 46rem;
+  }
+  .body {
+    font-size: 1.15rem;
+    color: var(--pj-ivory-dim);
+    margin-bottom: 2rem;
+  }
+</style>

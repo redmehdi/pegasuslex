@@ -1,9 +1,9 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, mailto } from '../config/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, mailto } from '../../config/site';
+import RegistrationForm from '../../components/RegistrationForm.astro';
 
 const shareHref = mailto('Comparte tu historia — Pegasus Justice');
-const helpHref = mailto('Quiero colaborar — Pegasus Justice');
 
 const ways = [
   {
@@ -60,45 +60,35 @@ const ways = [
     </div>
   </section>
 
-  <section class="section section--tint" aria-labelledby="contacto">
-    <div class="wrap">
-      <h2 id="contacto">Da el paso</h2>
-      <div class="paths">
-        <div class="path">
-          <h3>Comparte tu historia</h3>
-          <p>
-            Cuéntanos brevemente quién eres, de dónde es tu familia y qué te gustaría que se
-            supiera. No envíes documentos originales ni datos sensibles en el primer mensaje: ya
-            hablaremos de cómo hacerlo con seguridad.
-          </p>
-          {shareHref && <a class="btn btn--primary" href={shareHref}>Comparte tu historia</a>}
-        </div>
-        <div class="path">
-          <h3>Quiero colaborar</h3>
-          <p>
-            Dinos cómo te gustaría ayudar (testimonio, traducción, revisión de fuentes, tecnología o
-            asociación), qué idiomas hablas y desde dónde.
-          </p>
-          {helpHref && <a class="btn btn--ghost" href={helpHref}>Quiero colaborar</a>}
-        </div>
-      </div>
-
-      {
-        SITE.contactEmail ? (
-          <p class="contact-line">
-            Escríbenos a <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. Leemos
-            cada mensaje.
-          </p>
-        ) : (
-          <div class="notice pending">
+  <section class="section section--tint" id="registro" aria-labelledby="contacto">
+    <div class="wrap reg-grid">
+      <div class="reg-intro">
+        <h2 id="contacto">Regístrate</h2>
+        <p>
+          <strong>Comparte tu historia</strong> o dinos <strong>cómo quieres colaborar</strong>.
+          Leemos cada registro y te respondemos por correo.
+        </p>
+        <p>
+          Si vas a compartir un testimonio, basta con unas líneas para empezar. No envíes documentos
+          originales ni datos sensibles en este formulario: ya hablaremos de cómo hacerlo con
+          seguridad.
+        </p>
+        {
+          SITE.contactEmail && (
             <p>
-              <strong>Canal de contacto en preparación.</strong> Todavía no hemos publicado una
-              dirección de contacto, así que esta página no recoge mensajes. Cuando esté activa,
-              aparecerá aquí.
+              ¿Prefieres el correo? Escríbenos a{' '}
+              <a href={shareHref ?? `mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.
             </p>
-          </div>
-        )
-      }
+          )
+        }
+        <p class="privacy-note">
+          Tus datos se guardan en nuestra base de datos y solo los usa el equipo de Pegasus Justice
+          para responderte. <a href="/privacidad/">Más información</a>.
+        </p>
+      </div>
+      <div class="reg-form">
+        <RegistrationForm />
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -129,28 +119,28 @@ const ways = [
     color: var(--pj-ivory-dim);
     margin: 0;
   }
-  .paths {
+  .reg-grid {
     display: grid;
-    gap: 2rem;
-    margin: 2rem 0;
+    gap: 2.5rem 4rem;
   }
-  @media (min-width: 48rem) {
-    .paths {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (min-width: 60rem) {
+    .reg-grid {
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
     }
   }
-  .path {
-    padding: 1.75rem;
-    border: 1px solid var(--pj-line);
-    background: var(--pj-black);
-  }
-  .path p {
+  .reg-intro p {
     color: var(--pj-ivory-dim);
   }
-  .path p:last-child {
-    margin-bottom: 0;
+  .reg-intro strong {
+    color: var(--pj-ivory);
   }
-  .contact-line {
-    font-size: 1.15rem;
+  .privacy-note {
+    font-size: 0.92rem;
+    color: var(--pj-ivory-mute) !important;
+  }
+  .reg-form {
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border: 1px solid var(--pj-line);
+    background: var(--pj-black);
   }
 </style>

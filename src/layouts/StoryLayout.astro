@@ -16,7 +16,7 @@ const { story } = Astro.props;
 const { data } = story;
 const { Content } = await render(story);
 
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const canonical = new URL(`/nuestra-lucha/${story.id}/`, Astro.site).href;
 const fmt = (d: Date) =>
   new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'UTC' }).format(d);
 // En producción solo se muestran testimonios con consentimiento registrado.

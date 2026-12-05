@@ -43,3 +43,15 @@ export function mailto(subject: string): string | null {
   if (!SITE.contactEmail) return null;
   return `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(subject)}`;
 }
+
+/**
+ * Datos para la política de privacidad (/privacidad/).
+ * COMPLETA `controller` con el nombre legal de la persona o entidad
+ * responsable antes de abrir los formularios al público.
+ */
+export const PRIVACY = {
+  controller: '' as string, // p. ej. «Nombre Apellido» o la futura asociación
+  registrationRetentionMonths: 24,
+  pendingNewsletterRetentionDays: 30,
+  updatedAt: '2026-12-05',
+};

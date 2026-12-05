@@ -30,11 +30,14 @@ const {
 const isDarija = lang === 'ary';
 const dir = isDarija ? 'rtl' : 'ltr';
 const fullTitle = bareTitle ? title : `${title} · ${SITE.name}`;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// Rutas canónicas siempre con barra final (/manifiesto/), salvo archivos (404.html).
+const path = Astro.url.pathname.endsWith('/') || Astro.url.pathname.includes('.')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonical = new URL(path, Astro.site).href;
 const ogImageUrl = new URL(ogImage, Astro.site).href;
 
 // Alternativas de idioma: solo cuando la página existe en ambos idiomas.
-const path = Astro.url.pathname;
 const esToAry = DARIJA_PAIRS[path];
 const aryToEs = Object.entries(DARIJA_PAIRS).find(([, ary]) => ary === path)?.[0];
 const alternates =

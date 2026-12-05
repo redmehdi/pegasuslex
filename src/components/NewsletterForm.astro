@@ -1,0 +1,114 @@
+---
+interface Props {
+  lang?: 'es' | 'ary';
+  source?: string;
+}
+const { lang = 'es', source = 'pie' } = Astro.props;
+const ary = lang === 'ary';
+const id = `nl-${source}`;
+const t = ary
+  ? {
+      title: 'توصّل بالجديد ديالنا',
+      text: 'إيميل واحد ملي يكون شي جديد مهم. بلا إشهار. تقدر تحبس الاشتراك فأي وقت.',
+      email: 'الإيميل ديالك',
+      consent: 'موافق على',
+      privacy: 'سياسة الخصوصية',
+      privacyNote: '(بالإسبانية)',
+      submit: 'اشترك',
+      busy: 'كنصيفطو…',
+      network: 'ما قدرناش نتّاصلو. شوف الكونيكسيون وعاود.',
+    }
+  : {
+      title: 'Recibe nuestras novedades',
+      text: 'Un correo cuando haya avances importantes. Sin publicidad. Puedes darte de baja cuando quieras.',
+      email: 'Tu correo electrónico',
+      consent: 'Acepto la',
+      privacy: 'política de privacidad',
+      privacyNote: '',
+      submit: 'Suscribirme',
+      busy: 'Enviando…',
+      network: 'No hemos podido conectar. Revisa tu conexión e inténtalo de nuevo.',
+    };
+---
+
+<section class="newsletter" id="boletin" aria-labelledby={`${id}-title`}>
+  <div class="wrap nl-grid">
+    <div>
+      <h2 id={`${id}-title`} class="nl-title">{t.title}</h2>
+      <p class="nl-text">{t.text}</p>
+    </div>
+    <form class="form nl-form" method="post" action="/api/newsletter" data-enhance data-network-error={t.network}>
+      <input type="hidden" name="locale" value={lang} />
+      <input type="hidden" name="source" value={source} />
+      <div class="hp" aria-hidden="true">
+        <label for={`${id}-website`}>No rellenes este campo</label>
+        <input id={`${id}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for={`${id}-email`}>{t.email}</label>
+        <div class="nl-inline">
+          <input class="input" id={`${id}-email`} name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" dir="ltr" />
+          <button class="btn btn--primary" type="submit" data-busy={t.busy}>{t.submit}</button>
+        </div>
+        <p class="field-error" data-error-for="email" hidden></p>
+      </div>
+      <div class="field">
+        <label class="check">
+          <input type="checkbox" name="consent" required />
+          <span>
+            {t.consent} <a href="/privacidad/" hreflang="es">{t.privacy}</a> {t.privacyNote}
+          </span>
+        </label>
+        <p class="field-error" data-error-for="consent" hidden></p>
+      </div>
+      <p class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import '../scripts/forms';
+</script>
+
+<style>
+  .newsletter {
+    border-top: 1px solid var(--pj-line);
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+    background:
+      radial-gradient(40rem 20rem at 90% 0%, rgb(196 59 50 / 0.08), transparent 70%),
+      var(--pj-black);
+  }
+  .nl-grid {
+    display: grid;
+    gap: 1.5rem 4rem;
+    align-items: start;
+  }
+  @media (min-width: 56rem) {
+    .nl-grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+  }
+  .nl-title {
+    font-size: clamp(1.6rem, 1.5vw + 1rem, 2.2rem);
+    margin-bottom: 0.4em;
+  }
+  .nl-text {
+    color: var(--pj-ivory-dim);
+    max-width: 42ch;
+    margin: 0;
+  }
+  .nl-form {
+    gap: 0.9rem;
+  }
+  .nl-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nl-inline .input {
+    flex: 1 1 14rem;
+  }
+  .nl-inline .btn {
+    flex: 0 0 auto;
+  }
+</style>
