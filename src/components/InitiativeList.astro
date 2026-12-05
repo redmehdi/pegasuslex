@@ -1,24 +1,30 @@
 ---
-import { INITIATIVES, statusClass } from '../data/initiatives';
+import { localePath, t, type Locale } from '../i18n';
+import { getInitiatives } from '../lib/content';
 
 interface Props {
+  locale: Locale;
   headingLevel?: 'h2' | 'h3';
 }
-const { headingLevel = 'h3' } = Astro.props;
+const { locale, headingLevel = 'h3' } = Astro.props;
 const Heading = headingLevel;
+const ui = t(locale);
+const items = await getInitiatives(locale);
 ---
 
 <ol class="initiatives" role="list">
   {
-    INITIATIVES.map((i) => (
+    items.map(({ data: i }) => (
       <li>
-        <a class="card" href={`/iniciativas/${i.slug}/`}>
+        <a class="card" href={localePath(locale, `/initiatives/${i.urlSlug}/`)}>
           <span class="num" aria-hidden="true">{i.number}</span>
           <Heading class="card-title">{i.title}</Heading>
           <p>{i.summary}</p>
           <span class="meta">
-            <span class={statusClass(i.status)}>{i.statusLabel}</span>
-            <span class="more" aria-hidden="true">Leer más →</span>
+            <span class={i.status === 'active' ? 'status status--progress' : 'status status--planned'}>
+              {ui.status[i.status ?? 'preparing']}
+            </span>
+            <span class="more" aria-hidden="true">{ui.initiatives.readMore} <span class="arrow">→</span></span>
           </span>
         </a>
       </li>
@@ -96,5 +102,9 @@ const Heading = headingLevel;
     font-weight: 700;
     font-size: 0.95rem;
     color: var(--pj-ivory);
+  }
+  :global([dir='rtl']) .arrow {
+    display: inline-block;
+    transform: scaleX(-1);
   }
 </style>

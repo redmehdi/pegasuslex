@@ -1,62 +1,42 @@
 ---
-import { SITE } from '../config/site';
+import { ROUTES, localePath, t, type Locale } from '../i18n';
 import Logo from './Logo.astro';
 import NewsletterForm from './NewsletterForm.astro';
 
 interface Props {
-  lang: 'es' | 'ary';
+  locale: Locale;
 }
-const { lang } = Astro.props;
-const isDarija = lang === 'ary';
+const { locale } = Astro.props;
+const ui = t(locale);
 const year = new Date().getFullYear();
+const links = [
+  { path: ROUTES.story, label: ui.nav.story },
+  { path: ROUTES.initiatives, label: ui.nav.initiatives },
+  { path: ROUTES.directory, label: ui.nav.directory },
+  { path: ROUTES.manifesto, label: ui.nav.manifesto },
+  { path: ROUTES.participate, label: ui.nav.participate },
+  { path: ROUTES.privacy, label: ui.nav.privacy },
+  { path: ROUTES.cookies, label: ui.nav.cookies },
+];
 ---
 
-<NewsletterForm lang={lang} source={isDarija ? 'pie-darija' : 'pie'} />
+<NewsletterForm locale={locale} source="footer" />
 
 <footer class="site-footer">
   <div class="wrap grid">
     <div>
-      <p class="brand"><Logo /> <span dir="ltr">Pegasus Justice</span></p>
-      {
-        isDarija ? (
-          <p class="tag">مبادرة مستقلة. بدات من وجدة، على الذاكرة، الأرض والعدالة.</p>
-        ) : (
-          <p class="tag">Iniciativa independiente. Desde Oujda, por la memoria, la tierra y la justicia.</p>
-        )
-      }
+      <p class="brand"><Logo /> <span dir="ltr" lang="en">Pegasus Justice</span></p>
+      <p class="tag">{ui.footer.tagline}</p>
     </div>
-    <nav aria-label={isDarija ? 'روابط إضافية' : 'Enlaces del pie de página'}>
+    <nav aria-label={ui.a11y.footerNav}>
       <ul>
-        {
-          isDarija ? (
-            <>
-              <li><a href="/darija/">الصفحة الرئيسية</a></li>
-              <li><a href="/darija/manifiesto/">البيان ديالنا</a></li>
-              <li><a href="/privacidad/" hreflang="es">الخصوصية (بالإسبانية)</a></li>
-              <li><a href="/" lang="es" dir="ltr">Español</a></li>
-            </>
-          ) : (
-            <>
-              <li><a href="/nuestra-lucha/">Nuestra lucha</a></li>
-              <li><a href="/iniciativas/">Iniciativas</a></li>
-              <li><a href="/manifiesto/">Manifiesto</a></li>
-              <li><a href="/colabora/">Colabora</a></li>
-              <li><a href="/privacidad/">Privacidad</a></li>
-              <li><a href="/darija/" lang="ary" dir="rtl" hreflang="ary">الدارجة</a></li>
-            </>
-          )
-        }
+        {links.map((l) => <li><a href={localePath(locale, l.path)}>{l.label}</a></li>)}
       </ul>
     </nav>
   </div>
   <div class="wrap legal">
     <p>
-      © {year} {SITE.name} ·{' '}
-      {
-        isDarija
-          ? 'هاد الموقع ما كيقدمش استشارة قانونية.'
-          : 'Este sitio no ofrece asesoramiento jurídico.'
-      }
+      © <bdi>{year}</bdi> <bdi dir="ltr">Pegasus Justice</bdi> · <bdi dir="ltr">pegasuslex.eu</bdi> · {ui.footer.legal}
     </p>
   </div>
 </footer>
@@ -75,7 +55,7 @@ const year = new Date().getFullYear();
   }
   @media (min-width: 48rem) {
     .grid {
-      grid-template-columns: 1.4fr 1fr;
+      grid-template-columns: 1.2fr 1fr;
     }
   }
   .brand {
@@ -89,7 +69,7 @@ const year = new Date().getFullYear();
     margin-bottom: 0.5rem;
   }
   .tag {
-    max-width: 38ch;
+    max-width: 40ch;
   }
   ul {
     list-style: none;

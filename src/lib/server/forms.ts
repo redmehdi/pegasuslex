@@ -1,6 +1,7 @@
 import { z } from 'astro/zod';
 import type { ResultSetHeader, RowDataPacket } from 'mysql2/promise';
-import { MESSAGES, PRIVACY_VERSION, REGISTRATION_KINDS, type FormLocale } from '../../config/forms';
+import { PRIVACY_VERSION, REGISTRATION_KINDS, asLocale } from '../../config/forms';
+import { ROUTES, localePath, t, type Locale } from '../../i18n';
 import { db, DbNotConfiguredError } from './db';
 import { mailEnabled, sendMail } from './mail';
 import { notifyEmail, siteUrl } from './env';
@@ -33,19 +34,18 @@ export function respond(request: Request, result: FormResult): Response {
   return new Response(null, { status: 303, headers: { location: result.redirect } });
 }
 
-export const errorPage = (locale: FormLocale) =>
-  locale === 'ary' ? '/darija/formulario/error/' : '/formulario/error/';
+export const errorPage = (locale: Locale) => localePath(locale, ROUTES.formError);
 
 export function failure(
-  locale: FormLocale,
+  locale: Locale,
   kind: 'invalid' | 'rate' | 'unavailable' | 'error',
   errors?: Record<string, string>,
 ): FormResult {
   const status = { invalid: 422, rate: 429, unavailable: 503, error: 500 }[kind];
-  return { ok: false, status, message: MESSAGES[locale][kind], errors, redirect: errorPage(locale) };
+  return { ok: false, status, message: t(locale).messages[kind], errors, redirect: errorPage(locale) };
 }
 
-export function serverFailure(locale: FormLocale, err: unknown): FormResult {
+export function serverFailure(locale: Locale, err: unknown): FormResult {
   if (err instanceof DbNotConfiguredError) {
     console.error('[forms] database not configured');
     return failure(locale, 'unavailable');
@@ -66,7 +66,7 @@ const text = (max: number) =>
 
 const emailField = z.string().trim().toLowerCase().max(254).pipe(z.email());
 const checkbox = z.preprocess((v) => v === 'on' || v === 'true' || v === '1', z.boolean());
-const kinds = REGISTRATION_KINDS.map((k) => k.value) as [string, ...string[]];
+const kinds = REGISTRATION_KINDS;
 
 export const registrationSchema = z.object({
   name: z.string().trim().min(2).max(120),
@@ -91,17 +91,18 @@ export const newsletterSchema = z.object({
 export function validate<T extends z.ZodType>(
   schema: T,
   form: FormData,
-  locale: FormLocale,
+  locale: Locale,
 ): { data: z.infer<T>; errors: null } | { data: null; errors: Record<string, string> } {
   const raw: Record<string, string> = {};
   for (const [k, v] of form.entries()) if (typeof v === 'string') raw[k] = v;
   const parsed = schema.safeParse(raw);
   if (parsed.success) return { data: parsed.data, errors: null };
-  const labels = MESSAGES[locale].fields as Record<string, string>;
+  const msgs = t(locale).messages;
+  const labels = msgs.fields as Record<string, string>;
   const errors: Record<string, string> = {};
   for (const issue of parsed.error.issues) {
     const field = String(issue.path[0] ?? 'form');
-    errors[field] ??= labels[field] ?? MESSAGES[locale].invalid;
+    errors[field] ??= labels[field] ?? msgs.invalid;
   }
   return { data: null, errors };
 }
@@ -115,7 +116,7 @@ export const isBot = (form: FormData) => String(form.get('website') ?? '').trim(
 
 export async function saveRegistration(
   data: z.infer<typeof registrationSchema>,
-  locale: FormLocale,
+  locale: Locale,
   ipHash: string | null,
 ): Promise<void> {
   const pool = await db();
@@ -142,7 +143,7 @@ export async function saveRegistration(
 
   const to = notifyEmail();
   if (to) {
-    const kindLabel = REGISTRATION_KINDS.find((k) => k.value === data.kind)?.label ?? data.kind;
+    const kindLabel = t('en').form.kinds[data.kind];
     // Aviso interno sin el contenido del mensaje: se consulta en la base de datos.
     void sendMail(
       to,
@@ -159,9 +160,14 @@ export async function saveRegistration(
 interface SubscriberRow extends RowDataPacket {
   id: number;
   status: 'pendiente' | 'confirmado' | 'baja';
-  locale: FormLocale;
+  locale: string;
   unsubscribe_token: string;
 }
+
+const confirmLink = (locale: Locale, token: string) =>
+  `${siteUrl()}${localePath(locale, ROUTES.newsletterConfirm)}?token=${token}`;
+export const unsubscribeLink = (locale: Locale, token: string) =>
+  `${siteUrl()}${localePath(locale, ROUTES.newsletterUnsubscribe)}?token=${token}`;
 
 const CONFIRM_DAYS = 7;
 
@@ -172,7 +178,7 @@ const CONFIRM_DAYS = 7;
 export async function subscribe(
   email: string,
   name: string | null,
-  locale: FormLocale,
+  locale: Locale,
   source: string,
   ipHash: string | null,
 ): Promise<{ mailed: boolean }> {
@@ -184,12 +190,11 @@ export async function subscribe(
   const existing = rows[0];
 
   if (existing?.status === 'confirmado') {
+    const e = t(locale).emails;
     const mailed = await sendMail(
       email,
-      locale === 'ary' ? 'راك مشترك ف Pegasus Justice' : 'Ya estás suscrito a Pegasus Justice',
-      locale === 'ary'
-        ? `راك مشترك من قبل فالنشرة ديال Pegasus Justice. ما خاصك تدير والو.\n\nإلا بغيتي تحبس الاشتراك: ${siteUrl()}/newsletter/baja/?token=${existing.unsubscribe_token}`
-        : `Ya estabas suscrito al boletín de Pegasus Justice. No tienes que hacer nada.\n\nSi quieres darte de baja: ${siteUrl()}/newsletter/baja/?token=${existing.unsubscribe_token}`,
+      e.alreadySubject,
+      e.alreadyBody(unsubscribeLink(locale, existing.unsubscribe_token)),
     );
     return { mailed };
   }
@@ -220,14 +225,8 @@ export async function subscribe(
 
   if (!mailEnabled()) return { mailed: false };
 
-  const link = `${siteUrl()}/newsletter/confirmar/?token=${token}`;
-  const mailed = await sendMail(
-    email,
-    locale === 'ary' ? 'أكّد الاشتراك ديالك ف Pegasus Justice' : 'Confirma tu suscripción a Pegasus Justice',
-    locale === 'ary'
-      ? `السلام،\n\nباش تأكد الاشتراك ديالك فالنشرة ديال Pegasus Justice، دخل لهاد الرابط:\n${link}\n\nالرابط صالح ${CONFIRM_DAYS} أيام. إلا ما طلبتيش هاد الاشتراك، ما دير والو.`
-      : `Hola:\n\nPara confirmar tu suscripción al boletín de Pegasus Justice, abre este enlace:\n${link}\n\nEl enlace caduca en ${CONFIRM_DAYS} días. Si no lo has pedido tú, ignora este correo y no recibirás nada.`,
-  );
+  const e = t(locale).emails;
+  const mailed = await sendMail(email, e.confirmSubject, e.confirmBody(confirmLink(locale, token), CONFIRM_DAYS));
   return { mailed };
 }
 
@@ -244,13 +243,13 @@ export async function confirmSubscription(token: string): Promise<boolean> {
   return res.affectedRows === 1;
 }
 
-export async function findLocaleByUnsubscribeToken(token: string): Promise<FormLocale | null> {
+export async function findLocaleByUnsubscribeToken(token: string): Promise<Locale | null> {
   const pool = await db();
   const [rows] = await pool.execute<SubscriberRow[]>(
     'SELECT locale FROM newsletter_subscribers WHERE unsubscribe_token = ? LIMIT 1',
     [token],
   );
-  return rows[0]?.locale ?? null;
+  return rows[0] ? asLocale(rows[0].locale) : null;
 }
 
 export async function unsubscribe(token: string): Promise<boolean> {

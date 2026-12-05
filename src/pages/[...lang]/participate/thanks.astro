@@ -1,0 +1,15 @@
+---
+import ResultPage from '../../../components/ResultPage.astro';
+import { ROUTES, localePath, localeStaticPaths, t, type Locale } from '../../../i18n';
+
+export const getStaticPaths = localeStaticPaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const r = t(locale).results;
+---
+
+<ResultPage locale={locale} neutralPath={ROUTES.participateThanks} title={r.registrationTitle} eyebrow={r.participateEyebrow} back={{ href: localePath(locale, '/'), label: r.backHome }}>
+  {r.registrationBody.map((p) => <p>{p}</p>)}
+</ResultPage>

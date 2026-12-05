@@ -1,25 +1,75 @@
 import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { LOCALES } from './i18n/config';
+
+const locale = z.enum(LOCALES);
 
 /**
- * Historias (Nuestra lucha).
- * Toda historia nace como borrador (`draft: true`). Los borradores nunca se
- * generan en producción: no tienen página, no aparecen en la navegación ni en
- * el sitemap. Solo se ven en `npm run dev`, marcados como BORRADOR.
+ * Translatable pages: src/content/pages/<lang>/<key>.md
+ * Entries in different languages are linked by `translationKey`.
+ */
+export const PAGE_KEYS = [
+  'founder-story',
+  'manifesto',
+  'initiative-memory',
+  'initiative-network',
+  'initiative-ai',
+  'initiative-association',
+  'privacy',
+  'cookies',
+] as const;
+
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: z.object({
+    translationKey: z.enum(PAGE_KEYS),
+    lang: locale,
+    title: z.string(),
+    description: z.string(),
+    eyebrow: z.string().optional(),
+    lede: z.string().optional(),
+    // Initiatives
+    urlSlug: z.string().optional(),
+    number: z.string().optional(),
+    order: z.number().optional(),
+    status: z.enum(['active', 'preparing', 'design', 'proposal']).optional(),
+    summary: z.string().optional(),
+    // Manifesto
+    titleSecond: z.string().optional(),
+    commitments: z
+      .array(z.object({ id: z.string(), title: z.string(), body: z.array(z.string()) }))
+      .optional(),
+    closingTitle: z.string().optional(),
+    closingText: z.string().optional(),
+    // Founder story: first-person account of the Barcelona sanction and its annulment
+    barcelonaAccount: z.array(z.string()).optional(),
+    // Privacy
+    controllerIntro: z.string().optional(),
+    contactIntro: z.string().optional(),
+    contactFallback: z.string().optional(),
+    updatedLabel: z.string().optional(),
+  }),
+});
+
+/**
+ * Stories (Our story): src/content/stories/<lang>/<slug>.md
+ * Every story starts as a draft (`draft: true`). Drafts are never built in
+ * production: no page, no link, no sitemap entry, in any language.
  */
 const certainty = z.enum(['documentado', 'testimonio', 'por-verificar']);
 
 const stories = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/stories' }),
   schema: z.object({
+    translationKey: z.string(),
+    lang: locale,
     title: z.string(),
     description: z.string(),
     draft: z.boolean().default(true),
     publishedAt: z.coerce.date().optional(),
     updatedAt: z.coerce.date().optional(),
     place: z.string().optional(),
-    /** Testimonios familiares: se presentan como testimonio, no como hechos probados. */
     testimony: z
       .array(
         z.object({
@@ -61,8 +111,8 @@ const stories = defineCollection({
 });
 
 /**
- * Directorio verificado de la Red de migrantes y diásporas.
- * Vacío a propósito: solo se añaden organizaciones reales y verificadas.
+ * Verified directory (Migrant and diaspora network). Empty on purpose:
+ * only real, checked organisations are added.
  */
 const directory = defineCollection({
   loader: file('./src/content/directory/entries.json'),
@@ -83,4 +133,4 @@ const directory = defineCollection({
   }),
 });
 
-export const collections = { stories, directory };
+export const collections = { pages, stories, directory };

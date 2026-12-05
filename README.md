@@ -3,8 +3,16 @@
 Public website of **Pegasus Justice** — <https://pegasuslex.eu>.
 
 An independent initiative born in Oujda, Morocco: memory, land and justice. The site is
-written in Spanish, with Darija (Arabic script, right-to-left) versions of the homepage
-and the manifesto.
+published in four complete editions:
+
+| Edition | URL | Homepage headline |
+| ------- | --- | ----------------- |
+| English (default) | `https://pegasuslex.eu/` | We stand up for justice. |
+| Français | `https://pegasuslex.eu/fr/` | Nous nous levons pour la justice. |
+| Español | `https://pegasuslex.eu/es/` | La justicia se defiende de pie. |
+| العربية (Modern Standard Arabic, RTL) | `https://pegasuslex.eu/ar/` | نقف دفاعًا عن العدالة. |
+
+Moroccan Darija may be added later for selected stories, guides or community resources.
 
 - **Stack:** Astro 7 + TypeScript, Markdown content collections, plain CSS. No React.
 - **Pages:** pre-rendered to static HTML at build time.
@@ -49,8 +57,8 @@ docker run -d --name pj-db -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=peg
 # .env → DB_HOST=127.0.0.1  DB_NAME=pegasus  DB_USER=pegasus  DB_PASSWORD=pegasus
 ```
 
-Optional: `npm run og` regenerates the Open Graph image (`public/og/pegasus-justice-og.png`)
-from the hero artwork.
+Optional: `npm run og` regenerates the four localized Open Graph images
+(`public/og/pegasus-justice-og-<lang>.png`) from the hero artwork.
 
 ---
 
@@ -58,13 +66,15 @@ from the hero artwork.
 
 | Form | Where | Saved in | Notes |
 | ---- | ----- | -------- | ----- |
-| **Registro** (share your story / collaborate) | `/colabora/#registro` | `registrations` | Name, email, how to help, message; optional country, city, languages, phone; optional newsletter opt-in. The team gets a short notice at `NOTIFY_EMAIL` (without the message). |
-| **Boletín** (newsletter) | Footer of every page (Spanish and Darija) | `newsletter_subscribers` | Status `pendiente` → `confirmado` after the email link → `baja` after unsubscribing. |
+| **Registration** (share your story / get involved) | `/participate/#register` (and `/fr/`, `/es/`, `/ar/`) | `registrations` | Name, email, how to help, message; optional country, city, languages, phone; optional newsletter opt-in. The team gets a short notice at `NOTIFY_EMAIL` (without the message). |
+| **Newsletter** | Footer of every page, in all four languages | `newsletter_subscribers` | Status `pendiente` → `confirmado` after the email link → `baja` after unsubscribing. |
 
 How it works:
 
-- Endpoints: `POST /api/registro`, `POST /api/newsletter`. Confirmation and unsubscribe pages:
-  `/newsletter/confirmar/?token=…`, `/newsletter/baja/?token=…`. These pages ask for a
+- Endpoints: `POST /api/registration`, `POST /api/newsletter`. Confirmation and unsubscribe pages
+  are localized: `/<lang>/newsletter/confirm/?token=…`, `/<lang>/newsletter/unsubscribe/?token=…`.
+  Messages, result pages and emails use the language the visitor submitted in (stored in
+  `locale`). These pages ask for a
   button click, so email scanners that open links can't confirm or unsubscribe by
   themselves.
 - **The tables are created automatically** on the first submission (`CREATE TABLE IF NOT
@@ -85,10 +95,11 @@ How it works:
   `newsletter_subscribers` (Export → CSV for a list of confirmed subscribers:
   `WHERE status = 'confirmado'`). Each subscriber has an `unsubscribe_token`. Every
   newsletter you send must include
-  `https://pegasuslex.eu/newsletter/baja/?token=<unsubscribe_token>`.
+  `https://pegasuslex.eu/<lang>/newsletter/unsubscribe/?token=<unsubscribe_token>` (no `/<lang>`
+  prefix for English).
 - **Retention:** run `db/cleanup.sql` monthly (phpMyAdmin → SQL, or `npm run db:cleanup`). It
   deletes unconfirmed sign-ups after 30 days and registrations after 24 months, as promised
-  on `/privacidad/`.
+  on `/privacy/`.
 
 ### Environment variables
 
@@ -158,10 +169,11 @@ email). Its SMTP server is `smtp.hostinger.com`, port `465`.
 
 ### 4. Verify the preview
 
-- [ ] Homepage, navigation, mobile menu, Darija pages (`/darija/`, `/darija/manifiesto/`).
-- [ ] `/sitemap-index.xml`, `/robots.txt` load. `/privacidad/` loads.
-- [ ] `/nuestra-lucha/que-paso-con-las-tierras-de-nuestros-abuelos/` returns **404** (draft).
-- [ ] **Colabora → Regístrate**: send a test. A green message appears and a row is added
+- [ ] The four homepages `/`, `/fr/`, `/es/`, `/ar/`; navigation and mobile menu; the
+      language switcher from `/our-story/`; Arabic right-to-left on a phone.
+- [ ] `/sitemap-index.xml`, `/robots.txt`, `/privacy/`, `/cookies/` load. `/manifiesto` redirects to `/es/manifesto/`.
+- [ ] `/es/our-story/que-paso-con-las-tierras-de-nuestros-abuelos/` returns **404** (draft).
+- [ ] **Get involved → Register**: send a test. A green message appears and a row is added
       in phpMyAdmin → `registrations`.
 - [ ] **Footer newsletter**: subscribe with your own address. A confirmation email arrives
       and the link → «Confirmar» sets `status = confirmado`.
@@ -200,14 +212,14 @@ The repository connection, nameservers and production deployment are left for yo
 
 ## Content and editorial rules
 
-### Stories (`src/content/stories/*.md`)
+### Stories (`src/content/stories/<lang>/*.md`)
 
 Every story starts as a draft (`draft: true`). Drafts:
 
 - render only in `npm run dev`, with a red **BORRADOR** banner and `noindex`;
-- are **never built** in production: no page, no link in «Nuestra lucha», no sitemap entry.
+- are **never built** in production: no page, no link on the «Our story» page in any language, no sitemap entry.
 
-The draft `que-paso-con-las-tierras-de-nuestros-abuelos.md` contains placeholders only
+The draft `es/que-paso-con-las-tierras-de-nuestros-abuelos.md` (Spanish only, `translationKey: abuelos-land`) contains placeholders only
 (`[Pendiente: …]`). No facts, names, documents or allegations are invented.
 
 The story layout (`src/layouts/StoryLayout.astro`) has these sections, all set in
@@ -231,11 +243,11 @@ verified organisations are supplied. See `src/content/directory/README.md`.
 
 ### Contact address and privacy
 
-- `PUBLIC_CONTACT_EMAIL` (build time) adds an email link on Colabora and a privacy contact
-  on `/privacidad/`. Without it, the privacy page tells people to use the form.
+- `PUBLIC_CONTACT_EMAIL` (build time) adds an email link on the participation page and a
+  privacy contact on `/privacy/` (all languages). Without it, the privacy page tells people to use the form.
 - **Before opening the forms to the public**, set `PRIVACY.controller` in
   `src/config/site.ts` to the legal name of the person or organisation responsible for the
-  data. Review `/privacidad/`: the retention periods are 24 months for registrations and
+  data. Review `/privacy/` in each language: the retention periods are 24 months for registrations and
   30 days for unconfirmed sign-ups.
 
 ### Hero artwork (placeholder)
@@ -253,17 +265,94 @@ To replace it:
    file) and swap `<Pegasus …/>` in `src/components/Hero.astro` for Astro's `<Image>`
    with `loading="eager"` and explicit `width`/`height`. The ember sweep would then need
    its own overlay path.
-3. Run `npm run og` to regenerate the social image.
+3. Run `npm run og` to regenerate the four localized share images (the Arabic one needs
+   an Arabic system font such as Noto Naskh Arabic).
 
 The animation is CSS-only. It plays once: a thin ember line runs along the wing, followed
 by a subtle reveal. The heading and buttons are visible immediately. With
 `prefers-reduced-motion: reduce`, the final still composition is shown.
 
-### Darija
+### Languages and translations
 
-`src/pages/darija/index.astro` and `src/pages/darija/manifiesto.astro` (`lang="ary"`,
-`dir="rtl"`). Other pages link to the Spanish versions and label them «(بالإسبانية)».
-**Have a native Darija speaker review these texts before launch.**
+**How it is organised**
+
+- `src/i18n/config.ts`: the locales (`en` default at `/`; `fr`, `es`, `ar` prefixed), the
+  route paths, and helpers. **URL slugs are the same in every language**
+  (`/manifesto/`, `/fr/manifesto/`…), so the equivalent page is always predictable and a
+  shared or bookmarked URL stays in its language. There is no automatic redirect based on
+  the browser language.
+- `src/i18n/ui/<lang>.ts`: typed UI dictionaries for navigation, buttons, form labels and
+  messages, directory filters, accessibility labels, result and error pages, emails and SEO
+  descriptions. `en.ts` defines the shape: TypeScript fails `npm run check` if another
+  language misses a key.
+- `src/content/pages/<lang>/<key>.md`: long-form pages (founder's story, manifesto, the four
+  initiatives, privacy, cookies). Entries are linked across languages by `translationKey`.
+- `src/content/stories/<lang>/<slug>.md`: stories, linked by `translationKey`. A story may
+  exist in only some languages.
+- Arabic pages get `lang="ar" dir="rtl"`, the Noto Naskh / Noto Kufi Arabic typefaces
+  (self-hosted), and CSS logical properties. Latin fragments inside Arabic text (the domain,
+  the founder's name, dates, source titles) are isolated with `<bdi>`. Dates use each
+  language's format, with Latin digits in Arabic.
+
+**Language switcher.** «English · Français · Español · العربية» sits in a bar at the top of
+every page, outside the mobile menu. Each link opens the equivalent page. If a translation
+is missing, the link goes to that language's homepage and is tagged («home», «accueil»,
+«inicio», «الرئيسية»), and the page shows a notice listing those languages.
+
+**SEO.** Every page has a localized title, description and Open Graph tags
+(`og:locale` + `og:locale:alternate`), a localized share image
+(`public/og/pegasus-justice-og-<lang>.png`), a self-referencing canonical URL, and
+reciprocal `hreflang` links to every existing translation, with English as `x-default`. The
+sitemap lists published pages in all languages with their alternates. Drafts, thank-you,
+error and newsletter pages are excluded.
+
+**Adding or editing a translation**
+
+1. UI text: edit `src/i18n/ui/<lang>.ts` (keep the same keys as `en.ts`).
+2. A page: edit `src/content/pages/<lang>/<key>.md`. Keep `translationKey`, `urlSlug` and
+   `number` identical across languages; quote YAML values that contain `: `.
+3. A story in another language: add `src/content/stories/<lang>/<slug>.md` with the same
+   `translationKey`. Keep source links and dates identical.
+4. Run `npm run check && npm run build`.
+
+**Old URLs.** The previous Spanish-only and Darija URLs redirect (301) to their new
+equivalents: `/manifiesto` → `/es/manifesto/`, `/darija` → `/ar/`, etc. (see
+`astro.config.mjs → redirects`).
+
+**Needs human review before publication**
+
+- The founder's first-person copy in all four languages
+  (`src/content/pages/*/founder-story.md`). This includes the Barcelona paragraph, which
+  uses only what has been confirmed so far: a municipal sanction in Barcelona, later
+  annulled.
+- All Arabic editorial copy (`src/i18n/ui/ar.ts`, `src/content/pages/ar/`), by a native
+  editor of Modern Standard Arabic.
+- French copy, ideally by a native speaker.
+
+### Founder's story: the Barcelona case
+
+`src/data/barcelona-case.ts` is the single source for the Barcelona sanction and its
+annulment. All four editions read the same dates and links from it. The page keeps three
+blocks apart:
+
+1. **My account** — Redouane Mehdi's first-person text (`barcelonaAccount` in each
+   `founder-story.md`). Always shown.
+2. **Media coverage** — `media[]`: outlet, title as published, date, URL, language. Shown
+   only when filled in.
+3. **Documented outcome** — `sanction` and `annulment`: the official documents. Shown only
+   when filled in.
+
+While no source is filled in, the section shows a short "sources are being added" note
+in each language. Add only verifiable, publishable sources.
+
+### Advertising
+
+There is **no AdSense or other advertising code** on the site, so there are no ad
+exclusions to apply. `AD_EXCLUDED_PATHS` in `src/config/site.ts` records, as language-neutral
+paths, the pages that should never show ads if ads are ever added: the founder's story,
+participation, newsletter, form errors, privacy and cookies. Because paths are shared
+across languages, they apply to every edition. Adding ads would also require updating the
+cookie policy and adding a consent banner.
 
 ---
 
@@ -274,23 +363,23 @@ astro.config.mjs          site URL, Node adapter, CSRF/allowed domains, sitemap
 db/schema.sql             MySQL tables (registrations, newsletter_subscribers)
 db/cleanup.sql            retention clean-up
 scripts/db.mjs            db:migrate / db:check / db:cleanup
-src/config/site.ts        site name, navigation, contact address, privacy settings
-src/config/forms.ts       form options and messages (es / ary)
+src/i18n/                 locales, routes, typed UI dictionaries (en, fr, es, ar)
+src/config/site.ts        site name, contact address, privacy settings, ad exclusions
+src/config/forms.ts       stable form option values
+src/data/barcelona-case.ts  shared sources for the Barcelona case (all languages)
 src/lib/server/           database pool, validation, newsletter logic, mail, security
-src/pages/api/            POST /api/registro, POST /api/newsletter
-src/pages/newsletter/     confirm / unsubscribe pages (server-rendered)
+src/pages/api/            POST /api/registration, POST /api/newsletter
 src/content.config.ts     schemas: stories, directory
-src/content/              Markdown stories (drafts), directory JSON
-src/data/initiatives.ts   the four initiatives and their honest status
+src/content/              pages/<lang>/, stories/<lang>/ (Markdown), directory JSON
 src/layouts/              BaseLayout (SEO, header, footer), StoryLayout, InitiativeLayout
 src/components/           Hero, Header (accessible mobile menu), Footer, ShareWhatsApp…
-src/pages/                es pages, darija/ pages, privacidad, thank-you/error pages, 404
-public/                   favicon, robots.txt, og image
-scripts/build-og.mjs      regenerates the Open Graph image
+src/pages/[...lang]/      every page, generated for /, /fr/, /es/, /ar/
+src/pages/404.astro       one 404 page in all four languages
+public/                   favicon, robots.txt, localized og images
+scripts/build-og.mjs      regenerates the four Open Graph images
 ```
 
-SEO: each page has a title, description, canonical URL, Open Graph and Twitter tags, and
-`hreflang` alternates where a Darija version exists. The sitemap is generated at
+SEO: see [Languages and translations](#languages-and-translations). The sitemap is at
 `/sitemap-index.xml`.
 
 Accessibility: semantic landmarks, skip link, visible focus ring, AA contrast (ember red

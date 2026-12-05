@@ -1,52 +1,52 @@
 ---
 import { REGISTRATION_KINDS } from '../config/forms';
+import { ROUTES, localePath, t, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const f = t(locale).form;
 ---
 
-<form
-  class="form"
-  method="post"
-  action="/api/registro"
-  data-enhance
-  data-network-error="No hemos podido conectar. Revisa tu conexión e inténtalo de nuevo."
-  aria-describedby="registro-nota"
->
-  <input type="hidden" name="locale" value="es" />
+<form class="form" method="post" action="/api/registration" data-enhance data-network-error={f.networkError} aria-describedby="reg-note">
+  <input type="hidden" name="locale" value={locale} />
 
   <div class="hp" aria-hidden="true">
-    <label for="reg-website">No rellenes este campo</label>
+    <label for="reg-website">{f.honeypot}</label>
     <input id="reg-website" name="website" type="text" tabindex="-1" autocomplete="off" />
   </div>
 
   <div class="form-row form-row--2">
     <div class="field">
-      <label for="reg-name">Nombre</label>
+      <label for="reg-name">{f.name}</label>
       <input class="input" id="reg-name" name="name" type="text" required minlength="2" maxlength="120" autocomplete="name" />
       <p class="field-error" data-error-for="name" hidden></p>
     </div>
     <div class="field">
-      <label for="reg-email">Correo electrónico</label>
-      <input class="input" id="reg-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" />
+      <label for="reg-email">{f.email}</label>
+      <input class="input" id="reg-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" dir="ltr" />
       <p class="field-error" data-error-for="email" hidden></p>
     </div>
   </div>
 
   <div class="field">
-    <label for="reg-kind">¿Cómo quieres colaborar?</label>
+    <label for="reg-kind">{f.kind}</label>
     <select class="input" id="reg-kind" name="kind" required>
-      <option value="" disabled selected>Elige una opción</option>
-      {REGISTRATION_KINDS.map((k) => <option value={k.value}>{k.label}</option>)}
+      <option value="" disabled selected>{f.kindPlaceholder}</option>
+      {REGISTRATION_KINDS.map((k) => <option value={k}>{f.kinds[k]}</option>)}
     </select>
     <p class="field-error" data-error-for="kind" hidden></p>
   </div>
 
   <div class="form-row form-row--2">
     <div class="field">
-      <label for="reg-country">País <span class="optional">(opcional)</span></label>
+      <label for="reg-country">{f.country} <span class="optional">{f.optional}</span></label>
       <input class="input" id="reg-country" name="country" type="text" maxlength="80" autocomplete="country-name" />
       <p class="field-error" data-error-for="country" hidden></p>
     </div>
     <div class="field">
-      <label for="reg-city">Ciudad <span class="optional">(opcional)</span></label>
+      <label for="reg-city">{f.city} <span class="optional">{f.optional}</span></label>
       <input class="input" id="reg-city" name="city" type="text" maxlength="80" autocomplete="address-level2" />
       <p class="field-error" data-error-for="city" hidden></p>
     </div>
@@ -54,39 +54,33 @@ import { REGISTRATION_KINDS } from '../config/forms';
 
   <div class="form-row form-row--2">
     <div class="field">
-      <label for="reg-languages">Idiomas que hablas <span class="optional">(opcional)</span></label>
-      <input class="input" id="reg-languages" name="languages" type="text" maxlength="200" placeholder="Dariya, español, francés…" />
+      <label for="reg-languages">{f.languages} <span class="optional">{f.optional}</span></label>
+      <input class="input" id="reg-languages" name="languages" type="text" maxlength="200" placeholder={f.languagesPlaceholder} />
       <p class="field-error" data-error-for="languages" hidden></p>
     </div>
     <div class="field">
-      <label for="reg-phone">Teléfono o WhatsApp <span class="optional">(opcional)</span></label>
-      <input class="input" id="reg-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel" />
+      <label for="reg-phone">{f.phone} <span class="optional">{f.optional}</span></label>
+      <input class="input" id="reg-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel" dir="ltr" />
       <p class="field-error" data-error-for="phone" hidden></p>
     </div>
   </div>
 
   <div class="field">
-    <label for="reg-message">Tu mensaje</label>
+    <label for="reg-message">{f.message}</label>
     <textarea class="input" id="reg-message" name="message" required minlength="10" maxlength="4000" aria-describedby="reg-message-help"></textarea>
-    <p class="help" id="reg-message-help">
-      Cuéntanos brevemente quién eres y qué te gustaría hacer o compartir. No incluyas documentos,
-      números de identificación ni datos de salud: ya hablaremos de cómo hacerlo con seguridad.
-    </p>
+    <p class="help" id="reg-message-help">{f.messageHelp}</p>
     <p class="field-error" data-error-for="message" hidden></p>
   </div>
 
   <label class="check">
     <input type="checkbox" name="newsletter" />
-    <span>Quiero recibir también el boletín de Pegasus Justice (te pediremos confirmarlo por correo).</span>
+    <span>{f.newsletterOptIn}</span>
   </label>
 
   <div class="field">
     <label class="check">
       <input type="checkbox" name="consent" required />
-      <span>
-        He leído la <a href="/privacidad/">política de privacidad</a> y acepto que Pegasus Justice
-        guarde estos datos para responderme.
-      </span>
+      <span>{f.consentBefore} <a href={localePath(locale, ROUTES.privacy)}>{f.consentLink}</a> {f.consentAfter}</span>
     </label>
     <p class="field-error" data-error-for="consent" hidden></p>
   </div>
@@ -94,9 +88,9 @@ import { REGISTRATION_KINDS } from '../config/forms';
   <p class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1"></p>
 
   <div>
-    <button class="btn btn--primary" type="submit" data-busy="Enviando…">Enviar mi registro</button>
+    <button class="btn btn--primary" type="submit" data-busy={f.sending}>{f.submit}</button>
   </div>
-  <p class="help" id="registro-nota">Todos los campos sin «(opcional)» son obligatorios.</p>
+  <p class="help" id="reg-note">{f.required}</p>
 </form>
 
 <script>

@@ -1,0 +1,91 @@
+---
+/**
+ * Newsletter confirmation (server-rendered). The email link opens this page
+ * (GET) and confirmation needs a button press (POST), so email scanners that
+ * "visit" links cannot confirm subscriptions by themselves.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { localeFromParam, localePath, t } from '../../../i18n';
+import { confirmSubscription, isTokenShaped } from '../../../lib/server/forms';
+import { DbNotConfiguredError } from '../../../lib/server/db';
+
+export const prerender = false;
+
+const locale = localeFromParam(Astro.params.lang);
+if (!locale) return new Response(null, { status: 404 });
+const c = t(locale).confirm;
+
+let token = Astro.url.searchParams.get('token');
+let state: 'ask' | 'done' | 'invalid' | 'error' = isTokenShaped(token) ? 'ask' : 'invalid';
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData().catch(() => null);
+  token = String(form?.get('token') ?? '');
+  if (!isTokenShaped(token)) state = 'invalid';
+  else {
+    try {
+      state = (await confirmSubscription(token)) ? 'done' : 'invalid';
+    } catch (err) {
+      if (!(err instanceof DbNotConfiguredError)) console.error('[newsletter] confirm:', (err as Error).message);
+      state = 'error';
+    }
+  }
+}
+Astro.response.headers.set('cache-control', 'no-store');
+Astro.response.headers.set('referrer-policy', 'no-referrer');
+---
+
+<BaseLayout locale={locale} title={c.title} noindex>
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="eyebrow">{t(locale).newsletter.title}</p>
+      {
+        state === 'ask' && (
+          <>
+            <h1>{c.askTitle}</h1>
+            <p class="lede">{c.askText}</p>
+            <form method="post">
+              <input type="hidden" name="token" value={token} />
+              <button class="btn btn--primary" type="submit">{c.button}</button>
+            </form>
+          </>
+        )
+      }
+      {
+        state === 'done' && (
+          <>
+            <h1>{c.doneTitle}</h1>
+            <p class="lede">{c.doneText}</p>
+            <a class="btn btn--ghost" href={localePath(locale, '/')}>{t(locale).results.backHome}</a>
+          </>
+        )
+      }
+      {
+        state === 'invalid' && (
+          <>
+            <h1>{c.invalidTitle}</h1>
+            <p class="lede">{c.invalidText}</p>
+            <a class="btn btn--ghost" href={localePath(locale, '/#newsletter')}>{c.resubscribe}</a>
+          </>
+        )
+      }
+      {
+        state === 'error' && (
+          <>
+            <h1>{c.errorTitle}</h1>
+            <p class="lede">{c.errorText}</p>
+          </>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .narrow {
+    max-width: 44rem;
+  }
+  .lede {
+    margin-bottom: 2rem;
+  }
+</style>

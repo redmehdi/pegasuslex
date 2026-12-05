@@ -1,0 +1,47 @@
+---
+translationKey: privacy
+lang: es
+eyebrow: Privacidad
+title: Política de privacidad
+lede: 'Explicada en claro: qué guardamos, para qué y cómo pedirnos que lo borremos.'
+description: Qué datos recoge Pegasus Justice en sus formularios de registro y boletín, para qué los usa, cuánto tiempo los guarda y cómo ejercer tus derechos.
+controllerIntro: 'Responsable:'
+contactIntro: 'Contacto para cualquier cuestión de privacidad:'
+contactFallback: Puedes contactarnos con el mismo formulario de registro, indicando «Privacidad» en el mensaje.
+updatedLabel: Actualizada el
+---
+
+## Qué datos recogemos
+
+- **Formulario de registro (Colabora):** nombre, correo electrónico, forma de colaborar y tu mensaje; y, si quieres, país, ciudad, idiomas y teléfono.
+- **Boletín:** tu correo electrónico y el idioma en que te suscribes.
+- **Datos técnicos:** la fecha de tu consentimiento y un identificador seudonimizado de tu dirección IP (no guardamos la IP en claro), que usamos solo para evitar abusos y envíos automáticos.
+
+Te pedimos que no envíes por los formularios documentos, números de identificación ni datos de salud u otros datos especialmente sensibles.
+
+## Para qué los usamos
+
+- Responder a tu registro y coordinar tu colaboración.
+- Enviarte el boletín, solo si te suscribes y confirmas la suscripción por correo.
+
+No vendemos ni cedemos tus datos. No los usamos para publicidad.
+
+## Base legal
+
+Tu consentimiento, que das al marcar la casilla del formulario y, en el boletín, al confirmar por correo. Puedes retirarlo en cualquier momento.
+
+## Dónde se guardan y quién los ve
+
+En una base de datos MySQL del alojamiento web de Pegasus Justice (Hostinger), que actúa como proveedor técnico. Solo el equipo de Pegasus Justice accede a ellos. Si enviamos correos, se hace a través del servidor de correo del mismo proveedor.
+
+## Cuánto tiempo los guardamos
+
+- Registros: hasta 24 meses después del último contacto contigo, salvo que nos pidas antes que los borremos.
+- Boletín: mientras sigas suscrito. Al darte de baja dejamos de enviarte correos.
+- Suscripciones no confirmadas: se eliminan pasados 30 días.
+
+## Tus derechos
+
+Puedes pedirnos acceder a tus datos, corregirlos, borrarlos, limitar su uso, oponerte a él o recibirlos en un formato portable. Cada boletín incluye un enlace para darte de baja. Si crees que no hemos tratado bien tus datos, puedes reclamar ante la autoridad de protección de datos competente.
+
+El sitio no instala cookies: consulta la [política de cookies](/es/cookies/).

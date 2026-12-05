@@ -1,0 +1,21 @@
+---
+import StoryLayout from '../../../layouts/StoryLayout.astro';
+import { DEFAULT_LOCALE } from '../../../i18n';
+import { getVisibleStories, storySlug, type Story } from '../../../lib/content';
+
+// Production builds only stories with `draft: false`, in every language.
+export async function getStaticPaths() {
+  const stories = await getVisibleStories();
+  return stories.map((story) => ({
+    params: { lang: story.data.lang === DEFAULT_LOCALE ? undefined : story.data.lang, slug: storySlug(story) },
+    props: { story },
+  }));
+}
+
+interface Props {
+  story: Story;
+}
+const { story } = Astro.props;
+---
+
+<StoryLayout story={story} />

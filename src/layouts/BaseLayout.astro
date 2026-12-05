@@ -1,72 +1,71 @@
 ---
 import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/noto-naskh-arabic/wght.css';
+import '@fontsource-variable/noto-kufi-arabic/wght.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE, DARIJA_PAIRS } from '../config/site';
+import MissingTranslation from '../components/MissingTranslation.astro';
+import { SITE } from '../config/site';
+import { LOCALES, OG_LOCALE, dirOf, t, type Locale } from '../i18n';
+import type { Alternates } from '../lib/content';
 
 export interface Props {
+  locale: Locale;
   title: string;
   description?: string;
-  /** 'es' (por defecto) o 'ary' (dariya marroquí, árabe, RTL). */
-  lang?: 'es' | 'ary';
+  /**
+   * Equivalent URL of this page in each language (null = not translated).
+   * Omit for pages that should not advertise alternates (e.g. result pages).
+   */
+  alternates?: Alternates;
   ogType?: 'website' | 'article';
-  ogImage?: string;
   noindex?: boolean;
-  /** Título sin sufijo de marca (para la portada). */
+  /** Title without the brand suffix (homepages). */
   bareTitle?: boolean;
 }
 
 const {
+  locale,
   title,
-  description = SITE.defaultDescription,
-  lang = 'es',
+  description,
+  alternates,
   ogType = 'website',
-  ogImage = SITE.ogImage,
   noindex = false,
   bareTitle = false,
 } = Astro.props;
 
-const isDarija = lang === 'ary';
-const dir = isDarija ? 'rtl' : 'ltr';
+const ui = t(locale);
+const desc = description ?? ui.meta.siteDescription;
+const dir = dirOf(locale);
 const fullTitle = bareTitle ? title : `${title} · ${SITE.name}`;
-// Rutas canónicas siempre con barra final (/manifiesto/), salvo archivos (404.html).
-const path = Astro.url.pathname.endsWith('/') || Astro.url.pathname.includes('.')
-  ? Astro.url.pathname
-  : `${Astro.url.pathname}/`;
-const canonical = new URL(path, Astro.site).href;
-const ogImageUrl = new URL(ogImage, Astro.site).href;
 
-// Alternativas de idioma: solo cuando la página existe en ambos idiomas.
-const esToAry = DARIJA_PAIRS[path];
-const aryToEs = Object.entries(DARIJA_PAIRS).find(([, ary]) => ary === path)?.[0];
-const alternates =
-  esToAry || aryToEs
-    ? {
-        es: new URL(esToAry ? path : aryToEs!, Astro.site).href,
-        ary: new URL(esToAry ?? path, Astro.site).href,
-      }
-    : null;
+// Self-referencing canonical, always with a trailing slash (except files such as 404.html).
+const p = Astro.url.pathname;
+const path = p.endsWith('/') || p.includes('.') ? p : `${p}/`;
+const canonical = new URL(path, Astro.site).href;
+const ogImageUrl = new URL(SITE.ogImage(locale), Astro.site).href;
+
+// Reciprocal hreflang: every existing translation (including this page) + x-default (English).
+const hreflangs = alternates
+  ? LOCALES.flatMap((l) => (alternates[l] ? [{ lang: l, href: new URL(alternates[l]!, Astro.site).href }] : []))
+  : [];
+const xDefault = alternates?.en ? new URL(alternates.en, Astro.site).href : null;
+const ogAlternateLocales = hreflangs.filter((h) => h.lang !== locale).map((h) => OG_LOCALE[h.lang]);
+const missing = alternates ? LOCALES.filter((l) => !alternates[l]) : [];
 ---
 
 <!doctype html>
-<html lang={lang} dir={dir}>
+<html lang={locale} dir={dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    {
-      alternates && (
-        <>
-          <link rel="alternate" hreflang="es" href={alternates.es} />
-          <link rel="alternate" hreflang="ary" href={alternates.ary} />
-          <link rel="alternate" hreflang="x-default" href={alternates.es} />
-        </>
-      )
-    }
+    {hreflangs.map((h) => <link rel="alternate" hreflang={h.lang} href={h.href} />)}
+    {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#0B0B0D" />
@@ -74,26 +73,28 @@ const alternates =
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content={isDarija ? 'ar_MA' : 'es_ES'} />
+    <meta property="og:locale" content={OG_LOCALE[locale]} />
+    {ogAlternateLocales.map((l) => <meta property="og:locale:alternate" content={l} />)}
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={SITE.ogImageAlt} />
+    <meta property="og:image:alt" content={ui.meta.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={desc} />
     <meta name="twitter:image" content={ogImageUrl} />
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#contenido">{isDarija ? 'سير للمحتوى' : 'Saltar al contenido'}</a>
-    <Header lang={lang} />
-    <main id="contenido" tabindex="-1">
+    <a class="skip-link" href="#content">{ui.a11y.skip}</a>
+    <Header locale={locale} alternates={alternates} />
+    <main id="content" tabindex="-1">
+      {missing.length > 0 && <MissingTranslation locale={locale} missing={missing} alternates={alternates!} />}
       <slot />
     </main>
-    <Footer lang={lang} />
+    <Footer locale={locale} />
   </body>
 </html>
 

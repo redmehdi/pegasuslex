@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ROUTES, localePath, localeStaticPaths, type Locale } from '../../i18n';
+import { t } from '../../i18n';
+import { getPage, pageAlternates } from '../../lib/content';
+
+export const getStaticPaths = localeStaticPaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = t(locale);
+const { data } = await getPage('manifesto', locale);
+const alternates = await pageAlternates('manifesto', ROUTES.manifesto);
+---
+
+<BaseLayout locale={locale} title={data.eyebrow ?? ui.nav.manifesto} description={data.description} alternates={alternates}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">{data.eyebrow}</p>
+      <h1 class="manifesto-title">
+        {data.title}
+        <span>{data.titleSecond}</span>
+      </h1>
+    </div>
+  </header>
+
+  <section class="section" aria-label={data.eyebrow}>
+    <div class="wrap">
+      <ol class="commitments" role="list">
+        {
+          (data.commitments ?? []).map((c, i) => (
+            <li id={c.id}>
+              <span class="n" aria-hidden="true">0{i + 1}</span>
+              <h2>{c.title}</h2>
+              {c.body.map((p) => <p>{p}</p>)}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="closing">
+    <div class="wrap">
+      <h2 id="closing">{data.closingTitle}</h2>
+      <p class="lede">{data.closingText}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={localePath(locale, ROUTES.participate)}>{ui.home.ctaSecondary}</a>
+        <a class="btn btn--ghost" href={localePath(locale, ROUTES.story)}>{ui.home.ctaPrimary}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .manifesto-title {
+    max-width: 22ch !important;
+    font-size: clamp(2.2rem, 4.6vw + 0.5rem, 4.4rem);
+  }
+  :global([dir='rtl']) .manifesto-title {
+    font-size: clamp(2rem, 3.8vw + 0.6rem, 3.8rem);
+  }
+  .manifesto-title span {
+    display: block;
+    margin-top: 0.3em;
+    color: var(--pj-ember-bright);
+  }
+  .commitments {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem) 4rem;
+  }
+  @media (min-width: 48rem) {
+    .commitments {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .commitments li {
+    border-top: 2px solid var(--pj-ember);
+    padding-top: 1.25rem;
+    max-width: 34rem;
+  }
+  .n {
+    display: block;
+    font-family: var(--font-display);
+    color: var(--pj-ember-bright);
+    margin-bottom: 0.4rem;
+  }
+  .commitments h2 {
+    font-size: clamp(1.8rem, 1.5vw + 1.2rem, 2.4rem);
+  }
+  .commitments p {
+    color: var(--pj-ivory-dim);
+  }
+  .lede {
+    margin-bottom: 2rem;
+  }
+</style>

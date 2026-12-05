@@ -1,17 +1,66 @@
 ---
+/**
+ * Single 404 page for every edition (the server serves one 404.html).
+ * The message is shown in all four languages, each marked up with its own lang/dir.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { LOCALES, LOCALE_LABEL, dirOf, localePath, t } from '../i18n';
+
+const text = {
+  en: 'This page does not exist. The address may have changed, or the page may not be published yet.',
+  fr: 'Cette page n’existe pas. L’adresse a peut-être changé, ou la page n’est pas encore publiée.',
+  es: 'Esta página no existe. Puede que la dirección haya cambiado o que la página todavía no esté publicada.',
+  ar: 'هذه الصفحة غير موجودة. ربما تغيّر العنوان، أو لم تُنشر الصفحة بعد.',
+} as const;
 ---
 
-<BaseLayout title="Página no encontrada" noindex>
+<BaseLayout locale="en" title={`404 · ${t('en').notFound.title}`} noindex>
   <section class="section">
     <div class="wrap">
       <p class="eyebrow">Error 404</p>
-      <h1>Esta página no existe</h1>
-      <p class="lede">Puede que la dirección haya cambiado o que la página todavía no esté publicada.</p>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="/">Volver al inicio</a>
-        <a class="btn btn--ghost" href="/darija/" lang="ary" hreflang="ary">الصفحة الرئيسية بالدارجة</a>
-      </div>
+      <ul class="nf" role="list">
+        {
+          LOCALES.map((l) => (
+            <li lang={l} dir={dirOf(l)}>
+              <h2>{t(l).notFound.title}</h2>
+              <p>{text[l]}</p>
+              <a class="btn btn--ghost" href={localePath(l, '/')} hreflang={l}>
+                {LOCALE_LABEL[l]} — {t(l).nav.home}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .nf {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2.5rem 4rem;
+  }
+  @media (min-width: 48rem) {
+    .nf {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .nf li {
+    border-top: 2px solid var(--pj-ember);
+    padding-top: 1rem;
+  }
+  .nf li[dir='rtl'] h2 {
+    font-family: var(--font-ar-display);
+    letter-spacing: 0;
+    line-height: 1.45;
+  }
+  .nf li[dir='rtl'] p {
+    font-family: var(--font-ar-body);
+  }
+  .nf p {
+    color: var(--pj-ivory-dim);
+  }
+</style>

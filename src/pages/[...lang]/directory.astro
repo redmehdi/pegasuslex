@@ -1,0 +1,189 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { INTL_LOCALE, ROUTES, allAlternates, localePath, localeStaticPaths, t, type Locale } from '../../i18n';
+
+export const getStaticPaths = localeStaticPaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = t(locale);
+const d = ui.directory;
+
+const collator = new Intl.Collator(INTL_LOCALE[locale]);
+const entries = (await getCollection('directory')).sort((a, b) =>
+  collator.compare(`${a.data.country}${a.data.city}${a.data.name}`, `${b.data.country}${b.data.city}${b.data.name}`),
+);
+const uniq = (xs: string[]) => [...new Set(xs)].sort(collator.compare);
+const countries = uniq(entries.map((e) => e.data.country));
+const cities = uniq(entries.map((e) => e.data.city));
+const languages = uniq(entries.flatMap((e) => e.data.languages));
+const fmt = (date: Date) =>
+  new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: 'medium', timeZone: 'UTC' }).format(date);
+const key = (s: string) => s.trim().toLowerCase();
+// Exact plural label for every possible count (read by the client script).
+const counts = Object.fromEntries(Array.from({ length: entries.length + 1 }, (_, n) => [n, d.results(n)]));
+---
+
+<BaseLayout locale={locale} title={d.title} description={d.lede} alternates={allAlternates(ROUTES.directory)}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">{d.eyebrow}</p>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.lede}</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      {
+        entries.length === 0 ? (
+          <div class="notice">
+            <p>{d.empty}</p>
+            <p><a href={localePath(locale, `${ROUTES.participate}#register`)}>{d.suggest}</a></p>
+          </div>
+        ) : (
+          <>
+            <form class="filters" data-filters hidden aria-label={d.filtersLabel}>
+              <div class="field">
+                <label for="f-country">{d.country}</label>
+                <select class="input" id="f-country" name="country">
+                  <option value="">{d.all}</option>
+                  {countries.map((c) => <option value={key(c)}>{c}</option>)}
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-city">{d.city}</label>
+                <select class="input" id="f-city" name="city">
+                  <option value="">{d.all}</option>
+                  {cities.map((c) => <option value={key(c)}>{c}</option>)}
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-language">{d.language}</label>
+                <select class="input" id="f-language" name="language">
+                  <option value="">{d.all}</option>
+                  {languages.map((l) => <option value={key(l)}>{l}</option>)}
+                </select>
+              </div>
+              <div class="filter-actions">
+                <button class="btn btn--ghost" type="reset">{d.reset}</button>
+              </div>
+            </form>
+            <p class="count" data-count role="status" aria-live="polite" data-labels={JSON.stringify(counts)}>
+              {d.results(entries.length)}
+            </p>
+            <ul class="directory" role="list">
+              {entries.map(({ data: e }) => (
+                <li
+                  data-country={key(e.country)}
+                  data-city={key(e.city)}
+                  data-languages={e.languages.map(key).join('|')}
+                >
+                  <h2>{e.website ? <a href={e.website} rel="noopener">{e.name}</a> : e.name}</h2>
+                  <p class="d-place">{e.city}, {e.country}</p>
+                  <p>{d.languages}: {e.languages.join(', ')}</p>
+                  <p>{d.services}: {e.services.join(', ')}</p>
+                  {e.phone && <p>{d.phone}: <a href={`tel:${e.phone.replace(/\s+/g, '')}`} dir="ltr">{e.phone}</a></p>}
+                  {e.email && <p>{d.email}: <a href={`mailto:${e.email}`} dir="ltr">{e.email}</a></p>}
+                  {e.notes && <p>{e.notes}</p>}
+                  <p class="d-verified">{d.verifiedOn} <time datetime={e.verifiedAt.toISOString()}>{fmt(e.verifiedAt)}</time></p>
+                </li>
+              ))}
+            </ul>
+            <p class="no-match" data-no-match hidden>{d.noMatch}</p>
+            <p class="suggest"><a href={localePath(locale, `${ROUTES.participate}#register`)}>{d.suggest}</a></p>
+          </>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-filters]');
+  const items = [...document.querySelectorAll<HTMLElement>('.directory > li')];
+  const count = document.querySelector<HTMLElement>('[data-count]');
+  const none = document.querySelector<HTMLElement>('[data-no-match]');
+
+  if (form && items.length) {
+    form.hidden = false;
+    const labels = JSON.parse(count?.dataset.labels ?? '{}') as Record<string, string>;
+    const label = (n: number) => labels[String(n)] ?? String(n);
+
+    const apply = () => {
+      const data = new FormData(form);
+      const country = String(data.get('country') ?? '');
+      const city = String(data.get('city') ?? '');
+      const language = String(data.get('language') ?? '');
+      let visible = 0;
+      for (const li of items) {
+        const ok =
+          (!country || li.dataset.country === country) &&
+          (!city || li.dataset.city === city) &&
+          (!language || (li.dataset.languages ?? '').split('|').includes(language));
+        li.hidden = !ok;
+        if (ok) visible++;
+      }
+      if (count) count.textContent = label(visible);
+      if (none) none.hidden = visible > 0;
+    };
+
+    form.addEventListener('change', apply);
+    form.addEventListener('reset', () => setTimeout(apply));
+    form.addEventListener('submit', (e) => e.preventDefault());
+  }
+</script>
+
+<style>
+  .filters {
+    display: grid;
+    gap: 1rem;
+    align-items: end;
+    margin-bottom: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--pj-line);
+    background: var(--pj-black-2);
+  }
+  @media (min-width: 48rem) {
+    .filters {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    }
+  }
+  .filters[hidden] {
+    display: none;
+  }
+  .count {
+    color: var(--pj-ivory-mute);
+    font-weight: 700;
+  }
+  .directory {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .directory li {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--pj-line);
+  }
+  .directory li[hidden] {
+    display: none;
+  }
+  .directory h2 {
+    font-size: clamp(1.25rem, 0.8vw + 1rem, 1.5rem);
+    margin-bottom: 0.4rem;
+  }
+  .directory p {
+    margin: 0 0 0.25rem;
+    color: var(--pj-ivory-dim);
+  }
+  .d-place,
+  .d-verified {
+    font-size: 0.9rem;
+    color: var(--pj-ivory-mute) !important;
+  }
+  .suggest {
+    margin-top: 2rem;
+  }
+</style>

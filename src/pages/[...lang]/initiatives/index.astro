@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import InitiativeList from '../../../components/InitiativeList.astro';
+import { ROUTES, allAlternates, localeStaticPaths, t, type Locale } from '../../../i18n';
+
+export const getStaticPaths = localeStaticPaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = t(locale).initiatives;
+---
+
+<BaseLayout locale={locale} title={ui.eyebrow} description={ui.lede} alternates={allAlternates(ROUTES.initiatives)}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">{ui.eyebrow}</p>
+      <h1>{ui.title}</h1>
+      <p class="lede">{ui.lede}</p>
+    </div>
+  </header>
+  <section class="section" aria-label={ui.listLabel}>
+    <div class="wrap">
+      <InitiativeList locale={locale} headingLevel="h2" />
+    </div>
+  </section>
+</BaseLayout>

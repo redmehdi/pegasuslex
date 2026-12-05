@@ -1,16 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { allAlternates, type Locale } from '../i18n';
 
 interface Props {
-  lang?: 'es' | 'ary';
+  locale: Locale;
+  neutralPath: string;
   title: string;
   eyebrow: string;
   back: { href: string; label: string };
 }
-const { lang = 'es', title, eyebrow, back } = Astro.props;
+const { locale, neutralPath, title, eyebrow, back } = Astro.props;
 ---
 
-<BaseLayout lang={lang} title={title} noindex>
+<BaseLayout locale={locale} title={title} noindex alternates={allAlternates(neutralPath)}>
   <section class="section">
     <div class="wrap result">
       <p class="eyebrow">{eyebrow}</p>
