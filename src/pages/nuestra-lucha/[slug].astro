@@ -1,0 +1,17 @@
+---
+import StoryLayout from '../../layouts/StoryLayout.astro';
+import { getVisibleStories, type Story } from '../../lib/stories';
+
+// En producción solo se generan las historias con `draft: false`.
+export async function getStaticPaths() {
+  const stories = await getVisibleStories();
+  return stories.map((story) => ({ params: { slug: story.id }, props: { story } }));
+}
+
+interface Props {
+  story: Story;
+}
+const { story } = Astro.props;
+---
+
+<StoryLayout story={story} />

@@ -1,0 +1,290 @@
+---
+import { NAV_ES, NAV_DARIJA, DARIJA_PAIRS, SITE } from '../config/site';
+import Logo from './Logo.astro';
+
+interface Props {
+  lang: 'es' | 'ary';
+}
+const { lang } = Astro.props;
+const isDarija = lang === 'ary';
+const nav = isDarija ? NAV_DARIJA : NAV_ES;
+const path = Astro.url.pathname;
+
+const isCurrent = (href: string) =>
+  href === '/' || href === '/darija/' ? path === href : path.startsWith(href);
+
+// El selector de idioma solo aparece si existe la página equivalente.
+const darijaHref = DARIJA_PAIRS[path];
+const spanishHref = Object.entries(DARIJA_PAIRS).find(([, ary]) => ary === path)?.[0];
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={isDarija ? '/darija/' : '/'} aria-label={`${SITE.name} — ${isDarija ? 'الصفحة الرئيسية' : 'inicio'}`}>
+      <Logo />
+      <span class="brand-name" dir="ltr">Pegasus Justice</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      hidden
+    >
+      <span class="menu-icon" aria-hidden="true"></span>
+      <span class="menu-label">{isDarija ? 'القائمة' : 'Menú'}</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label={isDarija ? 'التصفح الرئيسي' : 'Navegación principal'}>
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        {
+          isDarija && (
+            <li>
+              <a href="/nuestra-lucha/" lang="es" dir="ltr">
+                Nuestra lucha <span class="hint">(ES)</span>
+              </a>
+            </li>
+          )
+        }
+      </ul>
+      {
+        darijaHref && (
+          <a class="lang-switch" href={darijaHref} hreflang="ary" lang="ary" dir="rtl">
+            <span class="visually-hidden" lang="es" dir="ltr">Leer esta página en dariya: </span>
+            الدارجة
+          </a>
+        )
+      }
+      {
+        spanishHref && (
+          <a class="lang-switch" href={spanishHref} hreflang="es" lang="es" dir="ltr">
+            <span class="visually-hidden" lang="ary" dir="rtl">قرا هاد الصفحة بالإسبانية: </span>
+            Español
+          </a>
+        )
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Mejora progresiva: sin JavaScript el menú se muestra completo.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = header?.querySelector<HTMLElement>('#site-nav');
+
+  if (header && toggle && nav) {
+    header.classList.add('has-js');
+    toggle.hidden = false;
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      header.classList.toggle('is-open', open);
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    // Cierra el menú si el foco sale de la cabecera (teclado).
+    header.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget as Node | null;
+      if (next && !header.contains(next)) setOpen(false);
+    });
+
+    // Al pasar a escritorio, reinicia el estado.
+    window.matchMedia('(min-width: 56rem)').addEventListener('change', (mq) => {
+      if (mq.matches) setOpen(false);
+    });
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(11 11 13 / 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--pj-line);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    min-height: 4.25rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--pj-ivory);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.01em;
+    padding-block: 0.5rem;
+  }
+  .brand-name {
+    font-family: var(--font-display);
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .site-nav a {
+    display: inline-block;
+    padding-block: 0.6rem;
+    color: var(--pj-ivory-dim);
+    text-decoration: none;
+    font-size: 0.98rem;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+  }
+  .site-nav a:hover {
+    color: var(--pj-ivory);
+  }
+  .site-nav a[aria-current='page'] {
+    color: var(--pj-ivory);
+    border-bottom-color: var(--pj-ember);
+  }
+  .hint {
+    font-size: 0.8em;
+    color: var(--pj-ivory-mute);
+  }
+
+  .lang-switch {
+    border: 1px solid var(--pj-line) !important;
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem !important;
+    color: var(--pj-ivory) !important;
+  }
+  .lang-switch:hover {
+    border-color: var(--pj-ivory) !important;
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.9rem;
+    background: transparent;
+    color: var(--pj-ivory);
+    border: 1px solid var(--pj-line);
+    border-radius: var(--radius);
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .menu-icon,
+  .menu-icon::before,
+  .menu-icon::after {
+    display: block;
+    width: 1.2rem;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.2s ease;
+  }
+  .menu-icon {
+    position: relative;
+  }
+  .menu-icon::before,
+  .menu-icon::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+  }
+  .menu-icon::before {
+    top: -6px;
+  }
+  .menu-icon::after {
+    top: 6px;
+  }
+  .is-open .menu-icon {
+    background: transparent;
+  }
+  .is-open .menu-icon::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .is-open .menu-icon::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* Móvil: sin JS la navegación queda visible bajo la marca. */
+  @media (max-width: 55.99rem) {
+    .site-nav {
+      flex-basis: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+    }
+    .site-nav ul {
+      flex-direction: column;
+      width: 100%;
+      gap: 0;
+    }
+    .site-nav li + li {
+      border-top: 1px solid var(--pj-line);
+    }
+    .site-nav a:not(.lang-switch) {
+      display: block;
+      padding-block: 0.85rem;
+      font-size: 1.1rem;
+    }
+    .site-nav a[aria-current='page'] {
+      border-bottom-color: transparent;
+      box-shadow: inset 3px 0 0 var(--pj-ember);
+      padding-inline-start: 0.85rem;
+    }
+    [dir='rtl'] .site-nav a[aria-current='page'] {
+      box-shadow: inset -3px 0 0 var(--pj-ember);
+    }
+
+    .has-js .menu-toggle {
+      display: inline-flex;
+    }
+    .has-js .site-nav {
+      display: none;
+    }
+    .has-js.is-open .site-nav {
+      display: flex;
+    }
+  }
+</style>

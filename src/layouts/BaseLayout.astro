@@ -1,0 +1,101 @@
+---
+import '@fontsource-variable/fraunces/opsz.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, DARIJA_PAIRS } from '../config/site';
+
+export interface Props {
+  title: string;
+  description?: string;
+  /** 'es' (por defecto) o 'ary' (dariya marroquí, árabe, RTL). */
+  lang?: 'es' | 'ary';
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  noindex?: boolean;
+  /** Título sin sufijo de marca (para la portada). */
+  bareTitle?: boolean;
+}
+
+const {
+  title,
+  description = SITE.defaultDescription,
+  lang = 'es',
+  ogType = 'website',
+  ogImage = SITE.ogImage,
+  noindex = false,
+  bareTitle = false,
+} = Astro.props;
+
+const isDarija = lang === 'ary';
+const dir = isDarija ? 'rtl' : 'ltr';
+const fullTitle = bareTitle ? title : `${title} · ${SITE.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImageUrl = new URL(ogImage, Astro.site).href;
+
+// Alternativas de idioma: solo cuando la página existe en ambos idiomas.
+const path = Astro.url.pathname;
+const esToAry = DARIJA_PAIRS[path];
+const aryToEs = Object.entries(DARIJA_PAIRS).find(([, ary]) => ary === path)?.[0];
+const alternates =
+  esToAry || aryToEs
+    ? {
+        es: new URL(esToAry ? path : aryToEs!, Astro.site).href,
+        ary: new URL(esToAry ?? path, Astro.site).href,
+      }
+    : null;
+---
+
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {
+      alternates && (
+        <>
+          <link rel="alternate" hreflang="es" href={alternates.es} />
+          <link rel="alternate" hreflang="ary" href={alternates.ary} />
+          <link rel="alternate" hreflang="x-default" href={alternates.es} />
+        </>
+      )
+    }
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0B0B0D" />
+
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={isDarija ? 'ar_MA' : 'es_ES'} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={SITE.ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">{isDarija ? 'سير للمحتوى' : 'Saltar al contenido'}</a>
+    <Header lang={lang} />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+</style>

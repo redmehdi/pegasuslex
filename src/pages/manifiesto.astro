@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const commitments = [
+  {
+    id: 'dignidad',
+    title: 'Dignidad',
+    body: [
+      'Toda persona tiene derecho a ser escuchada y tratada con respeto, venga de donde venga y hable la lengua que hable.',
+      'Contamos cada historia con el consentimiento de quien la vivió. No exponemos a nadie para ganar atención.',
+    ],
+  },
+  {
+    id: 'memoria',
+    title: 'Memoria',
+    body: [
+      'Lo que recuerdan nuestros mayores forma parte de la historia, aunque no esté en ningún archivo.',
+      'Lo recogemos antes de que se pierda y lo guardamos con cuidado, en sus palabras y en su idioma.',
+    ],
+  },
+  {
+    id: 'pruebas',
+    title: 'Pruebas',
+    body: [
+      'Separamos lo que recordamos de lo que podemos demostrar. Decimos qué establece cada documento y qué no.',
+      'No acusamos sin fuentes. Lo que sigue sin respuesta lo dejamos a la vista, como pregunta abierta.',
+    ],
+  },
+  {
+    id: 'solidaridad',
+    title: 'Solidaridad',
+    body: [
+      'Empezamos en Oujda, pero nuestra lucha no termina en nuestra familia.',
+      'Abrimos este espacio a otras familias y comunidades de Marruecos, África y Europa que defienden sus derechos.',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Manifiesto"
+  description="Lo que vivieron nuestros abuelos merece ser recordado. Lo que sigue sin respuesta merece ser investigado. Cuatro compromisos: dignidad, memoria, pruebas y solidaridad."
+>
+  <header class="page-head manifesto-head">
+    <div class="wrap">
+      <p class="eyebrow">Manifiesto</p>
+      <h1 class="manifesto-title">
+        Lo que vivieron nuestros abuelos merece ser recordado.
+        <span>Lo que sigue sin respuesta merece ser investigado.</span>
+      </h1>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="compromisos">
+    <div class="wrap">
+      <h2 id="compromisos" class="visually-hidden">Nuestros cuatro compromisos</h2>
+      <ol class="commitments" role="list">
+        {
+          commitments.map((c, i) => (
+            <li id={c.id}>
+              <span class="n" aria-hidden="true">0{i + 1}</span>
+              <h3>{c.title}</h3>
+              {c.body.map((p) => <p>{p}</p>)}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--tint closing" aria-labelledby="de-pie">
+    <div class="wrap">
+      <h2 id="de-pie">La justicia se defiende de pie.</h2>
+      <p class="lede">Si compartes estos compromisos, hay sitio para ti.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/colabora/">Quiero colaborar</a>
+        <a class="btn btn--ghost" href="/nuestra-lucha/">Conoce nuestra lucha</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .manifesto-title {
+    max-width: 22ch !important;
+    font-size: clamp(2.2rem, 4.6vw + 0.5rem, 4.4rem);
+  }
+  .manifesto-title span {
+    display: block;
+    margin-top: 0.3em;
+    color: var(--pj-ember-bright);
+  }
+  .commitments {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem) 4rem;
+  }
+  @media (min-width: 48rem) {
+    .commitments {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .commitments li {
+    border-top: 2px solid var(--pj-ember);
+    padding-top: 1.25rem;
+    max-width: 34rem;
+  }
+  .n {
+    display: block;
+    font-family: var(--font-display);
+    color: var(--pj-ember-bright);
+    margin-bottom: 0.4rem;
+  }
+  .commitments h3 {
+    font-size: clamp(1.8rem, 1.5vw + 1.2rem, 2.4rem);
+  }
+  .commitments p {
+    color: var(--pj-ivory-dim);
+  }
+  .closing .lede {
+    margin-bottom: 2rem;
+  }
+</style>

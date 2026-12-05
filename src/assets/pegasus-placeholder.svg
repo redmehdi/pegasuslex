@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<!-- MARCADOR DE POSICIÓN ORIGINAL (Pegasus Justice). Sustituible: ver README, sección «Ilustración del héroe». -->
+<defs>
+ <radialGradient id="pj-glow" cx="0.55" cy="0.45" r="0.5"><stop offset="0" stop-color="#C43B32" stop-opacity=".2"/><stop offset="1" stop-color="#C43B32" stop-opacity="0"/></radialGradient>
+ <linearGradient id="pj-body" gradientUnits="userSpaceOnUse" x1="180" y1="120" x2="620" y2="760"><stop offset="0" stop-color="#2a292e"/><stop offset=".55" stop-color="#17161a"/><stop offset="1" stop-color="#0f0f11"/></linearGradient>
+ <linearGradient id="pj-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141317"/><stop offset="1" stop-color="#0c0c0e"/></linearGradient>
+ <linearGradient id="pj-wingfill" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1a191e"/><stop offset="1" stop-color="#2c2a30"/></linearGradient>
+</defs>
+<ellipse class="pj-glow" cx="450" cy="400" rx="380" ry="360" fill="url(#pj-glow)"/>
+<ellipse cx="430" cy="744" rx="230" ry="12" fill="#000" opacity=".75"/>
+<g class="pj-horse">
+<g stroke="#F3EFE8" stroke-linejoin="round" stroke-width="1.5">
+<path d="M396 372 C 398 296, 420 226, 456 176 C 494 124, 546 80, 610 42 L 598 92 L 628 88 L 596 132 L 624 136 L 586 172 L 608 184 L 566 216 L 582 234 L 538 256 L 548 280 L 502 292 L 508 322 L 466 330 L 470 372 Z" fill="#111014" stroke-opacity=".08"/>
+<path d="M318 520 C 318 580, 322 620, 326 645 C 328 670, 330 690, 328 708 C 324 722, 320 732, 316 742 L 352 742 C 350 730, 352 716, 352 706 C 350 686, 350 664, 352 645 C 358 610, 366 570, 366 520 Z" fill="url(#pj-far)" stroke-opacity=".08"/>
+<path d="M470 480 C 470 530, 488 566, 506 592 C 518 610, 524 624, 524 644 C 522 672, 520 692, 518 708 C 514 722, 510 732, 506 742 L 542 742 C 540 730, 542 716, 544 706 C 544 680, 546 660, 550 636 C 554 606, 546 580, 548 540 C 550 500, 548 480, 540 460 Z" fill="url(#pj-far)" stroke-opacity=".08"/>
+<path d="M600 428 C 642 450, 662 520, 652 596 C 646 640, 660 676, 676 704 C 638 694, 616 654, 614 606 C 612 552, 606 504, 588 466 Z" fill="url(#pj-body)" stroke-opacity=".14"/>
+<path d="M176 284 C 168 270, 172 252, 182 236 C 200 206, 224 170, 244 146 L 252 106 L 268 136 C 312 160, 350 250, 378 372 C 420 400, 480 404, 520 394 C 560 386, 600 404, 612 440 C 620 470, 614 500, 600 530 C 560 552, 480 556, 420 556 C 360 556, 320 552, 290 540 C 252 528, 232 490, 226 452 C 220 400, 230 330, 256 262 C 246 262, 232 276, 220 290 C 206 304, 188 300, 176 284 Z" fill="url(#pj-body)" stroke-opacity=".18"/>
+<path d="M262 520 C 262 580, 268 620, 272 645 C 274 670, 276 690, 274 708 C 270 722, 264 732, 260 742 L 298 742 C 296 730, 298 716, 298 706 C 296 686, 296 664, 298 645 C 304 610, 314 570, 316 520" fill="url(#pj-body)" stroke-opacity=".18"/>
+<path d="M520 470 C 520 520, 530 560, 556 590 C 570 606, 578 620, 578 640 C 576 670, 574 690, 572 708 C 568 722, 564 732, 560 742 L 596 742 C 594 730, 596 716, 598 706 C 598 680, 600 660, 604 636 C 608 610, 600 580, 604 540 C 606 510, 608 490, 606 470" fill="url(#pj-body)" stroke-opacity=".18"/>
+</g>
+<path d="M268 136 C 306 156, 340 230, 366 330" fill="none" stroke="#F3EFE8" stroke-opacity=".14" stroke-width="12" stroke-linecap="round"/>
+<path d="M262 128 C 296 150, 324 200, 340 250" fill="none" stroke="#F3EFE8" stroke-opacity=".1" stroke-width="5" stroke-linecap="round"/>
+<circle cx="222" cy="192" r="3.4" fill="#F3EFE8" opacity=".8"/>
+<path d="M186 270 C 190 266, 194 266, 196 270" fill="none" stroke="#F3EFE8" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g class="pj-wing">
+<path d="M352 368 C 366 296, 404 230, 462 186 C 538 128, 630 80, 734 46 L 702 90 L 748 96 L 702 130 L 742 146 L 692 168 L 726 194 L 674 208 L 704 242 L 648 248 L 670 288 L 614 288 L 628 332 L 574 324 L 576 370 L 524 358 L 512 396 C 460 400, 396 394, 352 368 Z" fill="url(#pj-wingfill)" stroke="#F3EFE8" stroke-opacity=".2" stroke-width="1.5" stroke-linejoin="round"/>
+<g class="pj-feathers" fill="none" stroke="#F3EFE8" stroke-opacity=".1" stroke-width="1.2">
+<path d="M404 356 C 466 296, 556 218, 702 108"/>
+<path d="M446 378 C 506 328, 588 258, 690 178"/>
+<path d="M480 390 C 540 350, 600 300, 652 254"/>
+</g>
+<path class="pj-edge" pathLength="1" d="M352 368 C 366 296, 404 230, 462 186 C 538 128, 630 80, 734 46" fill="none" stroke="#C43B32" stroke-width="2.5" stroke-linecap="round"/>
+<path class="pj-glint" pathLength="1" d="M352 368 C 366 296, 404 230, 462 186 C 538 128, 630 80, 734 46" fill="none" stroke="#FF7A6B" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 1" opacity="0"/>
+</g>
+</svg>

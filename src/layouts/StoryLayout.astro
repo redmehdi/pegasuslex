@@ -1,0 +1,303 @@
+---
+/**
+ * Plantilla reutilizable para historias: relato, testimonios, cronología,
+ * documentos fuente y preguntas abiertas. Los testimonios se presentan como
+ * testimonio; solo lo respaldado por una fuente se marca como «Documentado».
+ */
+import { render } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import ShareWhatsApp from '../components/ShareWhatsApp.astro';
+import { CERTAINTY_LABEL, type Story } from '../lib/stories';
+
+interface Props {
+  story: Story;
+}
+const { story } = Astro.props;
+const { data } = story;
+const { Content } = await render(story);
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fmt = (d: Date) =>
+  new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'UTC' }).format(d);
+// En producción solo se muestran testimonios con consentimiento registrado.
+const testimony = data.testimony.filter((t) => t.consent || import.meta.env.DEV);
+const sourceTitle = (id: string) => data.sources.find((s) => s.id === id)?.title ?? id;
+---
+
+<BaseLayout title={data.title} description={data.description} ogType="article" noindex={data.draft}>
+  <article class="story">
+    <header class="page-head">
+      <div class="wrap">
+        {
+          data.draft && (
+            <p class="draft-banner" role="note">
+              BORRADOR · Solo visible en desarrollo. No se publica hasta aportar y revisar las fuentes.
+            </p>
+          )
+        }
+        <p class="eyebrow"><a href="/nuestra-lucha/">Nuestra lucha</a></p>
+        <h1>{data.title}</h1>
+        <p class="lede">{data.description}</p>
+        <p class="meta">
+          {data.place && <span>{data.place}</span>}
+          {data.publishedAt && <span>Publicado el <time datetime={data.publishedAt.toISOString()}>{fmt(data.publishedAt)}</time></span>}
+          {data.updatedAt && <span>Actualizado el <time datetime={data.updatedAt.toISOString()}>{fmt(data.updatedAt)}</time></span>}
+        </p>
+        {!data.draft && <ShareWhatsApp title={data.title} url={canonical} />}
+      </div>
+    </header>
+
+    <div class="wrap story-body">
+      <div class="prose">
+        <Content />
+      </div>
+
+      {
+        testimony.length > 0 && (
+          <section class="block" aria-labelledby="testimonios">
+            <h2 id="testimonios">Testimonios</h2>
+            <p class="block-note">
+              Relatos familiares recogidos de viva voz. Son testimonio: lo que una persona recuerda y
+              cuenta. No los presentamos como hechos probados.
+            </p>
+            {testimony.map((t) => (
+              <figure class="testimony">
+                <blockquote>
+                  <p>{t.text}</p>
+                </blockquote>
+                <figcaption>
+                  <strong>{t.speaker}</strong>
+                  {t.relation && <span> · {t.relation}</span>}
+                  {t.recordedAt && <span> · {t.recordedAt}</span>}
+                </figcaption>
+              </figure>
+            ))}
+          </section>
+        )
+      }
+
+      {
+        data.timeline.length > 0 && (
+          <section class="block" aria-labelledby="cronologia">
+            <h2 id="cronologia">Cronología</h2>
+            <ol class="timeline">
+              {data.timeline.map((e) => (
+                <li>
+                  <p class="t-date">{e.date}</p>
+                  <div>
+                    <p class="t-event">{e.event}</p>
+                    <p class="t-meta">
+                      <span class={`certainty certainty--${e.certainty}`}>{CERTAINTY_LABEL[e.certainty]}</span>
+                      {e.sources.length > 0 && <span>Fuentes: {e.sources.map(sourceTitle).join('; ')}</span>}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
+
+      <section class="block" aria-labelledby="fuentes">
+        <h2 id="fuentes">Documentos fuente</h2>
+        {
+          data.sources.length === 0 ? (
+            <p class="block-note">Todavía no hay documentos publicados para esta historia.</p>
+          ) : (
+            <ul class="sources">
+              {data.sources.map((s) => (
+                <li id={`fuente-${s.id}`}>
+                  <h3>
+                    {s.url ? <a href={s.url} rel="noopener">{s.title}</a> : s.title}
+                  </h3>
+                  <p class="s-meta">
+                    {s.kind}
+                    {s.date && <> · {s.date}</>}
+                    {s.holder && <> · Conservado por: {s.holder}</>}
+                  </p>
+                  <dl>
+                    <dt>Qué establece</dt>
+                    <dd>{s.establishes}</dd>
+                    {s.limits && (
+                      <>
+                        <dt>Qué no establece</dt>
+                        <dd>{s.limits}</dd>
+                      </>
+                    )}
+                  </dl>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </section>
+
+      {
+        data.openQuestions.length > 0 && (
+          <section class="block" aria-labelledby="preguntas">
+            <h2 id="preguntas">Preguntas abiertas</h2>
+            <ul class="questions">
+              {data.openQuestions.map((q) => <li>{q}</li>)}
+            </ul>
+          </section>
+        )
+      }
+
+      <aside class="block help" aria-labelledby="ayudar">
+        <h2 id="ayudar">¿Puedes aportar algo?</h2>
+        <p>
+          Si conservas un documento, un recuerdo o sabes dónde buscar, tu ayuda cuenta.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/colabora/">Comparte tu historia</a>
+          {!data.draft && <ShareWhatsApp title={data.title} url={canonical} />}
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .draft-banner {
+    display: block;
+    width: fit-content;
+    padding: 0.5rem 0.9rem;
+    margin-bottom: 1.5rem;
+    background: var(--pj-ember);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .page-head .eyebrow a {
+    color: inherit;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    color: var(--pj-ivory-mute);
+    font-size: 0.95rem;
+  }
+  .story-body {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .block {
+    max-width: var(--measure);
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    padding-top: 2rem;
+    border-top: 1px solid var(--pj-line);
+  }
+  .block-note {
+    color: var(--pj-ivory-mute);
+  }
+  .testimony {
+    margin: 1.75rem 0;
+  }
+  .testimony blockquote {
+    margin: 0 0 0.6rem;
+    padding-inline-start: 1.2rem;
+    border-inline-start: 3px solid var(--pj-ember);
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+  .testimony figcaption {
+    color: var(--pj-ivory-mute);
+    font-size: 0.95rem;
+    padding-inline-start: 1.45rem;
+  }
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-inline-start: 2px solid var(--pj-line);
+  }
+  .timeline li {
+    position: relative;
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    padding: 0 0 1.75rem 1.5rem;
+  }
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: -7px;
+    top: 0.45rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--pj-black);
+    border: 2px solid var(--pj-ember);
+  }
+  @media (min-width: 40rem) {
+    .timeline li {
+      grid-template-columns: 9rem 1fr;
+    }
+  }
+  .t-date {
+    margin: 0;
+    font-weight: 700;
+    color: var(--pj-ivory);
+  }
+  .t-event {
+    margin: 0 0 0.35rem;
+  }
+  .t-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--pj-ivory-mute);
+  }
+  .certainty {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.78rem;
+  }
+  .certainty--documentado {
+    color: var(--pj-ivory);
+  }
+  .certainty--testimonio {
+    color: var(--pj-ivory-dim);
+  }
+  .certainty--por-verificar {
+    color: var(--pj-ember-bright);
+  }
+  .sources {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .sources li {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--pj-line);
+  }
+  .sources h3 {
+    margin-bottom: 0.25rem;
+  }
+  .s-meta {
+    color: var(--pj-ivory-mute);
+    font-size: 0.95rem;
+  }
+  .sources dt {
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--pj-ivory-dim);
+  }
+  .sources dd {
+    margin: 0 0 0.75rem;
+  }
+  .questions li {
+    margin-bottom: 0.6rem;
+  }
+  .questions li::marker {
+    color: var(--pj-ember-bright);
+  }
+  .help p {
+    color: var(--pj-ivory-dim);
+  }
+</style>

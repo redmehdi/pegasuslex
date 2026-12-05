@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, mailto } from '../config/site';
+
+const shareHref = mailto('Comparte tu historia — Pegasus Justice');
+const helpHref = mailto('Quiero colaborar — Pegasus Justice');
+
+const ways = [
+  {
+    title: 'Aportar un testimonio',
+    text: 'Si tu familia guarda una historia sobre tierras, desplazamientos o derechos negados, queremos escucharla, con tu consentimiento y a tu ritmo.',
+  },
+  {
+    title: 'Traducir',
+    text: 'Dariya, árabe, francés, español, tamazight u otras lenguas: ayúdanos a que cada testimonio y cada guía se entienda.',
+  },
+  {
+    title: 'Revisar fuentes',
+    text: 'Historiadores, archiveros, juristas: ayúdanos a leer documentos, a situarlos en su contexto y a señalar lo que no demuestran.',
+  },
+  {
+    title: 'Construir tecnología',
+    text: 'Desarrolladores, diseñadores y especialistas en datos para el archivo, el directorio y las futuras aplicaciones de IA.',
+  },
+  {
+    title: 'Conectar una asociación',
+    text: 'Si formas parte de una organización que acompaña a migrantes, diásporas o familias, hablemos de cómo colaborar.',
+  },
+];
+---
+
+<BaseLayout
+  title="Colabora"
+  description="Comparte tu historia, traduce, revisa fuentes, construye tecnología o conecta tu asociación con Pegasus Justice."
+>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Colabora</p>
+      <h1>Esta lucha se hace entre muchas manos</h1>
+      <p class="lede">
+        No hace falta ser experto. Hace falta querer que las preguntas de nuestras familias tengan
+        respuesta.
+      </p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="formas">
+    <div class="wrap">
+      <h2 id="formas">Formas de colaborar</h2>
+      <ul class="ways" role="list">
+        {
+          ways.map((w) => (
+            <li>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="contacto">
+    <div class="wrap">
+      <h2 id="contacto">Da el paso</h2>
+      <div class="paths">
+        <div class="path">
+          <h3>Comparte tu historia</h3>
+          <p>
+            Cuéntanos brevemente quién eres, de dónde es tu familia y qué te gustaría que se
+            supiera. No envíes documentos originales ni datos sensibles en el primer mensaje: ya
+            hablaremos de cómo hacerlo con seguridad.
+          </p>
+          {shareHref && <a class="btn btn--primary" href={shareHref}>Comparte tu historia</a>}
+        </div>
+        <div class="path">
+          <h3>Quiero colaborar</h3>
+          <p>
+            Dinos cómo te gustaría ayudar (testimonio, traducción, revisión de fuentes, tecnología o
+            asociación), qué idiomas hablas y desde dónde.
+          </p>
+          {helpHref && <a class="btn btn--ghost" href={helpHref}>Quiero colaborar</a>}
+        </div>
+      </div>
+
+      {
+        SITE.contactEmail ? (
+          <p class="contact-line">
+            Escríbenos a <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>. Leemos
+            cada mensaje.
+          </p>
+        ) : (
+          <div class="notice pending">
+            <p>
+              <strong>Canal de contacto en preparación.</strong> Todavía no hemos publicado una
+              dirección de contacto, así que esta página no recoge mensajes. Cuando esté activa,
+              aparecerá aquí.
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ways {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    gap: 2rem 3rem;
+  }
+  @media (min-width: 48rem) {
+    .ways {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 72rem) {
+    .ways {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .ways li {
+    border-top: 2px solid var(--pj-ember);
+    padding-top: 1rem;
+  }
+  .ways p {
+    color: var(--pj-ivory-dim);
+    margin: 0;
+  }
+  .paths {
+    display: grid;
+    gap: 2rem;
+    margin: 2rem 0;
+  }
+  @media (min-width: 48rem) {
+    .paths {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .path {
+    padding: 1.75rem;
+    border: 1px solid var(--pj-line);
+    background: var(--pj-black);
+  }
+  .path p {
+    color: var(--pj-ivory-dim);
+  }
+  .path p:last-child {
+    margin-bottom: 0;
+  }
+  .contact-line {
+    font-size: 1.15rem;
+  }
+</style>
