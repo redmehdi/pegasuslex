@@ -5,9 +5,6 @@ lang: fr
 eyebrow: Notre histoire
 title: Qu’est-il arrivé aux terres de nos grands-parents ?
 description: Pourquoi Pegasus Justice est né — une famille d’Oujda qui se demande depuis des générations ce que sont devenues les terres de ses grands-parents, racontée à la première personne par son fondateur, Redouane Mehdi.
-barcelonaAccount:
-  - Il y a aussi un chapitre de ma propre vie en Europe que je veux raconter simplement. À Barcelone, une sanction municipale m’a été infligée. Cette sanction a ensuite été annulée.
-  - Je sépare ici trois choses — mon propre récit, ce qu’ont rapporté les médias et ce que les documents établissent sur l’issue — pour que personne ne confonde l’un avec l’autre. Les mêmes sources et les mêmes dates figurent dans toutes les langues du site.
 ---
 
 ## Pourquoi j’ai créé ce site

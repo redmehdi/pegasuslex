@@ -73,6 +73,7 @@ export function localeFromParam(param: string | undefined): Locale | null {
 export const ROUTES = {
   home: '/',
   story: '/our-story/',
+  barcelona: '/our-story/barceloneta/',
   initiatives: '/initiatives/',
   directory: '/directory/',
   manifesto: '/manifesto/',

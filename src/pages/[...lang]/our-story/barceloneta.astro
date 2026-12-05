@@ -1,0 +1,364 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+  BARCELONA_SUPPORT_URL,
+  BARCELONA_TIMELINE,
+  FEATURED_BARCELONA_SOURCE,
+  publishedBarcelonaSources,
+} from '../../../data/barcelona-case';
+import { INTL_LOCALE, ROUTES, localePath, localeStaticPaths, t, type Locale } from '../../../i18n';
+import { getPage, pageAlternates } from '../../../lib/content';
+
+export const getStaticPaths = localeStaticPaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const ui = t(locale).barcelona;
+const page = await getPage('barceloneta', locale);
+const { Content } = await render(page);
+const alternates = await pageAlternates('barceloneta', ROUTES.barcelona);
+const sources = publishedBarcelonaSources;
+const featured = sources[FEATURED_BARCELONA_SOURCE];
+const timeline = BARCELONA_TIMELINE.map((entry) => ({
+  ...entry,
+  links: entry.sources.flatMap((id) => {
+    const source = sources[id];
+    return source ? [{
+      ...source,
+      label: id === FEATURED_BARCELONA_SOURCE ? ui.watchOnYouTube : source.programme ?? source.publisher,
+    }] : [];
+  }),
+})).filter(({ links }) => links.length > 0);
+const formatDate = new Intl.DateTimeFormat(INTL_LOCALE[locale], { dateStyle: 'long', timeZone: 'UTC' });
+const dateLabel = (iso: string) => formatDate.format(new Date(iso));
+---
+
+<BaseLayout locale={locale} title={page.data.title} description={page.data.description} ogType="article" alternates={alternates}>
+  <article class="case">
+    <header class="page-head">
+      <div class="wrap">
+        <p class="eyebrow"><a href={localePath(locale, ROUTES.story)}>{t(locale).nav.story}</a></p>
+        <h1>{page.data.title}</h1>
+        <div class="case-intro prose">
+          <Content />
+          {sources['la-vanguardia'] && (
+            <p class="case-source">
+              <a href={sources['la-vanguardia'].url} hreflang={sources['la-vanguardia'].lang}>{ui.openingSource}</a>
+            </p>
+          )}
+        </div>
+        <nav class="btn-row">
+          <a class="btn btn--primary" href="#timeline">{ui.readTimeline}</a>
+          {featured && <a class="btn btn--ghost" href="#interview">{ui.watchInterview}</a>}
+          <a class="btn btn--ghost" href="#support">{ui.findSupport}</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="timeline">
+      <div class="wrap">
+        <h2 id="timeline">{ui.timeline}</h2>
+        <ol class="timeline" role="list">
+          {timeline.map(({ id, when, links, related, copy }) => (
+            <li id={id} class:list={{ 'reported-event': 'reported' in when }}>
+              <p class="event-date">
+                {'dates' in when ? (
+                  <>
+                    {when.reported && <span class="report-label">{ui.reported}</span>}
+                    {when.dates.map((date) => <time datetime={date}>{dateLabel(date)}</time>)}
+                  </>
+                ) : (
+                  <span>{'period' in when && <>{ui.early} </>}<time datetime={when.year}>{when.year}</time></span>
+                )}
+              </p>
+              <div>
+                <h3>{copy[locale].title}</h3>
+                <p>{copy[locale].text}</p>
+                {related && <p class="related"><a href={`#${related.id}`}>{related.label[locale]}</a></p>}
+                <ul class="source-links" role="list">
+                  {links.map(({ url, lang, label }) => (
+                    <li><a href={url} hreflang={lang}><bdi>{label}</bdi></a></li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--tint" aria-labelledby="archive">
+      <div class="wrap">
+        <h2 id="archive">{ui.archive}</h2>
+        {featured && (
+          <section class="featured" id="interview" aria-labelledby="featured-title">
+            <div class="featured-text">
+              <p class="eyebrow">{ui.featuredInterview}</p>
+              <h3 id="featured-title" lang={featured.lang} dir="ltr">{featured.title}</h3>
+              <p class="source-meta">
+                <bdi>{featured.publisher}</bdi> · <time datetime={featured.published}>{dateLabel(featured.published)}</time>
+              </p>
+              <p>{featured.summary[locale]}</p>
+              <a class="source-action" href={featured.url} hreflang={featured.lang}>{ui.watchOnYouTube}</a>
+            </div>
+            {featured.videoId && (
+              <div class="player" data-case-player hidden>
+                <div class="player-prompt">
+                  <button class="btn btn--primary" type="button" aria-describedby="player-notice" data-load-player>
+                    {ui.loadPlayer}
+                  </button>
+                  <p id="player-notice">{ui.playerNotice}</p>
+                </div>
+                <template>
+                  <iframe
+                    title={featured.title}
+                    src={`https://www.youtube-nocookie.com/embed/${featured.videoId}?autoplay=1&hl=${locale}`}
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allowfullscreen
+                  ></iframe>
+                </template>
+              </div>
+            )}
+          </section>
+        )}
+
+        <ul class="archive-grid" role="list">
+          {Object.entries(sources).filter(([id]) => id !== FEATURED_BARCELONA_SOURCE).map(([id, source]) => (
+            <li class="source-card" id={`source-${id}`}>
+              <p class="source-meta">
+                <bdi>{source.programme ?? source.publisher}</bdi>
+                {source.programme && source.programme !== source.publisher && <> · <bdi>{source.publisher}</bdi></>}
+                {' · '}<time datetime={source.published}>{dateLabel(source.published)}</time>
+              </p>
+              <h3 id={`headline-${id}`} lang={source.lang} dir="ltr">{source.title}</h3>
+              <p>{source.summary[locale]}</p>
+              {source.sectionTitle && <p>{ui.articleSection} · <bdi lang={source.lang}>{source.sectionTitle}</bdi></p>}
+              <a class="source-action" id={`open-${id}`} aria-labelledby={`open-${id} headline-${id}`} href={source.url} hreflang={source.lang}>
+                {source.kind === 'article' ? ui.readArticle : (
+                  <span>{source.kind === 'audio' ? ui.listenOn : ui.watchOn} <bdi>{source.publisher}</bdi></span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="support" aria-labelledby="closing">
+      <div class="wrap">
+        <div class="prose closing">
+          <h2 id="closing">{page.data.closingTitle}</h2>
+          <p>{page.data.closingText}</p>
+          {sources.publico && <p><a href={sources.publico.url} hreflang={sources.publico.lang}>{ui.advocacySource}</a></p>}
+          <p>{ui.organisationDetail}</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href={BARCELONA_SUPPORT_URL} hreflang="es">{ui.findOrganisation}</a>
+            <a class="btn btn--ghost" href={localePath(locale, `${ROUTES.participate}#register`)}>{ui.sharePrivately}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+<script>
+  const player = document.querySelector<HTMLElement>('[data-case-player]');
+  const button = player?.querySelector<HTMLButtonElement>('[data-load-player]');
+  const template = player?.querySelector('template');
+
+  if (player && button && template) {
+    player.hidden = false;
+    button.addEventListener('click', () => {
+      player.replaceChildren(template.content.cloneNode(true));
+      player.querySelector('iframe')?.focus();
+    }, { once: true });
+  }
+</script>
+
+<style>
+  .case .page-head h1 {
+    max-width: 22ch;
+    font-size: clamp(2.35rem, 5vw + 0.65rem, 5rem);
+    overflow-wrap: anywhere;
+  }
+  .case-intro {
+    margin-bottom: 1.65rem;
+    color: var(--pj-ivory-dim);
+  }
+  .case-intro :global(p:first-child) {
+    font-size: clamp(1.15rem, 0.85vw + 1rem, 1.4rem);
+    color: var(--pj-ivory);
+  }
+  .case-source,
+  .source-meta,
+  .event-date {
+    color: var(--pj-ivory-mute);
+    font-size: 0.95rem;
+  }
+  .case .section {
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+  }
+  .timeline,
+  .source-links,
+  .archive-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .timeline {
+    max-width: 60rem;
+    padding-inline-start: 1.4rem;
+    border-inline-start: 1px solid var(--pj-line);
+  }
+  .timeline > li {
+    position: relative;
+    padding-block: 0.35rem 1.8rem;
+  }
+  .timeline > li:last-child {
+    padding-bottom: 0.25rem;
+  }
+  .timeline > li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: calc(-1.4rem - 5px);
+    inset-block-start: 0.9rem;
+    inline-size: 9px;
+    block-size: 9px;
+    border: 2px solid var(--pj-ember-bright);
+    border-radius: 50%;
+    background: var(--pj-black);
+  }
+  .timeline > li.reported-event::before {
+    background: var(--pj-ember-bright);
+  }
+  .event-date {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    gap: 0.1rem 0.7rem;
+    margin-block-end: 0.35rem;
+  }
+  .report-label {
+    color: var(--pj-ivory-dim);
+  }
+  .source-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    font-size: 0.93rem;
+  }
+  .timeline h3 {
+    margin-block-end: 0.4rem;
+  }
+  .timeline h3 + p,
+  .related {
+    margin-block-end: 0.55rem;
+  }
+  .featured {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    border: 1px solid var(--pj-line);
+    border-block-start: 3px solid var(--pj-ember);
+    background: var(--pj-black);
+    padding: clamp(1rem, 3vw, 2rem);
+    margin-block: 1.5rem;
+  }
+  .featured-text {
+    min-width: 0;
+  }
+  .featured .eyebrow {
+    margin-block-end: 0.7rem;
+  }
+  .featured h3[dir='ltr'],
+  .source-card h3[dir='ltr'] {
+    font-family: var(--font-display);
+    line-height: 1.25;
+    text-align: match-parent;
+    text-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  :global([dir='rtl']) .case h3[dir='ltr'] {
+    text-align: right;
+  }
+  .source-meta {
+    margin-block-end: 0.55rem;
+  }
+  .source-action {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .player {
+    aspect-ratio: 16 / 9;
+    min-height: 12.5rem;
+    min-width: 0;
+    background: var(--pj-black-3);
+    border: 1px solid var(--pj-line);
+  }
+  .player-prompt {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.65rem;
+    min-height: 100%;
+    padding: 0.8rem;
+    text-align: center;
+  }
+  .player-prompt p {
+    margin: 0;
+    color: var(--pj-ivory-mute);
+    font-size: 0.9rem;
+  }
+  .player iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .archive-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+  .source-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1rem, 3vw, 1.6rem);
+    border: 1px solid var(--pj-line);
+    background: var(--pj-black);
+  }
+  .source-card h3 {
+    font-size: 1.3rem;
+  }
+  .source-card .source-action {
+    align-self: flex-start;
+    margin-block-start: auto;
+  }
+  .source-card p:not(.source-meta),
+  .featured-text p:not(.eyebrow, .source-meta),
+  .closing p {
+    color: var(--pj-ivory-dim);
+  }
+  .closing h2 {
+    margin-block-start: 0;
+  }
+  @media (min-width: 48rem) {
+    .timeline > li {
+      display: grid;
+      grid-template-columns: minmax(9rem, 11rem) minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+    .event-date {
+      flex-direction: column;
+    }
+    .featured:has(.player:not([hidden])) {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    }
+  }
+</style>

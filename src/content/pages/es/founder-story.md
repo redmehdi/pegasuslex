@@ -5,9 +5,6 @@ lang: es
 eyebrow: Nuestra lucha
 title: ¿Qué pasó con las tierras de nuestros abuelos?
 description: Por qué nace Pegasus Justice — una familia de Oujda que lleva generaciones preguntándose qué pasó con las tierras de sus abuelos, contado en primera persona por su fundador, Redouane Mehdi.
-barcelonaAccount:
-  - Hay también un capítulo de mi propia vida en Europa que quiero contar con claridad. En Barcelona se me impuso una sanción municipal. Esa sanción fue anulada después.
-  - Aquí separo tres cosas —mi propio relato, lo que publicaron los medios y lo que los documentos establecen sobre el resultado— para que nadie confunda unas con otras. Las mismas fuentes y fechas aparecen en todos los idiomas de este sitio.
 ---
 
 ## Por qué creé esta web

@@ -5,9 +5,6 @@ lang: en
 eyebrow: Our story
 title: What happened to our grandparents’ land?
 description: Why Pegasus Justice began — a family from Oujda that has spent generations asking what happened to their grandparents’ land, told in the first person by its founder, Redouane Mehdi.
-barcelonaAccount:
-  - There is also a chapter of my own life in Europe that I want to tell plainly. In Barcelona, a municipal sanction was imposed on me. That sanction was later annulled.
-  - Here I keep three things apart — my own account, what the media reported, and what the documents establish about the outcome — so that no one confuses one with another. The same sources and dates appear in every language of this site.
 ---
 
 ## Why I created this website

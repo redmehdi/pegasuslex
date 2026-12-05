@@ -1,7 +1,6 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import BarcelonaCase from '../../../components/BarcelonaCase.astro';
 import { ROUTES, localePath, localeStaticPaths, t, type Locale } from '../../../i18n';
 import { getPage, getVisibleStories, pageAlternates, storyPath } from '../../../lib/content';
 
@@ -12,6 +11,7 @@ interface Props {
 const { locale } = Astro.props;
 const ui = t(locale);
 const page = await getPage('founder-story', locale);
+const barcelona = await getPage('barceloneta', locale);
 const { Content } = await render(page);
 const alternates = await pageAlternates('founder-story', ROUTES.story);
 const stories = await getVisibleStories(locale);
@@ -30,7 +30,10 @@ const stories = await getVisibleStories(locale);
       <div class="prose founder">
         <Content />
       </div>
-      <BarcelonaCase locale={locale} account={page.data.barcelonaAccount ?? []} />
+      <aside class="notice notice--case" id="barcelona" aria-label={barcelona.data.title}>
+        <h2><a href={localePath(locale, ROUTES.barcelona)}>{barcelona.data.title}</a></h2>
+        <p>{barcelona.data.description}</p>
+      </aside>
     </div>
   </section>
 
@@ -83,6 +86,12 @@ const stories = await getVisibleStories(locale);
 </BaseLayout>
 
 <style>
+  .notice--case {
+    margin-top: 2rem;
+  }
+  .notice--case h2 {
+    font-size: clamp(1.3rem, 0.8vw + 1rem, 1.6rem);
+  }
   .founder :global(h2) {
     font-size: 1.05rem;
     font-family: var(--font-body);
