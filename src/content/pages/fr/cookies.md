@@ -22,11 +22,13 @@ Pour contribuer au financement du projet, certaines pages affichent des annonces
 
 ## Pages sans publicité
 
-Nous ne chargeons jamais de publicité sur notre histoire et les récits que nous publions, sur les pages de participation et d’inscription, les pages de la lettre d’information, les messages des formulaires, la politique de confidentialité ni sur cette page — dans aucune langue.
+Pegasus Justice désactive Google AdSense sur notre histoire et les récits que nous publions, ainsi que sur les pages de participation et d’inscription, les pages de la lettre d’information, les messages des formulaires, la politique de confidentialité et cette page, dans toutes les langues.
 
 ## Autres services
 
 Les polices sont servies depuis notre propre serveur. Le bouton « Partager sur WhatsApp » est un simple lien : rien n’est transmis à WhatsApp tant que vous ne cliquez pas, et c’est ensuite la politique de WhatsApp qui s’applique.
+
+L’entretien sur la Barceloneta utilise le [lecteur YouTube en mode de confidentialité avancé](https://support.google.com/youtube/answer/171780?hl=fr). Votre navigateur se connecte à YouTube si vous choisissez de charger le lecteur. YouTube gère la lecture et peut afficher des annonces non personnalisées dans le lecteur.
 
 ## Journaux du serveur
 

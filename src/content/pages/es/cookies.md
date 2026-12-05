@@ -22,11 +22,13 @@ Para ayudar a financiar el proyecto, algunas páginas muestran publicidad servid
 
 ## Páginas sin anuncios
 
-Nunca cargamos publicidad en nuestra historia ni en los relatos que publicamos, en las páginas de colaboración y registro, las del boletín, los mensajes de los formularios, la política de privacidad ni en esta página, en ningún idioma.
+Pegasus Justice mantiene Google AdSense desactivado en nuestra historia, los relatos que publicamos, las páginas de colaboración y registro, las del boletín, los mensajes de los formularios, la política de privacidad y esta página, en todos los idiomas.
 
 ## Otros servicios
 
 Las tipografías se sirven desde nuestro propio servidor. El botón «Compartir por WhatsApp» es un enlace normal: no se envía nada a WhatsApp hasta que haces clic, y a partir de ahí se aplica la política de WhatsApp.
+
+La entrevista sobre la Barceloneta usa el [reproductor de YouTube con el modo de privacidad mejorada](https://support.google.com/youtube/answer/171780?hl=es). Tu navegador se conecta a YouTube si eliges cargar el reproductor. YouTube gestiona la reproducción y puede mostrar anuncios no personalizados dentro del reproductor.
 
 ## Registros del servidor
 

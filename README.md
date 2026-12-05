@@ -342,28 +342,25 @@ equivalents: `/manifiesto` → `/es/manifesto/`, `/darija` → `/ar/`, etc. (see
 **Needs human review before publication**
 
 - The founder's first-person copy in all four languages
-  (`src/content/pages/*/founder-story.md`). This includes the Barcelona paragraph, which
-  uses only what has been confirmed so far: a municipal sanction in Barcelona, later
-  annulled.
+  (`src/content/pages/*/founder-story.md`).
 - All Arabic editorial copy (`src/i18n/ui/ar.ts`, `src/content/pages/ar/`), by a native
   editor of Modern Standard Arabic.
 - French copy, ideally by a native speaker.
 
 ### Founder's story: the Barcelona case
 
-`src/data/barcelona-case.ts` is the single source for the Barcelona sanction and its
-annulment. All four editions read the same dates and links from it. The page keeps three
-blocks apart:
+The four editions of `/our-story/barceloneta/` share the chronology and archive in
+`src/data/barcelona-case.ts`. Add an interview, correction or court update to
+`BARCELONA_SOURCES` with its original title, outlet, URL, publication date, language
+and a short caption in each language. Use `status: 'draft'` while checking an entry,
+then switch it to `'published'` to include it in the archive. Reference the source ID
+from `BARCELONA_TIMELINE` if it supports a timeline entry. Use `reportedBy` when the
+date is the source's publication date. A later procedural update needs a dated source
+or a court document cleared for publication.
 
-1. **My account** — Redouane Mehdi's first-person text (`barcelonaAccount` in each
-   `founder-story.md`). Always shown.
-2. **Media coverage** — `media[]`: outlet, title as published, date, URL, language. Shown
-   only when filled in.
-3. **Documented outcome** — `sanction` and `annulment`: the official documents. Shown only
-   when filled in.
-
-While no source is filled in, the section shows a short "sources are being added" note
-in each language. Add only verifiable, publishable sources.
+The opening and closing prose lives in `src/content/pages/<lang>/barceloneta.md`.
+See [the editorial record](editorial/barcelona/README.md) for private review captures
+and reuse status.
 
 ### Advertising (Google AdSense)
 
@@ -373,7 +370,7 @@ in each language. Add only verifiable, publishable sources.
   they apply identically to `/`, `/fr/`, `/es/` and `/ar/`:
   - **With ads (8 per language):** homepage, initiatives and their four pages, directory,
     manifesto.
-  - **Never ads:** the founder's story and published stories, participation/registration,
+  - **Never ads:** the founder's story, the Barceloneta feature and published stories, participation/registration,
     newsletter pages, form errors, privacy, cookies, and every `noindex` page (drafts,
     thank-you pages, 404).
 - `public/ads.txt` declares the publisher (`google.com, pub-1396567798016930, DIRECT,

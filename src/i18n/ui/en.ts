@@ -86,7 +86,7 @@ export const en = {
     storiesEyebrow: 'Stories',
     storiesTitle: 'Published accounts',
     noStories:
-      'We have not published any story yet. The first, about our family’s land in Oujda, is in preparation: it will only appear once we can publish it with its sources.',
+      'The first family account, about our land in Oujda, is in preparation. It will appear once we can publish it with its sources.',
     noStoriesCta: 'Do you have a testimony or a document? Share your story.',
     draftBadge: 'Draft (development only)',
     methodEyebrow: 'How we tell each story',
