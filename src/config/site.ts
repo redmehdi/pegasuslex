@@ -32,10 +32,16 @@ export const PRIVACY = {
 };
 
 /**
- * Advertising. The site has NO AdSense or other ad code. If ads are ever
- * added, they must never appear on these neutral paths, in any language
- * (forms, privacy, the founder's story and its stories).
+ * Google AdSense. The loader script is added only to pages whose language-neutral
+ * path is NOT in AD_EXCLUDED_PATHS, so the same exclusions apply to every edition
+ * (/, /fr/, /es/, /ar/). Consent for EEA/UK/Swiss visitors is collected by Google's
+ * certified consent message (AdSense → Privacy & messaging), not by this site.
  */
+export const ADSENSE = {
+  client: 'ca-pub-1396567798016930',
+} as const;
+
+/** Pages that never load ads: the founder's story and its stories, forms, results, policies. */
 export const AD_EXCLUDED_PATHS = [
   '/our-story/',
   '/participate/',
@@ -44,3 +50,7 @@ export const AD_EXCLUDED_PATHS = [
   '/privacy/',
   '/cookies/',
 ] as const;
+
+/** True when ads may load on this language-neutral path (e.g. '/manifesto/'). */
+export const adsAllowed = (neutralPath: string): boolean =>
+  !AD_EXCLUDED_PATHS.some((p) => neutralPath.startsWith(p));

@@ -1,0 +1,22 @@
+# Pegasus Justice — rules for Hostinger's LiteSpeed web server when dist/ is
+# served as static files. (When the Node server runs, it handles these itself.)
+
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# Old Spanish-only and Darija URLs → multilingual URLs
+RewriteRule ^nuestra-lucha/?$ /es/our-story/ [R=301,L]
+RewriteRule ^iniciativas/?$ /es/initiatives/ [R=301,L]
+RewriteRule ^iniciativas/memoria-y-tierra-oujda/?$ /es/initiatives/memory-and-land-oujda/ [R=301,L]
+RewriteRule ^iniciativas/red-de-migrantes-y-diasporas/?$ /es/initiatives/migrant-diaspora-network/ [R=301,L]
+RewriteRule ^iniciativas/ia-para-defender-derechos/?$ /es/initiatives/ai-for-rights/ [R=301,L]
+RewriteRule ^iniciativas/asociacion-pegasus/?$ /es/initiatives/pegasus-association/ [R=301,L]
+RewriteRule ^manifiesto/?$ /es/manifesto/ [R=301,L]
+RewriteRule ^colabora/?$ /es/participate/ [R=301,L]
+RewriteRule ^privacidad/?$ /es/privacy/ [R=301,L]
+RewriteRule ^darija/?$ /ar/ [R=301,L]
+RewriteRule ^darija/manifiesto/?$ /ar/manifesto/ [R=301,L]
+

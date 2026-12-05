@@ -31,8 +31,8 @@ npm ci             # install exact versions from package-lock.json
 cp .env.example .env   # then fill in DB_* (and SMTP_* if you want emails)
 npm run dev        # dev server at http://localhost:4321 (shows drafts, marked BORRADOR)
 npm run check      # Astro + TypeScript diagnostics
-npm run build      # astro check + build into dist/ (dist/client + dist/server)
-npm start          # run the production server (dist/server/entry.mjs), port 8080 by default
+npm run build      # astro check + build: public pages → dist/, Node server → dist-server/
+npm start          # run the production server (dist-server/entry.mjs), port 8080 by default
 npm run preview    # same, through Astro's preview command
 ```
 
@@ -159,9 +159,9 @@ email). Its SMTP server is `smtp.hostinger.com`, port `465`.
    | Root directory     | `/`                                     |
    | Install command    | `npm ci` (or the default `npm install`) |
    | Build command      | `npm run build`                         |
-   | Start command      | `npm start`                             |
-   | Entry file (if asked) | `dist/server/entry.mjs`              |
-   | Output directory (if asked) | `dist`                         |
+   | Output directory   | `dist` (the public pages; contains `index.html` at its root) |
+   | Start command (Node mode) | `npm start`                      |
+   | Entry file (Node mode, if asked) | `dist-server/entry.mjs`   |
 
 4. Add the **environment variables** from the table above. Set `PUBLIC_CONTACT_EMAIL`
    before the build, because it is used at build time.
@@ -187,6 +187,26 @@ From the site's *Domains* section, connect `pegasuslex.eu`: either point the dom
 nameservers to Hostinger or add the DNS records hPanel shows. Enable SSL, make
 `https://pegasuslex.eu` primary and redirect `www`. Set `SITE_URL=https://pegasuslex.eu`.
 
+### Static mode vs. Node mode (and the 403 error)
+
+The build produces two folders:
+
+- `dist/` — every public page (`index.html` at the root), `ads.txt`, `robots.txt`, the
+  sitemap and `.htaccess`. Hostinger can serve this folder **as static files**, and the
+  whole site works this way **except the forms**.
+- `dist-server/` — the small Node server that handles the forms (`/api/registration`,
+  `/api/newsletter`, newsletter confirm/unsubscribe). It lives outside `dist/` so its code is
+  never publicly downloadable.
+
+If Hostinger shows **«403 Forbidden — Access to this resource on the server is denied!»**,
+it is serving a folder that has no `index.html`. Check that the output directory is
+`dist` and that the latest build is deployed.
+
+**For the forms to work**, Hostinger must *run* the Node server (start command `npm start`,
+entry file `dist-server/entry.mjs`). If the forms answer with a connection error or a
+404/405, the app is being served as static files only: change the deployment in hPanel to a
+running Node.js application. The forms cannot work without the server.
+
 ### Settings to confirm in hPanel
 
 These depend on Hostinger's current interface. Check them; I could not verify them from
@@ -194,7 +214,7 @@ here:
 
 - [ ] The exact **Node 22 patch version** offered (needs ≥ 22.23.4).
 - [ ] Where to set the **start command / entry file** for a Node.js Web App (`npm start` →
-      `node ./dist/server/entry.mjs`). The server listens on `PORT`, which Hostinger
+      `node ./dist-server/entry.mjs`). The server listens on `PORT`, which Hostinger
       normally provides. If it needs a fixed host, set `HOST=0.0.0.0`.
 - [ ] The MySQL **host** to use from the Node.js app (`localhost` or the hostname shown in
       hPanel). Also check whether remote access must be enabled.
@@ -345,14 +365,34 @@ blocks apart:
 While no source is filled in, the section shows a short "sources are being added" note
 in each language. Add only verifiable, publishable sources.
 
-### Advertising
+### Advertising (Google AdSense)
 
-There is **no AdSense or other advertising code** on the site, so there are no ad
-exclusions to apply. `AD_EXCLUDED_PATHS` in `src/config/site.ts` records, as language-neutral
-paths, the pages that should never show ads if ads are ever added: the founder's story,
-participation, newsletter, form errors, privacy and cookies. Because paths are shared
-across languages, they apply to every edition. Adding ads would also require updating the
-cookie policy and adding a consent banner.
+- Publisher ID `ca-pub-1396567798016930`, set in `src/config/site.ts → ADSENSE`.
+- The AdSense loader script is added in `<head>` (`src/layouts/BaseLayout.astro`) **only on
+  pages that allow ads**. Exclusions are language-neutral paths (`AD_EXCLUDED_PATHS`), so
+  they apply identically to `/`, `/fr/`, `/es/` and `/ar/`:
+  - **With ads (8 per language):** homepage, initiatives and their four pages, directory,
+    manifesto.
+  - **Never ads:** the founder's story and published stories, participation/registration,
+    newsletter pages, form errors, privacy, cookies, and every `noindex` page (drafts,
+    thank-you pages, 404).
+- `public/ads.txt` declares the publisher (`google.com, pub-1396567798016930, DIRECT,
+  f08c47fec0942fa0`).
+- The privacy and cookie pages (all four languages) describe AdSense, consent and the
+  pages without ads. Keep them in sync if the exclusions change.
+
+**Required in your AdSense account before ads are served in Europe:**
+
+1. **Sites → add `pegasuslex.eu`** and request review (the script on the homepage and
+   `ads.txt` allow verification once the site is live).
+2. **Privacy & messaging → European regulations → create and publish a GDPR consent
+   message** for `pegasuslex.eu`, in English, French, Spanish and Arabic. Google requires a
+   certified consent platform for visitors in the EEA, UK and Switzerland. Google's own
+   message is certified and is delivered by the same script, so no code change is needed.
+   Enable its **privacy and cookie settings link** so visitors can change their choice, as
+   the cookie policy says.
+3. Choose **Auto ads** or create ad units. Auto ads only appear on pages that load the
+   script, so the exclusions above are respected.
 
 ---
 

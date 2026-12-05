@@ -40,8 +40,12 @@ In a MySQL database at the web host of Pegasus Justice (Hostinger), which acts a
 - Newsletter: for as long as you remain subscribed. When you unsubscribe, we stop sending you emails.
 - Unconfirmed subscriptions: deleted after 30 days.
 
+## Advertising
+
+Some pages show ads from **Google AdSense**. On those pages, Google (Google Ireland Limited) receives technical data from your browser, such as your IP address, and may use cookies, according to the choices you make in Google’s consent message. Google processes that data under its own responsibility, as explained in its [privacy policy](https://policies.google.com/privacy) and in [how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites). The data you send us through our forms is never shared with Google or used for advertising. The registration page never shows ads. Details in the [cookie policy](/cookies/).
+
 ## Your rights
 
 You can ask to access, correct or delete your data, to restrict or object to its use, or to receive it in a portable format. Every newsletter email includes a link to unsubscribe. If you believe we have not handled your data properly, you can complain to the competent data protection authority.
 
-The site sets no cookies: see the [cookie policy](/cookies/).
+Cookies and advertising are explained in the [cookie policy](/cookies/).

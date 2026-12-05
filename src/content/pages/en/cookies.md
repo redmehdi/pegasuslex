@@ -3,34 +3,31 @@ translationKey: cookies
 lang: en
 eyebrow: Cookies
 title: Cookie policy
-lede: Short answer — this website does not use cookies.
-description: Pegasus Justice sets no cookies and uses no analytics, advertising or third-party trackers. What that means, and what would change it.
+lede: Pegasus Justice itself sets no cookies. Some pages show Google ads, and Google may use cookies there — only as your consent choices allow.
+description: Which cookies are used on pegasuslex.eu — none of our own, and Google AdSense advertising cookies on some pages, subject to your consent.
 updatedLabel: Updated
 ---
 
-## Cookies on this site
+## Our own cookies
 
-This website **does not set any cookies** — not for analytics, not for advertising, not for preferences. That is why there is no cookie banner: there is nothing to accept or refuse.
+Pegasus Justice **sets no cookies of its own**: no analytics, no statistics tools, no preference cookies. Sending a form or subscribing to the newsletter creates no cookie either; what you send is stored as described in the [privacy policy](/privacy/).
 
-## What we do not use
+## Advertising (Google AdSense)
 
-- **No analytics or statistics tools.**
-- **No advertising**, and no advertising networks.
-- **No social media plugins or embedded third-party content** that load when you open a page.
-- **No external fonts or scripts**: the typefaces are served from our own server.
+To help fund the project, some pages show advertising served by **Google AdSense** (Google Ireland Limited). On those pages, Google may use cookies or similar technologies to show ads, limit how often you see them, measure their performance and prevent fraud — and, if you agree, to personalise them.
 
-## What happens when you use the forms
+- **Your consent comes first.** Visitors in the European Economic Area, the United Kingdom and Switzerland see a consent message from Google before any non-essential advertising cookie is used. If you refuse, Google may still show non-personalised ads, which use only cookies needed for frequency capping, fraud prevention and reporting.
+- **Changing your choice.** You can reopen the consent message from the “Privacy and cookie settings” link that Google shows on pages with ads, manage your ad preferences at [adssettings.google.com](https://adssettings.google.com/), or delete cookies in your browser.
+- **More information:** [How Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites) and [how Google uses cookies in advertising](https://policies.google.com/technologies/ads).
 
-Sending the registration form or subscribing to the newsletter does not create any cookie. What you send is stored as described in the [privacy policy](/privacy/).
+## Pages without ads
 
-## Links to other services
+We never load advertising on our story and the stories we publish, on the participation and registration pages, the newsletter pages, form messages, the privacy policy or this page — in any language.
 
-The “Share on WhatsApp” button is an ordinary link. Nothing is sent to WhatsApp until you click it. Once you are on WhatsApp or any other external website, that site’s own policy applies.
+## Other services
+
+The fonts are served from our own server. The “Share on WhatsApp” button is an ordinary link: nothing is sent to WhatsApp until you click it, and from then on WhatsApp’s own policy applies.
 
 ## Server logs
 
 Like any website, our hosting provider may keep standard technical logs (such as the time of a request and the IP address) for security and to keep the service running. These are not cookies and are not used to profile visitors.
-
-## If this changes
-
-If we ever add a tool that needs cookies, we will update this page first and ask for your consent before setting any non-essential cookie.

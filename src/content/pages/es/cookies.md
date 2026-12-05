@@ -3,34 +3,31 @@ translationKey: cookies
 lang: es
 eyebrow: Cookies
 title: Política de cookies
-lede: 'En pocas palabras: este sitio no usa cookies.'
-description: Pegasus Justice no instala cookies ni usa herramientas de analítica, publicidad o rastreo de terceros. Qué significa y qué podría cambiarlo.
+lede: 'Pegasus Justice no instala cookies propias. Algunas páginas muestran anuncios de Google, y Google puede usar cookies en ellas: solo en la medida en que lo permitan tus opciones de consentimiento.'
+description: Qué cookies se usan en pegasuslex.eu — ninguna propia, y cookies publicitarias de Google AdSense en algunas páginas, sujetas a tu consentimiento.
 updatedLabel: Actualizada el
 ---
 
-## Cookies en este sitio
+## Nuestras propias cookies
 
-Este sitio **no instala ninguna cookie**: ni de analítica, ni de publicidad, ni de preferencias. Por eso no hay aviso de cookies: no hay nada que aceptar ni rechazar.
+Pegasus Justice **no instala cookies propias**: ni de analítica, ni de estadísticas, ni de preferencias. Enviar un formulario o suscribirte al boletín tampoco crea ninguna cookie; lo que envías se guarda como explica la [política de privacidad](/es/privacy/).
 
-## Lo que no usamos
+## Publicidad (Google AdSense)
 
-- **Ninguna herramienta de analítica ni de estadísticas.**
-- **Ninguna publicidad** ni red publicitaria.
-- **Ningún complemento de redes sociales ni contenido de terceros incrustado** que se cargue al abrir una página.
-- **Ninguna fuente ni script externos**: las tipografías se sirven desde nuestro propio servidor.
+Para ayudar a financiar el proyecto, algunas páginas muestran publicidad servida por **Google AdSense** (Google Ireland Limited). En esas páginas, Google puede usar cookies o tecnologías similares para mostrar anuncios, limitar cuántas veces los ves, medir su rendimiento y prevenir el fraude y, si lo aceptas, para personalizarlos.
 
-## Cuando usas los formularios
+- **Primero, tu consentimiento.** Quienes visitan desde el Espacio Económico Europeo, el Reino Unido y Suiza ven un mensaje de consentimiento de Google antes de que se use cualquier cookie publicitaria no esencial. Si lo rechazas, Google puede seguir mostrando anuncios no personalizados, que solo usan las cookies necesarias para limitar la frecuencia, prevenir el fraude y elaborar informes.
+- **Cambiar tu elección.** Puedes volver a abrir el mensaje de consentimiento desde el enlace «Configuración de privacidad y cookies» que Google muestra en las páginas con anuncios, gestionar tus preferencias en [adssettings.google.com](https://adssettings.google.com/) o borrar las cookies en tu navegador.
+- **Más información:** [cómo usa Google la información de los sitios que utilizan sus servicios](https://policies.google.com/technologies/partner-sites?hl=es) y [cómo usa Google las cookies publicitarias](https://policies.google.com/technologies/ads?hl=es).
 
-Enviar el formulario de registro o suscribirte al boletín no crea ninguna cookie. Lo que envías se guarda como explica la [política de privacidad](/es/privacy/).
+## Páginas sin anuncios
 
-## Enlaces a otros servicios
+Nunca cargamos publicidad en nuestra historia ni en los relatos que publicamos, en las páginas de colaboración y registro, las del boletín, los mensajes de los formularios, la política de privacidad ni en esta página, en ningún idioma.
 
-El botón «Compartir por WhatsApp» es un enlace normal. No se envía nada a WhatsApp hasta que haces clic. Una vez en WhatsApp o en cualquier otro sitio externo, se aplica la política de ese sitio.
+## Otros servicios
+
+Las tipografías se sirven desde nuestro propio servidor. El botón «Compartir por WhatsApp» es un enlace normal: no se envía nada a WhatsApp hasta que haces clic, y a partir de ahí se aplica la política de WhatsApp.
 
 ## Registros del servidor
 
 Como cualquier web, nuestro proveedor de alojamiento puede conservar registros técnicos habituales (por ejemplo, la hora de una petición y la dirección IP) por seguridad y para mantener el servicio. No son cookies y no se usan para perfilar a los visitantes.
-
-## Si esto cambia
-
-Si algún día añadimos una herramienta que necesite cookies, primero actualizaremos esta página y te pediremos consentimiento antes de instalar cualquier cookie no esencial.
