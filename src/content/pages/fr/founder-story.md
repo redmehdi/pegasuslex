@@ -9,7 +9,7 @@ lede: La liberté de se déplacer. La dignité d’être entendu.
 
 ## Pourquoi Pegasus ?
 
-Le cheval ailé a sa place dans notre nom et dans notre travail. Ses ailes représentent la liberté de se déplacer. Ses sabots sont bien ancrés au sol, à l’image de notre démarche. Face à une discrimination, chacun doit pouvoir consigner les faits, comprendre ses options et trouver une personne à qui s’adresser.
+Le cheval ailé donne son nom à Pegasus Justice. En plein vol, il représente la liberté de se déplacer. Face à une discrimination, chacun doit pouvoir consigner les faits, comprendre ses options et trouver une personne à qui s’adresser.
 
 ## Une expérience qui éclaire notre travail
 

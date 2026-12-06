@@ -287,27 +287,30 @@ verified organisations are supplied. See `src/content/directory/README.md`.
   data. Review `/privacy/` in each language: the retention periods are 24 months for registrations and
   30 days for unconfirmed sign-ups.
 
-### Hero artwork (placeholder)
+### Hero artwork
 
-`src/assets/pegasus-placeholder.svg` is an **original placeholder** drawn for this
-project: a dark winged horse, standing, head raised. It is not final artwork.
+The transparent [Pegasus in flight](src/assets/pegasus-in-flight.webp) was created with
+built-in ImageGen using the illustration in `src/assets/pegasus-placeholder.svg` as a
+reference. Astro serves responsive sizes on the homepage and founder page. The home
+artwork rises into place once and respects the visitor’s reduced-motion preference.
+The Arabic edition mirrors it to face the headline.
 
-To replace it:
+Run `npm run og` after changing the illustration to regenerate all four share images.
+Arabic lettering requires an Arabic system font such as Noto Naskh Arabic.
 
-1. **Preferred:** a new SVG with the same `viewBox="0 0 800 800"`. Keep the class names
-   `pj-glow`, `pj-horse`, `pj-wing`, `pj-feathers`, `pj-edge` (the wing's leading edge) and
-   `pj-glint` (same path as `pj-edge`) so the ember-light animation keeps working. Save it
-   over the placeholder.
-2. **Raster image:** add an optimised WebP/AVIF (about 1600×1600, < 200 KB, licence on
-   file) and swap `<Pegasus …/>` in `src/components/Hero.astro` for Astro's `<Image>`
-   with `loading="eager"` and explicit `width`/`height`. The ember sweep would then need
-   its own overlay path.
-3. Run `npm run og` to regenerate the four localized share images (the Arabic one needs
-   an Arabic system font such as Noto Naskh Arabic).
+<details>
+<summary>Image generation prompt</summary>
 
-The animation is CSS-only. It plays once: a thin ember line runs along the wing, followed
-by a subtle reveal. The heading and buttons are visible immediately. With
-`prefers-reduced-motion: reduce`, the final still composition is shown.
+```text
+Use case: sketch-to-render
+Asset type: transparent website hero illustration for Pegasus Justice
+Image 1 is the current Pegasus artwork. Use its charcoal-black body, ember-red eye accent, and thin red wing edge as the visual reference. Redraw it as one powerful Pegasus in flight with a more expressive and realistic horse face.
+A heroic black stallion soars up toward the upper left in a dynamic three-quarter view. Show a clearly readable eye and profile, sculpted cheekbones, flared nostrils, alert ears, a strong neck and chest, and a mane swept back by the wind. Its forelegs tuck naturally in the air as two huge feathered wings open in a strong upstroke, with one high wing silhouetted prominently. Give the horse realistic equine anatomy and exactly four legs. Include the whole horse, tail, hooves and wing tips within a nearly square composition, with a small even margin.
+Render it as refined cinematic editorial illustration with graphite and cool silver highlights that stay legible on a nearly black website, a restrained red rim along parts of the feathers, and a small warm ember catchlight in the visible eye. The face is the focal point. The mood is confident, graceful and powerful.
+Genuinely transparent background with clean edges. The art should contain the one Pegasus alone. No lettering, scenery, ground, frames, or extra objects.
+```
+
+</details>
 
 ### Languages and translations
 

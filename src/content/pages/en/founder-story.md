@@ -9,7 +9,7 @@ lede: The freedom to move. The dignity to be heard.
 
 ## Why Pegasus?
 
-The winged horse has a place in our name and in our work. Its wings represent the freedom to move, and its feet are planted firmly on the ground. That’s how we approach discrimination. People need a practical way to record what happened, understand their options and reach someone who can help.
+The winged horse gives Pegasus Justice its name. In flight, it represents the freedom to move. When people face discrimination, they need a practical way to record what happened, understand their options and reach someone who can help.
 
 ## The experience behind the work
 

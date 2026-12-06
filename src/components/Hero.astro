@@ -1,15 +1,6 @@
 ---
-/**
- * Héroe de portada: texto a la izquierda (a la derecha en RTL) y Pegaso.
- *
- * La ilustración es un marcador de posición original e inline
- * (src/assets/pegasus-placeholder.svg). Ver README → «Ilustración del héroe»
- * para sustituirla. La animación usa solo CSS: una línea roja recorre el ala
- * una vez y después la figura se revela del todo. El título y los botones son
- * visibles desde el primer momento. Con prefers-reduced-motion se muestra la
- * composición final, sin animación.
- */
-import Pegasus from '../assets/pegasus-placeholder.svg';
+import { Image } from 'astro:assets';
+import pegasus from '../assets/pegasus-in-flight.webp';
 
 interface Props {
   eyebrow: string;
@@ -37,19 +28,32 @@ const { eyebrow, title, subtitle, primary, secondary, artLabel } = Astro.props;
     </div>
 
     <div class="hero-art">
-      <Pegasus class="pegasus" role="img" aria-label={artLabel} width={800} height={800} />
+      <Image
+        class="pegasus"
+        src={pegasus}
+        alt={artLabel}
+        width={640}
+        widths={[384, 640, 960, pegasus.width]}
+        sizes="(min-width: 75rem) 600px, (min-width: 56rem) 50vw, (min-width: 40rem) 34rem, 94vw"
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
   </div>
 </section>
 
 <style>
   .hero {
+    --art-glow-center: 78%;
     position: relative;
     overflow: hidden;
     padding-block: clamp(1.5rem, 5vw, 4rem) clamp(3.5rem, 8vw, 6rem);
     background:
-      radial-gradient(60rem 40rem at 85% 30%, rgb(196 59 50 / 0.07), transparent 60%),
+      radial-gradient(45rem 34rem at var(--art-glow-center) 42%, rgb(196 59 50 / 0.12), transparent 70%),
       var(--pj-black);
+  }
+  :global([dir='rtl']) .hero {
+    --art-glow-center: 22%;
   }
 
   .hero-grid {
@@ -71,19 +75,17 @@ const { eyebrow, title, subtitle, primary, secondary, artLabel } = Astro.props;
   }
 
   .hero-art {
-    justify-self: end;
-    width: min(72%, 19rem);
-    margin-block: -0.5rem -1.5rem;
-    margin-inline-end: -0.5rem;
+    justify-self: center;
+    width: min(100%, 34rem);
+    margin-block: -0.5rem -1.25rem;
+    animation: pegasus-rise 850ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
   }
-  .hero-art :global(.pegasus) {
+  .pegasus {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1;
   }
-  /* En RTL el texto queda a la derecha: el caballo se refleja para mirar hacia él. */
-  :global([dir='rtl']) .hero-art :global(.pegasus) {
+  :global([dir='rtl']) .pegasus {
     transform: scaleX(-1);
   }
 
@@ -94,108 +96,30 @@ const { eyebrow, title, subtitle, primary, secondary, artLabel } = Astro.props;
       align-items: center;
     }
     .hero-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
       gap: 2rem;
     }
     .hero-art {
       width: 100%;
       max-width: 40rem;
+      justify-self: end;
       margin-inline-end: -2rem;
     }
   }
 
-  /* ---------- animación (una sola vez) ---------- */
-
-  .hero-art :global(.pj-edge) {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
-    animation: pj-draw 1.5s cubic-bezier(0.6, 0, 0.3, 1) 0.35s both;
-  }
-  .hero-art :global(.pj-glint) {
-    stroke-dasharray: 0.07 1.07;
-    stroke-dashoffset: -1;
-    opacity: 0;
-    animation: pj-glint 1.5s cubic-bezier(0.6, 0, 0.3, 1) 0.35s both;
-  }
-  .hero-art :global(.pj-horse),
-  .hero-art :global(.pj-wing) {
-    animation: pj-reveal 1.4s ease-out 1.25s both;
-  }
-  .hero-art :global(.pj-feathers) {
-    animation: pj-fade 1.2s ease-out 1.5s both;
-  }
-  .hero-art :global(.pj-glow) {
-    animation: pj-fade 1.8s ease-out 1.2s both;
-  }
-
-  .hero-art :global(.pj-eye-glow),
-  .hero-art :global(.pj-sparkle) {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: pj-shine 3.2s ease-in-out 2.6s infinite;
-  }
-
-  @keyframes pj-shine {
-    0%,
-    100% {
-      opacity: 0.9;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 0.55;
-      transform: scale(0.82);
-    }
-  }
-  @keyframes pj-draw {
+  @keyframes pegasus-rise {
     from {
-      stroke-dashoffset: 1;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-  @keyframes pj-glint {
-    0% {
-      stroke-dashoffset: 0.07;
-      opacity: 0;
-    }
-    12% {
-      opacity: 1;
-    }
-    85% {
-      opacity: 1;
-    }
-    100% {
-      stroke-dashoffset: -1;
-      opacity: 0;
-    }
-  }
-  @keyframes pj-reveal {
-    from {
-      opacity: 0.5;
+      opacity: 0.45;
+      transform: translateY(1.15rem);
     }
     to {
       opacity: 1;
-    }
-  }
-  @keyframes pj-fade {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
+      transform: translateY(0);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-art :global(.pj-edge),
-    .hero-art :global(.pj-glint),
-    .hero-art :global(.pj-horse),
-    .hero-art :global(.pj-wing),
-    .hero-art :global(.pj-feathers),
-    .hero-art :global(.pj-glow),
-    .hero-art :global(.pj-eye-glow),
-    .hero-art :global(.pj-sparkle) {
+    .hero-art {
       animation: none;
     }
   }

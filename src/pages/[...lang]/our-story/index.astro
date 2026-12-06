@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
-import Pegasus from '../../../assets/pegasus-placeholder.svg';
+import { Image } from 'astro:assets';
+import pegasus from '../../../assets/pegasus-in-flight.webp';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { ROUTES, localePath, localeStaticPaths, t, type Locale } from '../../../i18n';
 import { getPage, getVisibleStories, pageAlternates, storyPath } from '../../../lib/content';
@@ -29,7 +30,14 @@ const join = localePath(locale, `${ROUTES.participate}#register`);
         <p class="lede">{page.data.lede}</p>
         <a class="btn btn--primary" href={join}>{ui.nav.participate}</a>
       </div>
-      <Pegasus class="origin-art" aria-hidden="true" width={720} height={720} />
+      <Image
+        class="origin-art"
+        src={pegasus}
+        alt=""
+        width={432}
+        widths={[432, 640, 864]}
+        sizes="(min-width: 70rem) 432px, (min-width: 48rem) 40vw, 1px"
+      />
     </div>
   </header>
 
@@ -94,7 +102,7 @@ const join = localePath(locale, `${ROUTES.participate}#register`);
   .origin-grid h1 {
     font-size: clamp(2.4rem, 5vw + 0.65rem, 5.2rem);
   }
-  .origin-grid :global(.origin-art) {
+  .origin-art {
     display: none;
   }
   @media (min-width: 48rem) {
@@ -102,13 +110,14 @@ const join = localePath(locale, `${ROUTES.participate}#register`);
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       gap: 2rem;
     }
-    .origin-grid :global(.origin-art) {
+    .origin-art {
       display: block;
       width: 100%;
+      height: auto;
       justify-self: end;
       max-width: 27rem;
     }
-    :global([dir='rtl']) .origin-grid :global(.origin-art) {
+    :global([dir='rtl']) .origin-art {
       transform: scaleX(-1);
     }
   }

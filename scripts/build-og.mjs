@@ -5,7 +5,7 @@
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
 
-const artPath = process.argv[2] ?? 'src/assets/pegasus-placeholder.svg';
+const artPath = process.argv[2] ?? 'src/assets/pegasus-in-flight.webp';
 
 const EDITIONS = {
   en: { lines: ['Dignity travels', 'with you.'], sub: 'Evidence, rights and practical support', rtl: false },
@@ -17,7 +17,7 @@ const EDITIONS = {
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 const art = await sharp(await readFile(artPath), { density: 144 })
-  .resize(630, 630, { fit: 'contain', background: { r: 11, g: 11, b: 13, alpha: 1 } })
+  .resize(606, 606, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
   .png()
   .toBuffer();
 const artRtl = await sharp(art).flop().toBuffer();
@@ -43,7 +43,7 @@ for (const [lang, e] of Object.entries(EDITIONS)) {
 </svg>`);
   const out = `public/og/pegasus-justice-og-${lang}.png`;
   await sharp(svg)
-    .composite([{ input: e.rtl ? artRtl : art, left: e.rtl ? 10 : 560, top: 0 }])
+    .composite([{ input: e.rtl ? artRtl : art, left: e.rtl ? 12 : 582, top: 12 }])
     .png({ compressionLevel: 9, palette: true, quality: 90 })
     .toFile(out);
   console.log(`OG image written to ${out}`);

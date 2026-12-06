@@ -5,8 +5,7 @@
 export const en = {
   meta: {
     siteDescription: 'Pegasus Justice documents discrimination and builds multilingual resources to help people understand their rights and find support.',
-    ogImageAlt:
-      'Pegasus Justice: a dark winged horse on a black background, with a thin red line of light along its wing.',
+    ogImageAlt: 'Pegasus Justice cover showing a black Pegasus in flight with wings edged in red light.',
   },
   a11y: {
     skip: 'Skip to content',
@@ -44,8 +43,7 @@ export const en = {
     subtitle: 'We document discrimination and build multilingual resources for people defending their rights.',
     ctaPrimary: 'Join us',
     ctaSecondary: 'Why Pegasus?',
-    artLabel:
-      'Illustration of a dark winged horse, standing firm with its head raised; a thin red line of light runs along the edge of its wing.',
+    artLabel: 'A black Pegasus in flight with wings spread, a windswept mane, and ember-red highlights.',
     whyTitle: 'Why Pegasus?',
     whyLead: 'Its wings stand for the freedom to move. Our work starts with what people need when they arrive.',
     whyP1: 'In Barcelona, Redouane Mehdi and his flatmate got different answers about the same flat. He documented the difference and took his complaint to the city.',

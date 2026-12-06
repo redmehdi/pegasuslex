@@ -9,7 +9,7 @@ lede: La libertad de moverse. La dignidad de que te escuchen.
 
 ## ¿Por qué Pegasus?
 
-El caballo alado está presente en nuestro nombre y en nuestra forma de trabajar. Sus alas representan la libertad de moverse. La firmeza con la que se apoya en el suelo refleja nuestra forma de trabajar. Ante la discriminación, hace falta una manera concreta de dejar constancia de lo ocurrido, entender las opciones y saber a quién acudir.
+El caballo alado da nombre a Pegasus Justice. Su vuelo representa la libertad de moverse. Ante la discriminación, hace falta una manera concreta de dejar constancia de lo ocurrido, entender las opciones y saber a quién acudir.
 
 ## La experiencia que orienta nuestro trabajo
 

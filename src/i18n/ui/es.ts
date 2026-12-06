@@ -3,8 +3,7 @@ import type { Dict } from './en';
 export const es: Dict = {
   meta: {
     siteDescription: 'Pegasus Justice documenta la discriminación y crea recursos multilingües para ayudar a las personas a entender sus derechos y encontrar apoyo.',
-    ogImageAlt:
-      'Pegasus Justice: un caballo alado oscuro sobre fondo negro, con una línea de luz roja en el ala.',
+    ogImageAlt: 'Portada de Pegasus Justice con un Pegaso negro en vuelo y el borde de las alas iluminado en rojo.',
   },
   a11y: {
     skip: 'Saltar al contenido',
@@ -42,8 +41,7 @@ export const es: Dict = {
     subtitle: 'Documentamos la discriminación y creamos recursos multilingües para quienes defienden sus derechos.',
     ctaPrimary: 'Únete',
     ctaSecondary: '¿Por qué Pegasus?',
-    artLabel:
-      'Ilustración de un caballo alado oscuro, firme y con la cabeza alzada; una línea de luz roja recorre el borde de su ala.',
+    artLabel: 'Un Pegaso negro en pleno vuelo, con las alas desplegadas, la crin al viento y destellos rojos.',
     whyTitle: '¿Por qué Pegasus?',
     whyLead: 'Sus alas representan la libertad de moverse. Nuestro trabajo parte de lo que necesita la gente al llegar.',
     whyP1: 'En Barcelona, Redouane Mehdi y su compañero de piso recibieron respuestas distintas sobre la misma vivienda. Redouane documentó la diferencia y llevó su denuncia al Ayuntamiento.',
