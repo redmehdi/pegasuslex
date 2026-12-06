@@ -31,7 +31,7 @@ npm ci             # install exact versions from package-lock.json
 cp .env.example .env   # then fill in DB_* (and SMTP_* if you want emails)
 npm run dev        # dev server at http://localhost:4321 (shows drafts, marked BORRADOR)
 npm run check      # Astro + TypeScript diagnostics
-npm run build      # astro check + build: public pages → dist/, Node server → dist-server/
+npm run build      # astro check + build: public pages → dist/client/, Node server → dist/server/
 npm start          # run the production server with .env if present, port 8080 by default
 npm run preview    # same, through Astro's preview command
 ```
@@ -165,9 +165,9 @@ email). Its SMTP server is `smtp.hostinger.com`, port `465`.
    | Root directory     | `/`                                     |
    | Install command    | `npm ci` (or the default `npm install`) |
    | Build command      | `npm run build`                         |
-   | Output directory   | `dist` (the public pages; contains `index.html` at its root) |
+   | Output directory   | `dist` (contains the client files and Node build) |
    | Start command (Node mode) | `npm start`                      |
-   | Entry file (Node mode, if asked) | `dist-server/entry.mjs`   |
+   | Entry file (Node mode, if asked) | `dist/server/entry.mjs`   |
 
 4. Add the **environment variables** from the table above. Set `PUBLIC_CONTACT_EMAIL`
    before the build, because it is used at build time.
@@ -197,29 +197,27 @@ nameservers to Hostinger or add the DNS records hPanel shows. Enable SSL, make
 
 The build produces two folders:
 
-- `dist/` — every public page (`index.html` at the root), `ads.txt`, `robots.txt` and the
-  sitemap. Hostinger can serve this folder **as static files**, and the
-  whole site works this way **except the forms**.
-- `dist-server/` — the small Node server that handles the forms (`/api/registration`,
-  `/api/newsletter`, newsletter confirm/unsubscribe). It lives outside `dist/` so its code is
-  never publicly downloadable.
+- `dist/client/` contains the prerendered pages, assets, and sitemap. Use this folder
+  as the web root if publishing a static copy.
+- `dist/server/` contains the Node server that handles the forms (`/api/registration`,
+  `/api/newsletter`, newsletter confirm/unsubscribe). The standalone server uses
+  `dist/client/` as its public directory.
 
 The Astro configuration uses `output: 'server'` for deployment. Public pages opt into
 pre-rendering and the standalone Node server serves them alongside the API.
 
-If Hostinger shows **«403 Forbidden — Access to this resource on the server is denied!»**,
-it is serving a folder that has no `index.html`. Check that the output directory is
-`dist` and that the latest build is deployed.
+If a static upload shows **403 Forbidden**, check that its web root contains the
+`index.html` generated in `dist/client/`.
 
 **For the forms to work**, Hostinger must *run* the Node server (start command `npm start`,
-entry file `dist-server/entry.mjs`) and route requests for `/api/` to it. A GET request to
+entry file `dist/server/entry.mjs`) and route requests for `/api/` to it. A GET request to
 `/api/registration` should return 405 because the endpoint accepts POST only. A 404 on
 POST means the registration endpoint isn't being reached. A 503 indicates the endpoint
 is running but the database connection is unavailable.
 
 If hPanel shows no **Runtime logs** and the API returns 404, review the latest deployment
 under **Build and output settings**. Select a backend preset and set the entry file to
-`dist-server/entry.mjs` so Hostinger runs the server. If the domain was set up by uploading
+`dist/server/entry.mjs` so Hostinger runs the server. If the domain was set up by uploading
 static files, deploy the repository as a **Node.js Web App** and connect the domain to
 that app.
 
@@ -230,7 +228,7 @@ here:
 
 - [ ] The exact **Node 22 patch version** offered (needs ≥ 22.23.4).
 - [ ] Where to set the **start command / entry file** for a Node.js Web App (`npm start` →
-  `node --env-file-if-exists=.env ./dist-server/entry.mjs`). The server listens on `PORT`, which Hostinger
+  `node --env-file-if-exists=.env ./dist/server/entry.mjs`). The server listens on `PORT`, which Hostinger
       normally provides. If it needs a fixed host, set `HOST=0.0.0.0`.
 - [ ] Use `DB_HOST=127.0.0.1` from the Node.js app on the same Hostinger plan. Use the
       External connections hostname and an allowed source IP for checks from your computer.

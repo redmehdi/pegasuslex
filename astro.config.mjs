@@ -18,10 +18,6 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: {
     format: 'directory',
-    // Static pages go to the root of dist/ (Hostinger serves dist/ directly);
-    // the Node server code goes OUTSIDE dist/ (dist-server/), so it is never public.
-    client: './',
-    server: '../dist-server',
   },
   // Old URLs (Spanish-only site and Darija pages) → new multilingual URLs.
   redirects: {
