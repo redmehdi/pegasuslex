@@ -39,6 +39,7 @@ export const PRIVACY = {
  */
 export const ADSENSE = {
   client: 'ca-pub-1396567798016930',
+  homeMultiplexSlot: '3198741807',
 } as const;
 
 /** Pages that never load ads: the founder's story and its stories, forms, results, policies. */

@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import InitiativeList from '../../components/InitiativeList.astro';
+import { ADSENSE, adsAllowed } from '../../config/site';
 import { ROUTES, allAlternates, localePath, localeStaticPaths, t, type Locale } from '../../i18n';
 import { getPage } from '../../lib/content';
 
@@ -63,6 +64,22 @@ const join = to(`${ROUTES.participate}#register`);
       </div>
     </div>
   </section>
+  {
+    adsAllowed('/') && (
+      <div class="wrap">
+        <ins
+          class="adsbygoogle"
+          style="display:block"
+          data-ad-format="autorelaxed"
+          data-ad-client={ADSENSE.client}
+          data-ad-slot={ADSENSE.homeMultiplexSlot}
+        />
+        <script is:inline>
+          (window.adsbygoogle = window.adsbygoogle || []).push({});
+        </script>
+      </div>
+    )
+  }
 </BaseLayout>
 
 <style>
