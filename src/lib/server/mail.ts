@@ -8,17 +8,22 @@ export const mailEnabled = () => smtpConfig() !== null;
 export async function sendMail(to: string, subject: string, text: string): Promise<boolean> {
   const cfg = smtpConfig();
   if (!cfg) return false;
-  transporter ??= nodemailer.createTransport({
-    host: cfg.host,
-    port: cfg.port,
-    secure: cfg.secure,
-    auth: cfg.auth,
-  });
   try {
+    transporter ??= nodemailer.createTransport({
+      host: cfg.host,
+      port: cfg.port,
+      secure: cfg.secure,
+      auth: cfg.auth,
+      dnsTimeout: 5_000,
+      connectionTimeout: 5_000,
+      greetingTimeout: 5_000,
+      socketTimeout: 10_000,
+    });
     await transporter.sendMail({ from: cfg.from, to, subject, text });
     return true;
   } catch (err) {
-    console.error('[mail] send failed:', (err as Error).message);
+    const code = err instanceof Error && 'code' in err && typeof err.code === 'string' ? err.code : 'unknown error';
+    console.error('[mail] send failed:', code);
     return false;
   }
 }

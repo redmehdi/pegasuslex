@@ -129,7 +129,7 @@ export async function saveRegistration(
   ipHash: string | null,
 ): Promise<void> {
   const pool = await db();
-  await pool.execute<ResultSetHeader>(
+  const [registration] = await pool.execute<ResultSetHeader>(
     `INSERT INTO registrations
        (kind, name, email, phone, country, city, languages, message, locale,
         newsletter_opt_in, consent_privacy_version, consent_at, ip_hash)
@@ -151,14 +151,26 @@ export async function saveRegistration(
   );
 
   const to = notifyEmail();
-  if (to) {
-    const kindLabel = t('en').form.kinds[data.kind];
-    // Aviso interno sin el contenido del mensaje: se consulta en la base de datos.
-    void sendMail(
-      to,
-      `Nuevo registro: ${kindLabel}`,
-      `Hay un nuevo registro en pegasuslex.eu.\n\nTipo: ${kindLabel}\nIdioma: ${locale}\n\nConsúltalo en phpMyAdmin (tabla registrations).`,
-    );
+  if (!to) return;
+
+  const id = registration.insertId;
+  if (!mailEnabled()) {
+    console.warn(`[registration] notification for #${id} requires SMTP_HOST, SMTP_USER and SMTP_PASSWORD`);
+    return;
+  }
+
+  const kindLabel = t('en').form.kinds[data.kind];
+  const sent = await sendMail(
+    to,
+    `New Pegasus Justice registration #${id}`,
+    [
+      `Registration #${id} was saved on ${siteUrl()}.`,
+      `The selected contribution is ${kindLabel} and the form language is ${locale}.`,
+      'Open the registrations table in phpMyAdmin to review it.',
+    ].join('\n\n'),
+  );
+  if (!sent) {
+    console.warn(`[registration] notification delivery failed for #${id}`);
   }
 }
 

@@ -66,7 +66,7 @@ Optional: `npm run og` regenerates the four localized Open Graph images
 
 | Form | Where | Saved in | Notes |
 | ---- | ----- | -------- | ----- |
-| **Registration** (share your story / get involved) | `/participate/#register` (and `/fr/`, `/es/`, `/ar/`) | `registrations` | Name, email, how to help, message; optional country, city, languages, phone; optional newsletter opt-in. The team gets a short notice at `NOTIFY_EMAIL` (without the message). |
+| **Registration** (share your story / get involved) | `/participate/#register` (and `/fr/`, `/es/`, `/ar/`) | `registrations` | Name, email, how to help, message; optional country, city, languages, phone; optional newsletter opt-in. With SMTP configured, `NOTIFY_EMAIL` receives the registration ID, category and form language. |
 | **Newsletter** | Footer of every page, in all four languages | `newsletter_subscribers` | Status `pendiente` → `confirmado` after the email link → `baja` after unsubscribing. |
 
 How it works:
@@ -89,6 +89,9 @@ How it works:
 - Without SMTP, newsletter sign-ups are saved as `pendiente` and no email is sent. The page
   says that confirmation will be requested by email before anything is sent. Configure SMTP
   before promoting the newsletter.
+- For registration notifications, configure SMTP and set `NOTIFY_EMAIL` to the recipient.
+  The application saves the registration before sending the email and logs the registration
+  ID if the configured notification fails.
 - If the database is not configured or unreachable, the forms answer «El formulario no está
   disponible en este momento» (HTTP 503). For `ER_ACCESS_DENIED_ERROR`, verify the database
   user, password, database access and allowed source host in hPanel. The rest of the site
@@ -120,10 +123,10 @@ commit it). `PUBLIC_CONTACT_EMAIL` is read **at build time**; all the others are
 | `DB_TLS_CA_FILE` | for a private CA | Path to the provider’s PEM CA certificate, if required. The file also enables TLS. |
 | `IP_HASH_SALT` | recommended | Random secret: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
 | `SITE_URL` | recommended | `https://pegasuslex.eu`. Used in email links. Use the preview URL while testing. |
-| `SMTP_HOST` | for newsletter | `smtp.hostinger.com` |
-| `SMTP_PORT` | for newsletter | `465` (SSL) |
-| `SMTP_USER` | for newsletter | A Hostinger mailbox, e.g. `boletin@pegasuslex.eu` |
-| `SMTP_PASSWORD` | for newsletter | That mailbox's password |
+| `SMTP_HOST` | for outgoing email | `smtp.hostinger.com` |
+| `SMTP_PORT` | for outgoing email | `465` (SSL) |
+| `SMTP_USER` | for outgoing email | A Hostinger mailbox, e.g. `boletin@pegasuslex.eu` |
+| `SMTP_PASSWORD` | for outgoing email | That mailbox's password |
 | `MAIL_FROM` | no | `Pegasus Justice <boletin@pegasuslex.eu>` (defaults to `SMTP_USER`) |
 | `NOTIFY_EMAIL` | no | Where to notify the team of new registrations. |
 | `PUBLIC_CONTACT_EMAIL` | no | Public address shown on Colabora and the privacy page. |
