@@ -111,7 +111,7 @@ commit it). `PUBLIC_CONTACT_EMAIL` is read **at build time**; all the others are
 
 | Variable | Required | Example / notes |
 | -------- | -------- | --------------- |
-| `DB_HOST` | yes | Shown in hPanel → Databases (often `localhost` for apps on the same plan; confirm). |
+| `DB_HOST` | yes | Use `127.0.0.1` for the Node app on the same Hostinger plan. For a remote client, use the hostname shown under External connections and allow that client’s IP. |
 | `DB_PORT` | no | `3306` |
 | `DB_NAME` | yes | `u123456789_pegasus` |
 | `DB_USER` | yes | `u123456789_pegasus` |
@@ -141,8 +141,10 @@ to MySQL.
 1. hPanel → **Databases → Management** (MySQL Databases).
 2. Create a database and a user with a strong password. Note the database name, user and
    **host** that hPanel shows.
-3. Optional: open **phpMyAdmin** and import `db/schema.sql`. If you skip this, the app
-   creates the tables on the first submission.
+3. Open **phpMyAdmin** for the selected database and import [`db/schema.sql`](db/schema.sql)
+   to initialise `registrations` and `newsletter_subscribers`. Existing tables are preserved.
+   The app can also initialise them on the first submission if its MySQL user has the
+   `CREATE` privilege.
 
 ### 2. (Recommended) Create the sending mailbox
 
@@ -221,8 +223,8 @@ here:
 - [ ] Where to set the **start command / entry file** for a Node.js Web App (`npm start` →
   `node --env-file-if-exists=.env ./dist-server/entry.mjs`). The server listens on `PORT`, which Hostinger
       normally provides. If it needs a fixed host, set `HOST=0.0.0.0`.
-- [ ] The MySQL **host** to use from the Node.js app (`localhost` or the hostname shown in
-      hPanel). Also check whether remote access must be enabled.
+- [ ] Use `DB_HOST=127.0.0.1` from the Node.js app on the same Hostinger plan. Use the
+      External connections hostname and an allowed source IP for checks from your computer.
 - [ ] **Environment variables** for Node.js apps: where they are set, and whether build-time
       variables (`PUBLIC_CONTACT_EMAIL`) are supported.
 - [ ] The temporary preview domain ends in `.hostingersite.com` (allowed in
