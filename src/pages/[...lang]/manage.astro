@@ -1,0 +1,195 @@
+---
+/**
+ * Private management page reached from the link emailed on approval.
+ * Organisations: update public details (re-reviewed), share resources, submit news, withdraw.
+ * Lawyers: update or confirm availability, withdraw. Requests: mark Open / Filled / Completed, withdraw.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Field from '../../components/Field.astro';
+import { ROUTES, localeFromParam, localePath, tn } from '../../i18n';
+import { formatDate } from '../../lib/display';
+import {
+  CASES, CONTACT_METHODS, LAWYER_MODES, LAWYER_OFFERS, NEWS_TYPES, OPP_STATUSES, byManageToken, manageAction, splitCsv, type Managed,
+} from '../../lib/server/network';
+
+export const prerender = false;
+const locale = localeFromParam(Astro.params.lang);
+if (!locale) return new Response(null, { status: 404 });
+const n = tn(locale);
+const fl = n.flow;
+let token = Astro.url.searchParams.get('token');
+let managed: Managed | null = null;
+let message: string | null = null;
+let errors: Record<string, string> = {};
+let failed = false;
+try {
+  if (Astro.request.method === 'POST') {
+    const form = await Astro.request.formData();
+    token = String(form.get('token') ?? '');
+    managed = await byManageToken(token);
+    if (managed) {
+      const action = String(form.get('action') ?? '');
+      const res = await manageAction(managed, action, form, locale);
+      if (res.ok) {
+        message = action === 'withdraw' ? fl.withdrawn : action === 'confirm' ? fl.availabilityConfirmed : fl.updated;
+        managed = await byManageToken(token);
+      } else {
+        errors = res.errors ?? {};
+        message = n.messages.invalid;
+      }
+    }
+  } else {
+    managed = await byManageToken(token);
+  }
+} catch {
+  failed = true;
+}
+Astro.response.headers.set('cache-control', 'no-store');
+Astro.response.headers.set('referrer-policy', 'no-referrer');
+const row = managed?.row as Record<string, any> | undefined;
+const status = row?.status as keyof typeof fl.statuses | undefined;
+const pending = row?.pending_changes ? JSON.parse(row.pending_changes) : null;
+const L = n.lawyers;
+const opt = n.common.optional;
+const publicLink = managed
+  ? managed.kind === 'o' ? `${ROUTES.orgs}${row!.slug}/` : managed.kind === 'l' ? `${ROUTES.lawyers}#lawyer-${row!.id}` : `${ROUTES.board}${row!.id}/`
+  : '';
+---
+
+<BaseLayout locale={locale} title={fl.manageTitle} noindex>
+  <section class="section">
+    <div class="wrap narrow">
+      <h1>{fl.manageTitle}</h1>
+      {failed && <p class="notice">{n.messages.unavailable}</p>}
+      {!failed && !managed && <p class="notice">{fl.invalidLink}</p>}
+      {managed && row && (
+        <>
+          <p class="lede">{fl.manageIntro}</p>
+          <p><strong dir="auto">{row.name ?? row.title}</strong> · {fl.status}: <span class="status status--progress">{fl.statuses[status!] ?? status}</span></p>
+          {['published', 'open', 'filled', 'completed'].includes(row.status) && <p><a href={localePath(locale, publicLink)}>{fl.viewPublic}</a></p>}
+          {message && <p class:list={['form-status', Object.keys(errors).length ? 'is-error' : 'is-ok']} role="status">{message}</p>}
+          {pending && <p class="notice">{fl.pendingChanges}</p>}
+
+          {managed.kind === 'o' && row.status === 'published' && (
+            <>
+              <form method="post" class="form block">
+                <h2>{fl.update}</h2>
+                <p class="note">{fl.updateNote}</p>
+                <input type="hidden" name="token" value={token} /><input type="hidden" name="action" value="update" />
+                <Field name="org_website" label={n.orgForm.website} type="url" optional={opt} value={pending?.org_website ?? row.website} />
+                <Field name="service_area" label={n.orgForm.serviceArea} required value={pending?.service_area ?? row.service_area} />
+                <Field name="languages" label={n.orgForm.languages} required value={pending?.languages ?? row.languages} />
+                <Field name="services" label={n.orgForm.services} type="textarea" required value={pending?.services ?? row.services} />
+                <Field name="eligibility" label={n.orgForm.eligibility} type="textarea" required value={pending?.eligibility ?? row.eligibility} />
+                <Field name="how_to_ask" label={n.orgForm.howToAsk} type="textarea" optional={opt} value={pending?.how_to_ask ?? row.how_to_ask} />
+                <Field name="public_email" label={n.orgForm.publicEmail} type="email" optional={opt} value={pending?.public_email ?? row.public_email} />
+                <Field name="public_phone" label={n.orgForm.publicPhone} type="tel" optional={opt} value={pending?.public_phone ?? row.public_phone} />
+                <Field name="public_url" label={n.orgForm.publicUrl} type="url" optional={opt} value={pending?.public_url ?? row.public_url} />
+                <button class="btn btn--primary" type="submit">{fl.update}</button>
+              </form>
+              <form method="post" class="form block">
+                <h2>{fl.submitResource}</h2>
+                <input type="hidden" name="token" value={token} /><input type="hidden" name="action" value="resource" />
+                <Field name="title" label={n.orgForm.resourceTitle} required max={200} />
+                <Field name="url" label={n.orgForm.resourceUrl} type="url" required max={300} placeholder="https://" />
+                <button class="btn btn--primary" type="submit">{fl.submitResource}</button>
+              </form>
+              <form method="post" class="form block" id="news">
+                <h2>{fl.submitUpdate}</h2>
+                <p class="note">{n.newsUi.submitIntro}</p>
+                <input type="hidden" name="token" value={token} /><input type="hidden" name="action" value="news" />
+                <div class="form-row form-row--2">
+                  <Field name="type" label={n.submitForm.type} required options={NEWS_TYPES.map((x) => ({ value: x, label: n.newsUi.types[x] }))} />
+                  <Field name="territory" label={n.submitForm.territory} required max={120} />
+                </div>
+                <div class="form-row form-row--2">
+                  <Field name="source_name" label={n.submitForm.sourceName} required max={160} />
+                  <Field name="source_url" label={n.submitForm.sourceUrl} type="url" required max={300} placeholder="https://" />
+                </div>
+                <div class="form-row form-row--2">
+                  <Field name="published_at" label={n.submitForm.publishedAt} type="date" required />
+                  <Field name="lang" label={n.submitForm.lang} required value={locale} options={[{ value: 'en', label: 'English' }, { value: 'fr', label: 'Français' }, { value: 'es', label: 'Español' }, { value: 'ar', label: 'العربية' }]} />
+                </div>
+                <Field name="title" label={n.submitForm.headline} required max={250} />
+                <Field name="summary" label={n.submitForm.summary} type="textarea" required max={1500} />
+                <Field name="body" label={n.submitForm.body} type="textarea" max={8000} optional={opt} />
+                <Field name="related_case" label={n.submitForm.relatedCase} options={[{ value: '', label: n.submitForm.relatedNone }, ...CASES.map((c) => ({ value: c, label: c === 'redouane' ? n.nav.redouane : 'Hamid (Mataró)' }))]} />
+                <button class="btn btn--primary" type="submit">{n.submitForm.submit}</button>
+              </form>
+            </>
+          )}
+
+          {managed.kind === 'l' && row.status === 'published' && (
+            <>
+              <form method="post" class="form block">
+                <input type="hidden" name="token" value={token} /><input type="hidden" name="action" value="confirm" />
+                <p class="note">{L.confirmed} {row.availability_confirmed_at && formatDate(new Date(row.availability_confirmed_at), locale)}</p>
+                <button class="btn btn--primary" type="submit">{fl.confirmAvailability}</button>
+              </form>
+              <form method="post" class="form block">
+                <h2>{fl.update}</h2>
+                <p class="note">{fl.updateNote}</p>
+                <input type="hidden" name="token" value={token} /><input type="hidden" name="action" value="update" />
+                <Field name="jurisdictions" label={n.lawyerForm.jurisdictions} required value={pending?.jurisdictions ?? row.jurisdictions} />
+                <Field name="languages" label={n.lawyerForm.languages} required value={pending?.languages ?? row.languages} />
+                <Field name="modes" label={n.lawyerForm.modes} multiple options={LAWYER_MODES.map((m) => ({ value: m, label: L.modes[m] }))} checkedValues={splitCsv(pending?.modes ?? row.modes)} />
+                <Field name="offers" label={n.lawyerForm.offers} multiple options={LAWYER_OFFERS.map((o) => ({ value: o, label: L.offers[o] }))} checkedValues={splitCsv(pending?.offers ?? row.offers)} />
+                <Field name="capacity" label={n.lawyerForm.capacity} optional={opt} value={pending?.capacity ?? row.capacity} />
+                <div class="form-row form-row--2">
+                  <Field name="contact_method" label={n.lawyerForm.contactMethod} required value={pending?.contact_method ?? row.contact_method} options={CONTACT_METHODS.map((c) => ({ value: c, label: n.lawyerForm.contactMethods[c] }))} />
+                  <Field name="contact_value" label={n.lawyerForm.contactValue} required value={pending?.contact_value ?? row.contact_value} />
+                </div>
+                <button class="btn btn--primary" type="submit">{fl.update}</button>
+              </form>
+            </>
+          )}
+
+          {managed.kind === 'w' && (OPP_STATUSES as readonly string[]).includes(row.status) && (
+            <form method="post" class="form block">
+              <input type="hidden" name="token" value={token} /><input type="hidden" name="action" value="status" />
+              <Field name="status" label={fl.setStatus} required value={row.status} options={OPP_STATUSES.map((s) => ({ value: s, label: n.board.status[s] }))} />
+              <button class="btn btn--primary" type="submit">{fl.update}</button>
+            </form>
+          )}
+
+          {row.status !== 'withdrawn' && (
+            <form method="post" class="form block withdraw">
+              <input type="hidden" name="token" value={token} /><input type="hidden" name="action" value="withdraw" />
+              <h2>{fl.withdraw}</h2>
+              <button class="btn btn--ghost" type="submit">{fl.withdrawConfirm}</button>
+            </form>
+          )}
+          {Object.keys(errors).length > 0 && (
+            <ul class="errors">{Object.entries(errors).map(([k, v]) => <li><strong>{k}</strong>: {v}</li>)}</ul>
+          )}
+        </>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .narrow {
+    max-width: 48rem;
+  }
+  .block {
+    margin-top: 2rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    border: 1px solid var(--pj-line);
+    background: var(--pj-black-2);
+  }
+  .block h2 {
+    font-size: 1.35rem;
+    margin: 0;
+  }
+  .note {
+    color: var(--pj-ivory-mute);
+    margin: 0;
+  }
+  .withdraw {
+    border-color: var(--pj-ember);
+  }
+  .errors {
+    color: var(--pj-ember-bright);
+  }
+</style>

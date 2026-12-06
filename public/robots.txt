@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /manage/
+Disallow: /verify/
 
 Sitemap: https://pegasuslex.eu/sitemap-index.xml
+Sitemap: https://pegasuslex.eu/sitemap-live.xml

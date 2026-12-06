@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ShareWhatsApp from '../../../components/ShareWhatsApp.astro';
+import { LOCALE_LABEL, ROUTES, allAlternates, localeFromParam, localePath, tn } from '../../../i18n';
+import { formatDate } from '../../../lib/display';
+import { featureByKey } from '../../../data/network-features';
+import { listNews, newsRevisions, newsText, type Revision } from '../../../lib/server/network';
+
+export const prerender = false;
+const locale = localeFromParam(Astro.params.lang);
+if (!locale) return new Response(null, { status: 404 });
+let item = null;
+let revisions: Revision[] = [];
+try {
+  item = (await listNews()).find((x) => x.slug === Astro.params.slug) ?? null;
+  if (item) revisions = await newsRevisions(item.id, locale);
+} catch {
+  item = null;
+}
+if (!item) return new Response(null, { status: 404 });
+const n = tn(locale);
+const u = n.newsUi;
+const tx = newsText(item, locale);
+const feature = item.org_key ? featureByKey(item.org_key) : null;
+const orgSlug = feature?.slug ?? (item.org_key?.startsWith('org:') ? item.org_key.slice(4) : null);
+const path = `${ROUTES.news}${item.slug}/`;
+const canonical = new URL(localePath(locale, path), Astro.site).href;
+---
+
+<BaseLayout locale={locale} title={tx.title} description={tx.summary.slice(0, 300)} ogType="article" alternates={allAlternates(path)}>
+  <article>
+    <header class="page-head">
+      <div class="wrap">
+        <p class="eyebrow"><a href={localePath(locale, ROUTES.news)}>{u.title}</a> · {u.types[item.type]}</p>
+        <h1 lang={tx.lang} dir="auto">{tx.title}</h1>
+        <p class="lede" lang={tx.lang} dir="auto">{tx.summary}</p>
+        {!tx.translated && <p class="note">{u.originalLanguage} {LOCALE_LABEL[tx.lang]}</p>}
+        <dl class="facts">
+          <div><dt>{n.common.territory}</dt><dd dir="auto">{item.territory}</dd></div>
+          <div><dt>{n.common.published}</dt><dd><time datetime={item.published_at}>{formatDate(item.published_at, locale)}</time></dd></div>
+          {item.substantive_updated_at && <div><dt>{n.common.updated}</dt><dd><time datetime={item.substantive_updated_at}>{formatDate(item.substantive_updated_at, locale)}</time></dd></div>}
+          <div><dt>{n.common.original}</dt><dd><a href={item.source_url} dir="auto">{item.source_name}</a></dd></div>
+          {item.editor && <div><dt>{n.common.editor}</dt><dd dir="auto">{item.editor}</dd></div>}
+        </dl>
+        <ShareWhatsApp locale={locale} title={tx.title} url={canonical} />
+      </div>
+    </header>
+    <div class="wrap body">
+      {tx.body && <div class="prose" lang={tx.lang} dir="auto">{tx.body.split(/\n{2,}/).map((p) => <p>{p}</p>)}</div>}
+      {(item.related_case || orgSlug) && (
+        <p class="related">{u.related}:{' '}
+          {item.related_case === 'redouane' && <a href={localePath(locale, ROUTES.redouane)}>{n.nav.redouane}</a>}
+          {item.related_case === 'hamid' && <a href={localePath(locale, `${ROUTES.orgs}observatori-desca/#timeline`)}>Hamid · Mataró</a>}
+          {orgSlug && <>{item.related_case && ' · '}<a href={localePath(locale, `${ROUTES.orgs}${orgSlug}/`)}>{feature?.name ?? orgSlug}</a></>}
+        </p>
+      )}
+      {revisions.length > 0 && (
+        <section class="revisions" aria-labelledby="revisions">
+          <h2 id="revisions">{u.corrections}</h2>
+          <ul>{revisions.map((r) => <li><time datetime={r.changed_at}>{u.correctedOn} {formatDate(r.changed_at, locale)}</time>{r.note && <> — <span dir="auto">{r.note}</span></>}</li>)}</ul>
+        </section>
+      )}
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .page-head .eyebrow a {
+    color: inherit;
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: 1.25rem 0;
+  }
+  dt {
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--pj-ivory-mute);
+  }
+  dd {
+    margin: 0;
+  }
+  .note {
+    color: var(--pj-ivory-mute);
+    font-size: 0.92rem;
+  }
+  .body {
+    padding-block: clamp(2rem, 5vw, 3rem);
+  }
+  .prose p {
+    color: var(--pj-ivory-dim);
+  }
+  .related {
+    font-weight: 700;
+    margin-top: 1.5rem;
+  }
+  .revisions {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--pj-line);
+    max-width: var(--measure);
+  }
+  .revisions h2 {
+    font-size: 1.25rem;
+  }
+  .revisions li {
+    color: var(--pj-ivory-dim);
+    margin-bottom: 0.4rem;
+  }
+</style>

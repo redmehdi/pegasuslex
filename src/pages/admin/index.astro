@@ -1,0 +1,187 @@
+---
+/** Editorial queue: review applications, changes, resources and submitted news. */
+import AdminLayout from '../../components/AdminLayout.astro';
+import { currentEditor, login, logout } from '../../lib/server/editors';
+import { decide, decideChanges, decideResource, editorialQueue, setNewsStatus, type Queue } from '../../lib/server/network';
+import { clientIp, rateLimited } from '../../lib/server/security';
+
+export const prerender = false;
+Astro.response.headers.set('cache-control', 'no-store');
+const secure = Astro.url.protocol === 'https:' || Astro.request.headers.get('x-forwarded-proto') === 'https';
+let message = '';
+let error = '';
+let editor = null;
+try {
+  editor = await currentEditor(Astro.cookies);
+  if (Astro.request.method === 'POST') {
+    const form = await Astro.request.formData();
+    const action = String(form.get('action') ?? '');
+    if (action === 'login') {
+      const ip = clientIp(Astro.request, Astro.clientAddress) ?? 'anon';
+      if (rateLimited(`admin-login:${ip}`, 5)) error = 'Too many attempts. Wait 10 minutes.';
+      else if (await login(String(form.get('email') ?? ''), String(form.get('password') ?? ''), Astro.cookies, secure)) return Astro.redirect('/admin/', 303);
+      else error = 'Wrong email or password.';
+    } else if (action === 'logout') {
+      await logout(Astro.cookies);
+      return Astro.redirect('/admin/', 303);
+    } else if (editor) {
+      const id = Number(form.get('id'));
+      const approve = form.get('decision') === 'approve';
+      const note = String(form.get('note') ?? '').trim();
+      if (action === 'decide') {
+        const kind = String(form.get('kind')) as 'o' | 'l' | 'w';
+        await decide(kind, id, approve, editor.name, note, form.get('bar_verified') === 'on');
+      } else if (action === 'changes') {
+        await decideChanges(String(form.get('kind')) as 'o' | 'l', id, approve);
+      } else if (action === 'resource') {
+        await decideResource(id, approve);
+      } else if (action === 'news') {
+        await setNewsStatus(id, approve ? 'published' : 'rejected', editor.name);
+      }
+      message = approve ? 'Approved and published.' : 'Rejected.';
+    }
+  }
+} catch (err) {
+  error = `Database error: ${(err as Error).message}`;
+}
+let queue: Queue | null = null;
+if (editor && !error) {
+  try {
+    queue = await editorialQueue();
+  } catch (err) {
+    error = `Database error: ${(err as Error).message}`;
+  }
+}
+const show = (v: unknown) => (v === null || v === undefined || v === '' ? '—' : String(v));
+---
+
+<AdminLayout title="Queue">
+  {error && <p class="err">{error}</p>}
+  {message && <p class="msg">{message}</p>}
+  {!editor ? (
+    <form method="post" class="card" style="max-width:24rem">
+      <h1>Sign in</h1>
+      <input type="hidden" name="action" value="login" />
+      <label>Email <input name="email" type="email" required autocomplete="username" /></label>
+      <label>Password <input name="password" type="password" required autocomplete="current-password" /></label>
+      <p><button class="ok" type="submit">Sign in</button></p>
+      <p><small>Editors are created with <code>npm run editor:create</code>. A session cookie (12 h) is set only for /admin.</small></p>
+    </form>
+  ) : (
+    <>
+      <form method="post" class="inline"><input type="hidden" name="action" value="logout" /><span>Signed in as {editor.name}</span> <button type="submit">Sign out</button></form>
+      <h1>Editorial queue</h1>
+      {queue && (
+        <>
+          <h2>Organisations ({queue.orgs.length})</h2>
+          {queue.orgs.map((o) => (
+            <div class="card">
+              <strong dir="auto">{o.name}</strong> · {o.profile_type} · {o.country} · submitted in {o.lang}
+              <dl>
+                <dt>Website</dt><dd>{show(o.website)}</dd>
+                <dt>Service area</dt><dd dir="auto">{o.service_area}</dd>
+                <dt>Languages</dt><dd dir="auto">{o.languages}</dd>
+                <dt>Services</dt><dd dir="auto">{o.services}</dd>
+                <dt>Eligibility</dt><dd dir="auto">{o.eligibility}</dd>
+                <dt>How to ask</dt><dd dir="auto">{show(o.how_to_ask)}</dd>
+                <dt>Public contact</dt><dd>{[o.public_email, o.public_phone, o.public_url].filter(Boolean).join(' · ') || '—'}</dd>
+                <dt>Claims feature</dt><dd>{show(o.feature_key)}</dd>
+              </dl>
+              <dl class="private"><dt>Representative (private)</dt><dd>{o.rep_name} · {show(o.rep_role)} · {o.rep_email}</dd></dl>
+              <form method="post" class="inline">
+                <input type="hidden" name="action" value="decide" /><input type="hidden" name="kind" value="o" /><input type="hidden" name="id" value={o.id} />
+                <input name="note" placeholder="Note to applicant (optional)" size="40" />
+                <button class="ok" name="decision" value="approve">Approve & publish</button>
+                <button class="no" name="decision" value="reject">Reject</button>
+              </form>
+            </div>
+          ))}
+
+          <h2>Lawyers ({queue.lawyers.length})</h2>
+          {queue.lawyers.map((l) => (
+            <div class="card">
+              <strong dir="auto">{l.name}</strong> {l.firm && <>· {l.firm}</>}
+              <dl>
+                <dt>Jurisdictions</dt><dd dir="auto">{l.jurisdictions}</dd>
+                <dt>Areas</dt><dd>{l.practice_areas}</dd>
+                <dt>Languages</dt><dd dir="auto">{l.languages}</dd>
+                <dt>Modes / offers</dt><dd>{l.modes} / {l.offers}</dd>
+                <dt>Capacity</dt><dd dir="auto">{show(l.capacity)}</dd>
+                <dt>Public contact</dt><dd>{l.contact_method}: {l.contact_value}</dd>
+              </dl>
+              <dl class="private"><dt>Bar (private)</dt><dd>{l.bar_name} · No. {l.bar_number}</dd><dt>Email (private)</dt><dd>{l.private_email}</dd></dl>
+              <form method="post" class="inline">
+                <input type="hidden" name="action" value="decide" /><input type="hidden" name="kind" value="l" /><input type="hidden" name="id" value={l.id} />
+                <label style="display:inline"><input type="checkbox" name="bar_verified" /> Registration checked with the bar</label>
+                <input name="note" placeholder="Note (optional)" size="30" />
+                <button class="ok" name="decision" value="approve">Approve & publish</button>
+                <button class="no" name="decision" value="reject">Reject</button>
+              </form>
+            </div>
+          ))}
+
+          <h2>Work together requests ({queue.opps.length})</h2>
+          {queue.opps.map((o) => (
+            <div class="card">
+              <strong dir="auto">{o.title}</strong> · {o.org_name}
+              <dl>
+                <dt>Details</dt><dd dir="auto">{o.description}</dd>
+                <dt>Where / languages / time</dt><dd dir="auto">{o.location} · {o.languages} · {o.time_needed}</dd>
+                <dt>Deadline</dt><dd>{show(o.deadline)}</dd>
+              </dl>
+              <dl class="private"><dt>Organiser (private)</dt><dd>{o.contact_name} · {o.private_email}</dd></dl>
+              <form method="post" class="inline">
+                <input type="hidden" name="action" value="decide" /><input type="hidden" name="kind" value="w" /><input type="hidden" name="id" value={o.id} />
+                <input name="note" placeholder="Note (optional)" size="40" />
+                <button class="ok" name="decision" value="approve">Confirm & open</button>
+                <button class="no" name="decision" value="reject">Reject</button>
+              </form>
+            </div>
+          ))}
+
+          <h2>Profile changes ({queue.orgChanges.length + queue.lawyerChanges.length})</h2>
+          {[...queue.orgChanges.map((c) => ({ id: c.id as number, name: c.name as string, pending_changes: c.pending_changes as string, kind: 'o' })), ...queue.lawyerChanges.map((c) => ({ id: c.id as number, name: c.name as string, pending_changes: c.pending_changes as string, kind: 'l' }))].map((c) => (
+            <div class="card">
+              <strong dir="auto">{c.name}</strong>
+              <dl>{Object.entries(JSON.parse(c.pending_changes)).map(([k, v]) => <><dt>{k}</dt><dd dir="auto">{show(v)}</dd></>)}</dl>
+              <form method="post" class="inline">
+                <input type="hidden" name="action" value="changes" /><input type="hidden" name="kind" value={c.kind} /><input type="hidden" name="id" value={c.id} />
+                <button class="ok" name="decision" value="approve">Apply changes</button>
+                <button class="no" name="decision" value="reject">Discard</button>
+              </form>
+            </div>
+          ))}
+
+          <h2>Resources ({queue.resources.length})</h2>
+          {queue.resources.map((r) => (
+            <div class="card">
+              <strong dir="auto">{r.title}</strong> · {r.org_name} · <a href={r.url}>{r.url}</a>
+              <form method="post" class="inline">
+                <input type="hidden" name="action" value="resource" /><input type="hidden" name="id" value={r.id} />
+                <button class="ok" name="decision" value="approve">Publish</button>
+                <button class="no" name="decision" value="reject">Reject</button>
+              </form>
+            </div>
+          ))}
+
+          <h2>Submitted news ({queue.news.length})</h2>
+          {queue.news.map((n) => {
+            const tr = n.translations[n.original_lang] ?? Object.values(n.translations)[0];
+            return (
+              <div class="card">
+                <strong dir="auto">{tr?.title}</strong> · {n.type} · {n.territory} · {n.published_at} · <a href={n.source_url}>{n.source_name}</a>
+                <p dir="auto">{tr?.summary}</p>
+                <p><a href={`/admin/news/${n.id}/`}>Edit, translate and review</a></p>
+                <form method="post" class="inline">
+                  <input type="hidden" name="action" value="news" /><input type="hidden" name="id" value={n.id} />
+                  <button class="ok" name="decision" value="approve">Publish</button>
+                  <button class="no" name="decision" value="reject">Reject</button>
+                </form>
+              </div>
+            );
+          })}
+        </>
+      )}
+    </>
+  )}
+</AdminLayout>

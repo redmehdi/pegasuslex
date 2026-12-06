@@ -1,0 +1,59 @@
+---
+import AdminLayout from '../../../components/AdminLayout.astro';
+import AdminNewsFields from '../../../components/AdminNewsFields.astro';
+import { currentEditor } from '../../../lib/server/editors';
+import { allNewsForEditors, setNewsStatus, updateNews, type NewsItem } from '../../../lib/server/network';
+
+export const prerender = false;
+Astro.response.headers.set('cache-control', 'no-store');
+const id = Number(Astro.params.id);
+let item: NewsItem | undefined;
+let message = Astro.url.searchParams.get('saved') ? 'Saved.' : '';
+let error = '';
+try {
+  const editor = await currentEditor(Astro.cookies);
+  if (!editor) return Astro.redirect('/admin/', 303);
+  if (Astro.request.method === 'POST') {
+    const form = await Astro.request.formData();
+    const action = String(form.get('action') ?? 'save');
+    if (action === 'save') await updateNews(id, form, editor.name);
+    else if (action === 'publish') await setNewsStatus(id, 'published', editor.name);
+    else if (action === 'withdraw') await setNewsStatus(id, 'withdrawn', editor.name);
+    message = 'Saved.';
+  }
+  item = (await allNewsForEditors()).find((n) => n.id === id);
+} catch (err) {
+  error = `Database error: ${(err as Error).message}`;
+}
+if (!item && !error) return new Response(null, { status: 404 });
+---
+
+<AdminLayout title="Edit update">
+  <p><a href="/admin/news/">← All news</a></p>
+  {error && <p class="err">{error}</p>}
+  {message && <p class="msg">{message}</p>}
+  {item && (
+    <>
+      <h1>Edit update #{item.id} <small>({item.status})</small></h1>
+      <p>Public URL: <a href={`/news/${item.slug}/`}>/news/{item.slug}/</a> · original language: {item.original_lang}</p>
+      <form method="post" class="card">
+        <input type="hidden" name="action" value="save" />
+        <AdminNewsFields item={item} />
+        <h2>Correction note (public)</h2>
+        <p><small>For a correction or substantive change, describe what changed. It is shown with today’s date under “Corrections and changes”.</small></p>
+        <div class="grid4">
+          <label>English <textarea name="note_en"></textarea></label>
+          <label>Français <textarea name="note_fr"></textarea></label>
+          <label>Español <textarea name="note_es"></textarea></label>
+          <label dir="rtl" lang="ar">العربية <textarea name="note_ar"></textarea></label>
+        </div>
+        <label><input type="checkbox" name="substantive" /> Substantive update (sets “last substantive update” to today)</label>
+        <p><button class="ok" type="submit">Save changes</button></p>
+      </form>
+      <form method="post" class="inline">
+        {item.status !== 'published' && <button class="ok" name="action" value="publish">Publish</button>}
+        {item.status === 'published' && <button class="no" name="action" value="withdraw">Withdraw</button>}
+      </form>
+    </>
+  )}
+</AdminLayout>

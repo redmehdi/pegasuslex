@@ -1,0 +1,78 @@
+---
+/** Shared wrapper for network application forms (honeypot, consent, status, submit). */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ROUTES, allAlternates, localePath, t, tn, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  neutralPath: string;
+  title: string;
+  intro?: string;
+  action: string;
+  submit: string;
+}
+const { locale, neutralPath, title, intro, action, submit } = Astro.props;
+const n = tn(locale);
+const f = t(locale).form;
+---
+
+<BaseLayout locale={locale} title={title} description={intro ?? n.join.lede} alternates={allAlternates(neutralPath)}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow"><a href={localePath(locale, ROUTES.join)}>{n.join.eyebrow}</a></p>
+      <h1>{title}</h1>
+      {intro && <p class="lede">{intro}</p>}
+      <p class="note">{n.join.lede}</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <form class="form join-form" method="post" action={action} data-enhance data-network-error={f.networkError}>
+        <input type="hidden" name="locale" value={locale} />
+        <div class="hp" aria-hidden="true"><label for="j-website">{f.honeypot}</label><input id="j-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+        <slot />
+        <div class="field">
+          <label class="check"><input type="checkbox" name="consent" required /><span>{n.common.consentBefore} <a href={localePath(locale, ROUTES.privacy)}>{n.common.consentLink}</a> {n.common.consentAfter}</span></label>
+          <p class="field-error" data-error-for="consent" hidden></p>
+        </div>
+        <p class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1"></p>
+        <div><button class="btn btn--primary" type="submit" data-busy={n.common.sending}>{submit}</button></div>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../scripts/forms';
+</script>
+
+<style>
+  .page-head .eyebrow a {
+    color: inherit;
+  }
+  .note {
+    color: var(--pj-ivory-mute);
+  }
+  .join-form {
+    max-width: 52rem;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border: 1px solid var(--pj-line);
+    background: var(--pj-black-2);
+  }
+  .join-form :global(fieldset.group) {
+    border: 1px solid var(--pj-line);
+    padding: 1rem 1.25rem 1.25rem;
+    margin: 0;
+    display: grid;
+    gap: 1.1rem;
+  }
+  .join-form :global(fieldset.group legend) {
+    font-weight: 700;
+    padding-inline: 0.4rem;
+  }
+  .join-form :global(.private-note) {
+    color: var(--pj-ivory-mute);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+</style>

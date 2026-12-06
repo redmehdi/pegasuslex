@@ -1,0 +1,269 @@
+---
+/**
+ * PJ-13 — "I experienced discrimination" guide (housing, Spain).
+ * The worksheet runs entirely in the browser: nothing is stored or sent.
+ * The recordings section stays a placeholder until a qualified local lawyer
+ * has reviewed country-specific guidance.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { ROUTES, allAlternates, localePath, localeStaticPaths, tn, type Locale } from '../../../i18n';
+import { BARCELONA_SOURCES } from '../../../data/barcelona-case';
+import { CEDRE_LEAFLETS, CEDRE_URL, OND_URL, PROVIVIENDA_BUZON, PROVIVIENDA_GUIDE } from '../../../data/network-features';
+
+export const prerender = true;
+export const getStaticPaths = localeStaticPaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const g = tn(locale).guide;
+const interview = BARCELONA_SOURCES['lasexta-xplica'];
+const fields = [
+  { name: 'date', label: g.fDate, type: 'date' },
+  { name: 'time', label: g.fTime, type: 'time' },
+  { name: 'place', label: g.fPlace, type: 'text' },
+  { name: 'url', label: g.fUrl, type: 'url' },
+  { name: 'people', label: g.fPeople, type: 'text' },
+  { name: 'said', label: g.fSaid, type: 'textarea' },
+  { name: 'witnesses', label: g.fWitnesses, type: 'text' },
+  { name: 'evidence', label: g.fEvidence, type: 'textarea' },
+] as const;
+const findNear = `${localePath(locale, ROUTES.orgs)}?country=ES`;
+---
+
+<BaseLayout locale={locale} title={g.title} description={g.lede} alternates={allAlternates(ROUTES.guideSpain)}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">{g.eyebrow}</p>
+      <h1>{g.title}</h1>
+      <p class="lede">{g.lede}</p>
+      <p class="note">{g.reviewed}</p>
+    </div>
+  </header>
+
+  <div class="wrap guide">
+    <section aria-labelledby="s1" class="step">
+      <h2 id="s1">{g.step1Title}</h2>
+      <p>{g.step1Text}</p>
+      <div class="notice privacy"><p>{g.privacy}</p></div>
+
+      <form class="worksheet" data-worksheet aria-labelledby="ws-title" data-labels={JSON.stringify({ entry: g.entry, remove: g.removeEntry, fileTitle: g.fileTitle, fileNote: g.fileNote, dir: locale === 'ar' ? 'rtl' : 'ltr', lang: locale })}>
+        <h3 id="ws-title">{g.worksheetTitle}</h3>
+        <p class="note">{g.worksheetIntro}</p>
+        <noscript><p class="notice">{g.noJs}</p></noscript>
+        <div data-entries>
+          <fieldset class="entry" data-entry>
+            <legend>{g.entry} <span data-n>1</span></legend>
+            <div class="grid">
+              {fields.map((f) => (
+                <label class:list={['field', { wide: f.type === 'textarea' }]}>
+                  <span>{f.label}</span>
+                  {f.type === 'textarea' ? (
+                    <textarea class="input" name={f.name} rows="3"></textarea>
+                  ) : (
+                    <input class="input" name={f.name} type={f.type} dir={f.type === 'url' ? 'ltr' : undefined} />
+                  )}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </div>
+        <div class="btn-row actions">
+          <button class="btn btn--ghost" type="button" data-add>{g.addEntry}</button>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="s2" class="step">
+      <h2 id="s2">{g.step2Title}</h2>
+      <ul>{g.step2Items.map((x) => <li>{x}</li>)}</ul>
+      <p><a href={PROVIVIENDA_GUIDE} hreflang="es">Provivienda — ¿Te han discriminado al buscar o mantener una vivienda?</a></p>
+    </section>
+
+    <section aria-labelledby="s3" class="step">
+      <h2 id="s3">{g.step3Title}</h2>
+      <p>{g.step3Text}</p>
+      <p><a href={interview.url} hreflang="es">{g.step3Interview}</a> · <a href={localePath(locale, `${ROUTES.redouane}#interview`)}>{tn(locale).nav.redouane}</a></p>
+      <div class="notice"><p>{g.step3Pending}</p></div>
+    </section>
+
+    <section aria-labelledby="s4" class="step">
+      <h2 id="s4">{g.step4Title}</h2>
+      <p>{g.step4Text}</p>
+      <ul class="services" role="list">
+        <li>
+          <h3><a href={CEDRE_URL} hreflang="es">{g.cedreName}</a></h3>
+          <p>{g.cedreText}</p>
+          <p class="note">{g.cedreLeaflets} {CEDRE_LEAFLETS.map((l, i) => <>{i > 0 && ' · '}<a href={l.url} hreflang={l.lang} lang={l.lang}>{l.label}</a></>)}</p>
+        </li>
+        <li>
+          <h3><a href={PROVIVIENDA_BUZON} hreflang="es">{g.provName}</a></h3>
+          <p>{g.provText}</p>
+        </li>
+        <li>
+          <h3><a href={OND_URL}>{g.ondName}</a></h3>
+          <p>{g.ondText}</p>
+        </li>
+      </ul>
+      <h3>{g.bringTitle}</h3>
+      <ul>{g.bringItems.map((x) => <li>{x}</li>)}</ul>
+    </section>
+
+    <div class="end btn-row">
+      <button class="btn btn--primary" type="button" data-download hidden>{g.download}</button>
+      <button class="btn btn--ghost" type="button" data-print hidden>{g.print}</button>
+      <a class="btn btn--ghost" href={findNear}>{g.findNear}</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-worksheet]');
+  const list = form?.querySelector<HTMLElement>('[data-entries]');
+  const labels = JSON.parse(form?.dataset.labels ?? '{}') as Record<string, string>;
+  const download = document.querySelector<HTMLButtonElement>('[data-download]');
+  const print = document.querySelector<HTMLButtonElement>('[data-print]');
+
+  if (form && list) {
+    const template = list.querySelector<HTMLFieldSetElement>('[data-entry]')!.cloneNode(true) as HTMLFieldSetElement;
+    const renumber = () =>
+      list.querySelectorAll('[data-entry]').forEach((el, i) => {
+        el.querySelector('[data-n]')!.textContent = String(i + 1);
+      });
+    form.querySelector('[data-add]')?.addEventListener('click', () => {
+      const entry = template.cloneNode(true) as HTMLFieldSetElement;
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'btn btn--ghost remove';
+      remove.textContent = labels.remove ?? 'Remove';
+      remove.addEventListener('click', () => {
+        entry.remove();
+        renumber();
+      });
+      entry.append(remove);
+      list.append(entry);
+      renumber();
+      entry.querySelector<HTMLInputElement>('input')?.focus();
+    });
+
+    // The download is built here, from what is on screen. Nothing leaves the device.
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    download!.hidden = false;
+    print!.hidden = false;
+    download!.addEventListener('click', () => {
+      const entries = [...list.querySelectorAll<HTMLFieldSetElement>('[data-entry]')].map((fs, i) => {
+        const rows = [...fs.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')]
+          .filter((el) => el.value.trim())
+          .map((el) => {
+            const label = el.closest('label')?.querySelector('span')?.textContent ?? el.name;
+            return `<tr><th>${esc(label)}</th><td>${esc(el.value).replace(/\n/g, '<br>')}</td></tr>`;
+          })
+          .join('');
+        return `<h2>${esc(labels.entry ?? 'Entry')} ${i + 1}</h2><table>${rows}</table>`;
+      });
+      const html = `<!doctype html><html lang="${labels.lang}" dir="${labels.dir}"><meta charset="utf-8"><title>${esc(labels.fileTitle!)}</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem}th{text-align:start;vertical-align:top;padding:.3rem 1rem .3rem 0;width:12rem}td{padding:.3rem 0}h2{border-top:1px solid #999;padding-top:1rem}</style>
+<h1>${esc(labels.fileTitle!)}</h1><p>${esc(labels.fileNote!)} ${new Date().toISOString().slice(0, 10)}</p>${entries.join('')}</html>`;
+      const blob = new Blob([html], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'incident-timeline.html';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+    print!.addEventListener('click', () => window.print());
+  }
+</script>
+
+<style>
+  .guide {
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+    overflow-wrap: anywhere;
+  }
+  .step {
+    max-width: 52rem;
+    margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .step > p,
+  .step li,
+  .services p {
+    color: var(--pj-ivory-dim);
+  }
+  .step li {
+    margin-bottom: 0.5rem;
+  }
+  .step li::marker {
+    color: var(--pj-ember-bright);
+  }
+  .note {
+    color: var(--pj-ivory-mute);
+    font-size: 0.92rem;
+  }
+  .privacy {
+    margin-bottom: 1.5rem;
+  }
+  .worksheet {
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border: 1px solid var(--pj-line);
+    background: var(--pj-black-2);
+  }
+  .entry {
+    border: 1px solid var(--pj-line);
+    padding: 1rem;
+    margin: 0 0 1rem;
+  }
+  .entry legend {
+    font-weight: 700;
+    padding-inline: 0.4rem;
+  }
+  .grid {
+    display: grid;
+    gap: 0.9rem;
+  }
+  @media (min-width: 40rem) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wide {
+      grid-column: 1 / -1;
+    }
+  }
+  .field span {
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  :global(.remove) {
+    margin-top: 0.75rem;
+  }
+  .services {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 2rem;
+  }
+  .services li {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--pj-line);
+  }
+  .services h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+  }
+  .end {
+    padding-bottom: clamp(3rem, 6vw, 4rem);
+  }
+  @media print {
+    :global(.site-header),
+    :global(.site-footer),
+    :global(.newsletter),
+    .end,
+    .actions,
+    :global(.remove) {
+      display: none !important;
+    }
+    .worksheet,
+    .entry {
+      background: #fff;
+      color: #000;
+    }
+  }
+</style>

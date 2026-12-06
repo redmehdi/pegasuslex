@@ -6,6 +6,7 @@ import sitemap from '@astrojs/sitemap';
 /** Pages that must never appear in the sitemap (results, forms, errors). */
 const NOT_IN_SITEMAP = [
   '/404', '/participate/thanks/', '/newsletter/', '/form-error/', '/api/',
+  '/network/join/thanks/', '/verify/', '/manage/', '/admin/',
   '/memory-and-land-oujda', '/memoria-y-tierra-oujda',
 ];
 
@@ -36,6 +37,15 @@ export default defineConfig({
     '/privacidad': '/es/privacy/',
     '/darija': '/ar/',
     '/darija/manifiesto': '/ar/manifesto/',
+    // Visitor-centred structure (PJ-08): permanent /redouane/ and the network directory.
+    '/our-story/barceloneta': '/redouane/',
+    '/fr/our-story/barceloneta': '/fr/redouane/',
+    '/es/our-story/barceloneta': '/es/redouane/',
+    '/ar/our-story/barceloneta': '/ar/redouane/',
+    '/directory': '/network/organisations/',
+    '/fr/directory': '/fr/network/organisations/',
+    '/es/directory': '/es/network/organisations/',
+    '/ar/directory': '/ar/network/organisations/',
   },
   security: {
     // Astro's CSRF protection (checks Sec-Fetch-Site / Origin on POST).

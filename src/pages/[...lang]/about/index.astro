@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { ROUTES, allAlternates, localePath, localeStaticPaths, tn, type Locale } from '../../../i18n';
+import { getInitiatives, getPage } from '../../../lib/content';
+
+export const prerender = true;
+export const getStaticPaths = localeStaticPaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const a = tn(locale).about;
+const inits = await getInitiatives(locale);
+const slugOf = (key: string) => inits.find((i) => i.data.translationKey === key)?.data.urlSlug;
+const to = (p: string) => localePath(locale, p);
+const idea = await getPage('founder-story', locale);
+const cards = [
+  { href: to(ROUTES.why), title: a.whyTitle, text: a.whyText },
+  { href: to(ROUTES.story), title: idea.data.title, text: idea.data.lede ?? idea.data.description },
+  { href: to(`${ROUTES.initiatives}${slugOf('initiative-memory')}/`), title: a.oujdaTitle, text: a.oujdaText },
+  { href: to(`${ROUTES.initiatives}${slugOf('initiative-association')}/`), title: a.associationTitle, text: a.associationText },
+  { href: to(`${ROUTES.initiatives}${slugOf('initiative-ai')}/`), title: a.aiTitle, text: a.aiText },
+  { href: to(ROUTES.manifesto), title: a.manifestoTitle, text: a.manifestoText },
+];
+---
+
+<BaseLayout locale={locale} title={a.eyebrow} description={a.lede} alternates={allAlternates(ROUTES.about)}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">{a.eyebrow}</p>
+      <h1>{a.title}</h1>
+      <p class="lede">{a.lede}</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <ul class="cards" role="list">
+        {cards.map((c) => <li><a href={c.href}><h2>{c.title}</h2><p>{c.text}</p></a></li>)}
+      </ul>
+      <p class="note">{a.networkNote}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cards {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--pj-line);
+    border: 1px solid var(--pj-line);
+  }
+  @media (min-width: 48rem) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cards li:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+  .cards a {
+    display: block;
+    height: 100%;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--pj-black);
+    text-decoration: none;
+  }
+  .cards a:hover,
+  .cards a:focus-visible {
+    background: var(--pj-black-2);
+  }
+  .cards h2 {
+    font-size: clamp(1.35rem, 1vw + 1rem, 1.7rem);
+  }
+  .cards p {
+    color: var(--pj-ivory-dim);
+    margin: 0;
+  }
+  .note {
+    color: var(--pj-ivory-mute);
+  }
+</style>

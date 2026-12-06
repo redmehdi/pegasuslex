@@ -12,6 +12,7 @@ const locale = z.enum(LOCALES);
 export const PAGE_KEYS = [
   'founder-story',
   'barceloneta',
+  'why-pegasus',
   'manifesto',
   'initiative-memory',
   'initiative-network',
