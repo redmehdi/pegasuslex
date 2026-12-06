@@ -4,6 +4,7 @@ import RegistrationForm from '../../../components/RegistrationForm.astro';
 import { SITE, mailto } from '../../../config/site';
 import { ROUTES, allAlternates, localePath, localeStaticPaths, t, type Locale } from '../../../i18n';
 
+export const prerender = true;
 export const getStaticPaths = localeStaticPaths;
 interface Props {
   locale: Locale;

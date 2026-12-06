@@ -160,7 +160,7 @@ email). Its SMTP server is `smtp.hostinger.com`, port `465`.
 
    | Setting            | Value                                   |
    | ------------------ | --------------------------------------- |
-   | Framework preset   | **Astro** (then check the fields below) |
+   | Framework preset   | **Astro** (Node.js backend). Use **Other** if needed to set the entry file. |
    | Node.js version    | **22.x** (must be ≥ 22.23.4)            |
    | Root directory     | `/`                                     |
    | Install command    | `npm ci` (or the default `npm install`) |
@@ -204,6 +204,9 @@ The build produces two folders:
   `/api/newsletter`, newsletter confirm/unsubscribe). It lives outside `dist/` so its code is
   never publicly downloadable.
 
+The Astro configuration uses `output: 'server'` for deployment. Public pages opt into
+pre-rendering and the standalone Node server serves them alongside the API.
+
 If Hostinger shows **«403 Forbidden — Access to this resource on the server is denied!»**,
 it is serving a folder that has no `index.html`. Check that the output directory is
 `dist` and that the latest build is deployed.
@@ -213,6 +216,12 @@ entry file `dist-server/entry.mjs`) and route requests for `/api/` to it. A GET 
 `/api/registration` should return 405 because the endpoint accepts POST only. A 404 on
 POST means the registration endpoint isn't being reached. A 503 indicates the endpoint
 is running but the database connection is unavailable.
+
+If hPanel shows no **Runtime logs** and the API returns 404, review the latest deployment
+under **Build and output settings**. Select a backend preset and set the entry file to
+`dist-server/entry.mjs` so Hostinger runs the server. If the domain was set up by uploading
+static files, deploy the repository as a **Node.js Web App** and connect the domain to
+that app.
 
 ### Settings to confirm in hPanel
 

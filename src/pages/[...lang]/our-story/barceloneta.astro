@@ -10,6 +10,7 @@ import {
 import { INTL_LOCALE, ROUTES, localePath, localeStaticPaths, t, type Locale } from '../../../i18n';
 import { getPage, pageAlternates } from '../../../lib/content';
 
+export const prerender = true;
 export const getStaticPaths = localeStaticPaths;
 interface Props {
   locale: Locale;

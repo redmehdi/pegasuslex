@@ -12,6 +12,8 @@ const text = {
   es: 'Esta página no existe. Puede que la dirección haya cambiado o que la página todavía no esté publicada.',
   ar: 'هذه الصفحة غير موجودة. ربما تغيّر العنوان، أو لم تُنشر الصفحة بعد.',
 } as const;
+
+export const prerender = true;
 ---
 
 <BaseLayout locale="en" title={`404 · ${t('en').notFound.title}`} noindex>

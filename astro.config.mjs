@@ -11,9 +11,9 @@ const NOT_IN_SITEMAP = [
 
 export default defineConfig({
   site: 'https://pegasuslex.eu',
-  // Pages are pre-rendered (static). Only the form routes (`prerender = false`)
-  // run on the Node server.
-  output: 'static',
+  // Deploy the Node server for form and newsletter routes. Public pages opt in
+  // to pre-rendering so Node can serve them as built files.
+  output: 'server',
   adapter: node({ mode: 'standalone' }),
   trailingSlash: 'ignore',
   build: {

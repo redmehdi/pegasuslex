@@ -4,6 +4,7 @@ import { DEFAULT_LOCALE } from '../../../i18n';
 import { getVisibleStories, storySlug, type Story } from '../../../lib/content';
 
 // Production builds only stories with `draft: false`, in every language.
+export const prerender = true;
 export async function getStaticPaths() {
   const stories = await getVisibleStories();
   return stories.map((story) => ({
