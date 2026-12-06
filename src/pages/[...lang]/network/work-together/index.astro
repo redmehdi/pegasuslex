@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { ROUTES, allAlternates, localeFromParam, localePath, tn } from '../../../../i18n';
+import { formatDate } from '../../../../lib/display';
+import { listOpportunities, type OppRow } from '../../../../lib/server/network';
+
+export const prerender = false;
+const locale = localeFromParam(Astro.params.lang);
+if (!locale) return new Response(null, { status: 404 });
+const n = tn(locale);
+const b = n.board;
+let opps: OppRow[] = [];
+let dbOk = true;
+try {
+  opps = await listOpportunities();
+} catch {
+  dbOk = false;
+}
+const open = opps.filter((o) => o.status === 'open');
+---
+
+<BaseLayout locale={locale} title={b.title} description={b.lede} alternates={allAlternates(ROUTES.board)}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow"><a href={localePath(locale, ROUTES.network)}>{n.network.eyebrow}</a></p>
+      <h1>{b.title}</h1>
+      <p class="lede">{b.lede}</p>
+      <a class="btn btn--primary" href={localePath(locale, ROUTES.joinOpportunity)}>{b.post}</a>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      {!dbOk && <p class="notice">{n.common.unavailable}</p>}
+      {opps.length > 0 && (
+        <ul class="board" role="list">
+          {opps.map((o) => (
+            <li class:list={{ closed: o.status !== 'open' }}>
+              <p class="meta"><span class={o.status === 'open' ? 'status status--progress' : 'status status--planned'}>{b.status[o.status as 'open']}</span></p>
+              <h2 dir="auto"><a href={localePath(locale, `${ROUTES.board}${o.id}/`)}>{o.title}</a></h2>
+              <dl>
+                <div><dt>{b.who}</dt><dd dir="auto">{o.org_name}</dd></div>
+                <div><dt>{b.where}</dt><dd dir="auto">{o.location}</dd></div>
+                <div><dt>{b.language}</dt><dd dir="auto">{o.languages}</dd></div>
+                <div><dt>{b.time}</dt><dd dir="auto">{o.time_needed}</dd></div>
+                {o.deadline && <div><dt>{b.deadline}</dt><dd><time datetime={o.deadline}>{formatDate(o.deadline, locale)}</time></dd></div>}
+              </dl>
+            </li>
+          ))}
+        </ul>
+      )}
+      {dbOk && open.length === 0 && <p class="notice">{b.empty}</p>}
+      {open.length === 0 && (
+        <section class="examples" aria-labelledby="examples">
+          <h2 id="examples">{n.common.example}</h2>
+          <p class="note">{n.common.examplesNote}</p>
+          <ul class="board" role="list">
+            {b.examples.map((x) => (
+              <li class="example">
+                <p class="meta"><span class="status status--planned">{n.common.example}</span></p>
+                <h3>{x.title}</h3>
+                <dl>
+                  <div><dt>{b.who}</dt><dd>{x.who}</dd></div>
+                  <div><dt>{b.where}</dt><dd>{x.where}</dd></div>
+                  <div><dt>{b.language}</dt><dd>{x.lang}</dd></div>
+                  <div><dt>{b.time}</dt><dd>{x.time}</dd></div>
+                </dl>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head .eyebrow a {
+    color: inherit;
+  }
+  .board {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+    display: grid;
+    gap: 1px;
+    background: var(--pj-line);
+    border: 1px solid var(--pj-line);
+  }
+  @media (min-width: 56rem) {
+    .board {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .board > li {
+    padding: clamp(1.25rem, 3vw, 1.6rem);
+    background: var(--pj-black);
+  }
+  .closed {
+    opacity: 0.7;
+  }
+  .example {
+    border-inline-start: 3px dashed var(--pj-ivory-mute);
+  }
+  .board h2,
+  .board h3 {
+    font-size: 1.3rem;
+  }
+  dl div + div {
+    margin-top: 0.4rem;
+  }
+  dt {
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  dd {
+    margin: 0.1rem 0 0;
+    color: var(--pj-ivory-dim);
+  }
+  .note {
+    color: var(--pj-ivory-mute);
+  }
+  .examples h2 {
+    font-size: 1.4rem;
+  }
+</style>

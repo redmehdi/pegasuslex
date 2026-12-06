@@ -1,0 +1,259 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import JoinInvite from '../../../../components/JoinInvite.astro';
+import { ROUTES, allAlternates, localeFromParam, localePath, tn } from '../../../../i18n';
+import { directory } from '../../../../lib/directory';
+import { formatDate } from '../../../../lib/display';
+import { listNews, listResources, newsText, type NewsItem, type ResourceRow } from '../../../../lib/server/network';
+
+export const prerender = false;
+const locale = localeFromParam(Astro.params.lang);
+if (!locale) return new Response(null, { status: 404 });
+const { entries } = await directory(locale);
+const entry = entries.find((e) => e.slug === Astro.params.slug);
+if (!entry) return new Response(null, { status: 404 });
+
+const n = tn(locale);
+const o = n.orgs;
+const f = entry.feature;
+const org = entry.org;
+const caseKey = f?.key === 'desca' ? 'hamid' : null;
+const orgKeys = [f?.key, org ? `org:${org.slug}` : null].filter(Boolean) as string[];
+
+let news: NewsItem[] = [];
+let resources: ResourceRow[] = [];
+try {
+  news = (await listNews()).filter((x) => (x.org_key && orgKeys.includes(x.org_key)) || (caseKey && x.related_case === caseKey));
+  resources = (await listResources()).filter((r) => (org && r.org_id === org.id) || (f && r.feature_key === f.key));
+} catch {
+  /* database unavailable: editorial content still renders */
+}
+
+const contact = {
+  email: org?.public_email ?? f?.contact.email ?? null,
+  phone: org?.public_phone ?? f?.contact.phone ?? null,
+  whatsapp: f?.contact.whatsapp ?? null,
+  url: org?.public_url ?? f?.contact.url ?? null,
+  address: f?.contact.address ?? null,
+};
+const website = org?.website ?? f?.website ?? null;
+const services = org?.services ?? f?.services[locale] ?? '';
+const howToAsk = org?.how_to_ask ?? f?.howToAsk[locale] ?? null;
+const description = `${entry.name} — ${entry.serviceArea}`;
+---
+
+<BaseLayout locale={locale} title={entry.name} description={description.slice(0, 300)} alternates={allAlternates(`${ROUTES.orgs}${entry.slug}/`)}>
+  <article>
+    <header class="page-head">
+      <div class="wrap">
+        <p class="eyebrow"><a href={localePath(locale, ROUTES.orgs)}>{o.title}</a></p>
+        <h1 dir="auto">{entry.name}</h1>
+        <p class="badges">
+          <span class={entry.member ? 'status status--progress' : 'status status--planned'}>{entry.member ? n.common.networkMember : n.common.externalResource}</span>
+          <span>{o.types[entry.type]}</span>
+        </p>
+        <dl class="key-facts">
+          <div><dt>{o.serviceArea}</dt><dd>{entry.serviceArea}</dd></div>
+          <div><dt>{o.eligibility}</dt><dd>{entry.eligibility}</dd></div>
+          <div><dt>{n.common.languages}</dt><dd>{entry.languages.join(', ')}</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap body">
+      <div class="main">
+        {f?.feature && (
+          <section aria-labelledby="feature">
+            <p class="eyebrow">{o.featureTitle}</p>
+            <h2 id="feature">{f.feature.title[locale]}</h2>
+            {f.feature.paragraphs[locale].map((p) => <p>{p}</p>)}
+            <h3>{n.common.sourceAndDate}</h3>
+            <ul class="sources">
+              {f.feature.sources.map((s) => (
+                <li><a href={s.url} hreflang={s.lang}><bdi>{s.label}</bdi></a> · <time datetime={s.date}>{formatDate(s.date, locale)}</time></li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {f?.timeline && (
+          <section aria-labelledby="timeline" class="block">
+            <h2 id="timeline">{f.timeline.title[locale]}</h2>
+            <p class="note">{o.separateTimeline}</p>
+            <ol class="timeline" role="list">
+              {f.timeline.events.map((ev) => (
+                <li>
+                  <p class="date"><time datetime={ev.date}>{formatDate(ev.date, locale)}</time></p>
+                  <div>
+                    <h3>{ev.title[locale]}</h3>
+                    <p>{ev.text[locale]}</p>
+                    <p class="note"><a href={ev.source.url} hreflang={ev.source.lang}><bdi>{ev.source.label}</bdi></a></p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {f?.relatedRedouane && (
+          <p class="related"><a href={localePath(locale, `${ROUTES.redouane}#others`)}>{o.relatedRedouane}</a></p>
+        )}
+
+        {(f?.resources?.length || resources.length > 0) && (
+          <section aria-labelledby="resources" class="block">
+            <h2 id="resources">{o.resources}</h2>
+            <ul class="sources">
+              {f?.resources?.map((r) => <li><a href={r.url} hreflang={r.lang}>{r.title[locale]}</a></li>)}
+              {resources.map((r) => <li><a href={r.url} hreflang={r.lang} dir="auto">{r.title}</a></li>)}
+            </ul>
+          </section>
+        )}
+
+        <section aria-labelledby="updates" class="block">
+          <h2 id="updates">{o.news}</h2>
+          {news.length === 0 ? (
+            <p class="note">{n.newsUi.empty}</p>
+          ) : (
+            <ul class="updates" role="list">
+              {news.map((x) => {
+                const tx = newsText(x, locale);
+                return (
+                  <li>
+                    <p class="date">{n.newsUi.types[x.type]} · <time datetime={x.published_at}>{formatDate(x.published_at, locale)}</time></p>
+                    <h3><a href={localePath(locale, `${ROUTES.news}${x.slug}/`)} lang={tx.lang}>{tx.title}</a></h3>
+                    <p lang={tx.lang}>{tx.summary}</p>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+
+        <JoinInvite locale={locale} />
+      </div>
+
+      <aside class="side" aria-labelledby="contact">
+        <h2 id="contact">{o.contact}</h2>
+        <dl>
+          {howToAsk && <div><dt>{o.howToAsk}</dt><dd dir="auto">{howToAsk}</dd></div>}
+          <div><dt>{o.services}</dt><dd dir="auto">{services}</dd></div>
+          {contact.phone && <div><dt>☎</dt><dd><a href={`tel:${contact.phone.replace(/\s+/g, '')}`} dir="ltr">{contact.phone}</a></dd></div>}
+          {contact.whatsapp && <div><dt>WhatsApp</dt><dd><a href={`https://wa.me/34${contact.whatsapp.replace(/\s+/g, '')}`} dir="ltr">{contact.whatsapp}</a></dd></div>}
+          {contact.email && <div><dt>@</dt><dd><a href={`mailto:${contact.email}`} dir="ltr">{contact.email}</a></dd></div>}
+          {contact.address && <div><dt>⌂</dt><dd dir="ltr">{contact.address}</dd></div>}
+          {contact.url && <div><dt>↗</dt><dd><a href={contact.url} dir="ltr">{new URL(contact.url).hostname}</a></dd></div>}
+          {website && website !== contact.url && <div><dt>{o.website}</dt><dd><a href={website} dir="ltr">{new URL(website).hostname}</a></dd></div>}
+        </dl>
+        {f && <p class="note">{n.common.sourceAndDate}: <time datetime={f.checked}>{formatDate(f.checked, locale)}</time></p>}
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .page-head .eyebrow a {
+    color: inherit;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+    align-items: center;
+    color: var(--pj-ivory-mute);
+  }
+  .key-facts {
+    display: grid;
+    gap: 1rem 2rem;
+    margin: 1.5rem 0 0;
+    max-width: 64rem;
+  }
+  @media (min-width: 48rem) {
+    .key-facts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .key-facts div {
+    border-top: 2px solid var(--pj-ember);
+    padding-top: 0.6rem;
+  }
+  dt {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--pj-ivory);
+  }
+  dd {
+    margin: 0.2rem 0 0;
+    color: var(--pj-ivory-dim);
+  }
+  .body {
+    display: grid;
+    gap: 2.5rem 4rem;
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+  }
+  @media (min-width: 60rem) {
+    .body {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    }
+  }
+  .main > section > p,
+  .timeline p,
+  .updates p {
+    color: var(--pj-ivory-dim);
+    max-width: var(--measure);
+  }
+  .block {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+  .note {
+    color: var(--pj-ivory-mute) !important;
+    font-size: 0.92rem;
+  }
+  .sources,
+  .updates,
+  .timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .sources li {
+    margin-bottom: 0.5rem;
+  }
+  .timeline li,
+  .updates li {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--pj-line);
+  }
+  @media (min-width: 40rem) {
+    .timeline li {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+  }
+  .timeline h3,
+  .updates h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+  }
+  .date {
+    color: var(--pj-ivory-mute);
+    font-size: 0.92rem;
+    margin: 0;
+  }
+  .related {
+    margin-top: 1.5rem;
+    font-weight: 700;
+  }
+  .side {
+    align-self: start;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    border: 1px solid var(--pj-line);
+    background: var(--pj-black-2);
+  }
+  .side h2 {
+    font-size: 1.3rem;
+  }
+  .side dl div + div {
+    margin-top: 0.8rem;
+  }
+</style>

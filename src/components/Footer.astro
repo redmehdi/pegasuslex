@@ -1,5 +1,5 @@
 ---
-import { ROUTES, localePath, t, type Locale } from '../i18n';
+import { ROUTES, localePath, t, tn, type Locale } from '../i18n';
 import Logo from './Logo.astro';
 import NewsletterForm from './NewsletterForm.astro';
 
@@ -9,10 +9,13 @@ interface Props {
 const { locale } = Astro.props;
 const ui = t(locale);
 const year = new Date().getFullYear();
+const nn = tn(locale).nav;
 const links = [
-  { path: ROUTES.story, label: ui.nav.story },
-  { path: ROUTES.initiatives, label: ui.nav.initiatives },
-  { path: ROUTES.directory, label: ui.nav.directory },
+  { path: ROUTES.support, label: nn.support },
+  { path: ROUTES.redouane, label: nn.redouane },
+  { path: ROUTES.network, label: nn.network },
+  { path: ROUTES.news, label: nn.news },
+  { path: ROUTES.about, label: nn.about },
   { path: ROUTES.manifesto, label: ui.nav.manifesto },
   { path: ROUTES.participate, label: ui.nav.participate },
   { path: ROUTES.privacy, label: ui.nav.privacy },

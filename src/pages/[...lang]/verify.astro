@@ -1,0 +1,50 @@
+---
+/** Email verification for network applications (GET shows a button, POST verifies). */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ROUTES, localeFromParam, localePath, tn } from '../../i18n';
+import { parseToken, verifyToken } from '../../lib/server/network';
+
+export const prerender = false;
+const locale = localeFromParam(Astro.params.lang);
+if (!locale) return new Response(null, { status: 404 });
+const f = tn(locale).flow;
+let token = Astro.url.searchParams.get('token');
+let state: 'ask' | 'done' | 'invalid' | 'error' = parseToken(token) ? 'ask' : 'invalid';
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData().catch(() => null);
+  token = String(form?.get('token') ?? '');
+  try {
+    state = (await verifyToken(token)) ? 'done' : 'invalid';
+  } catch {
+    state = 'error';
+  }
+}
+Astro.response.headers.set('cache-control', 'no-store');
+Astro.response.headers.set('referrer-policy', 'no-referrer');
+---
+
+<BaseLayout locale={locale} title={f.verifiedTitle} noindex>
+  <section class="section">
+    <div class="wrap narrow">
+      {state === 'ask' && (
+        <>
+          <h1>{f.verifyButton}</h1>
+          <p class="lede">{f.verifyAsk}</p>
+          <form method="post"><input type="hidden" name="token" value={token} /><button class="btn btn--primary" type="submit">{f.verifyButton}</button></form>
+        </>
+      )}
+      {state === 'done' && (<><h1>{f.verifiedTitle}</h1><p class="lede">{f.verifiedText}</p><a class="btn btn--ghost" href={localePath(locale, ROUTES.network)}>{tn(locale).network.eyebrow}</a></>)}
+      {state === 'invalid' && (<><h1>{f.invalidLink}</h1></>)}
+      {state === 'error' && (<><h1>{tn(locale).messages.unavailable}</h1></>)}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .narrow {
+    max-width: 44rem;
+  }
+  .lede {
+    margin-bottom: 2rem;
+  }
+</style>

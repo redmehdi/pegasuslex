@@ -1,0 +1,59 @@
+---
+import AdminLayout from '../../../components/AdminLayout.astro';
+import AdminNewsFields from '../../../components/AdminNewsFields.astro';
+import { currentEditor } from '../../../lib/server/editors';
+import { allNewsForEditors, insertNews, saveTranslations, NEWS_TYPES, CASES, type NewsItem } from '../../../lib/server/network';
+
+export const prerender = false;
+Astro.response.headers.set('cache-control', 'no-store');
+let editor = null;
+let items: NewsItem[] = [];
+let error = '';
+try {
+  editor = await currentEditor(Astro.cookies);
+  if (!editor) return Astro.redirect('/admin/', 303);
+  if (Astro.request.method === 'POST') {
+    const form = await Astro.request.formData();
+    const g = (k: string) => String(form.get(k) ?? '').trim();
+    const lang = (['en', 'fr', 'es', 'ar'] as const).find((l) => g(`title_${l}`) && g(`summary_${l}`));
+    const type = g('type');
+    const rc = g('related_case');
+    if (!lang || !g('source_url').startsWith('http') || !/^\d{4}-\d{2}-\d{2}$/.test(g('published_at'))) {
+      error = 'A source URL, a date and at least one title + summary are required.';
+    } else {
+      const { id } = await insertNews({
+        type: (NEWS_TYPES as readonly string[]).includes(type) ? (type as NewsItem['type']) : 'news',
+        territory: g('territory'), source_name: g('source_name'), source_url: g('source_url'), published_at: g('published_at'),
+        lang, title: g(`title_${lang}`), summary: g(`summary_${lang}`), body: g(`body_${lang}`) || null,
+        related_case: (CASES as readonly string[]).includes(rc) ? rc : null, org_key: g('org_key') || null,
+        status: form.get('publish') === 'on' ? 'published' : 'pending_review', submitted_by_org: null, editor: editor.name,
+      });
+      await saveTranslations(id, form);
+      return Astro.redirect(`/admin/news/${id}/?saved=1`, 303);
+    }
+  }
+  items = await allNewsForEditors();
+} catch (err) {
+  error = `Database error: ${(err as Error).message}`;
+}
+---
+
+<AdminLayout title="News">
+  <h1>News & reports</h1>
+  {error && <p class="err">{error}</p>}
+  <table>
+    <thead><tr><th>Date</th><th>Title</th><th>Type</th><th>Status</th><th>Languages</th></tr></thead>
+    <tbody>
+      {items.map((n) => {
+        const tr = n.translations[n.original_lang] ?? Object.values(n.translations)[0];
+        return <tr><td>{n.published_at}</td><td dir="auto"><a href={`/admin/news/${n.id}/`}>{tr?.title}</a></td><td>{n.type}</td><td>{n.status}</td><td>{Object.keys(n.translations).join(', ')}</td></tr>;
+      })}
+    </tbody>
+  </table>
+  <h2>New sourced update</h2>
+  <form method="post" class="card">
+    <AdminNewsFields />
+    <label><input type="checkbox" name="publish" checked /> Publish now (otherwise saved for review)</label>
+    <p><button class="ok" type="submit">Save</button></p>
+  </form>
+</AdminLayout>

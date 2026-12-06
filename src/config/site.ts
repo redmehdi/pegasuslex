@@ -42,9 +42,20 @@ export const ADSENSE = {
   homeMultiplexSlot: '3198741807',
 } as const;
 
-/** Pages that never load ads: the founder's story and its stories, forms, results, policies. */
+/**
+ * Pages that never load ads, in any language: support guides, registrations and
+ * personal submissions, the founder feature, editorial tools and policies.
+ */
 export const AD_EXCLUDED_PATHS = [
   '/our-story/',
+  '/redouane/',
+  '/about/why-we-created-pegasus/',
+  '/support/',
+  '/network/',
+  '/news/submit/',
+  '/verify/',
+  '/manage/',
+  '/admin/',
   '/participate/',
   '/newsletter/',
   '/form-error/',

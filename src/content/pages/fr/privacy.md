@@ -44,6 +44,13 @@ Dans une base de données MySQL chez l’hébergeur web de Pegasus Justice (Host
 
 Certaines pages affichent des annonces de **Google AdSense**. Sur ces pages, Google (Google Ireland Limited) reçoit des données techniques de votre navigateur, comme votre adresse IP, et peut utiliser des cookies, selon les choix que vous faites dans le message de consentement de Google. Google traite ces données sous sa propre responsabilité, comme l’expliquent sa [politique de confidentialité](https://policies.google.com/privacy?hl=fr) et la page [comment Google utilise les informations des sites qui utilisent ses services](https://policies.google.com/technologies/partner-sites?hl=fr). Les données que vous nous envoyez par nos formulaires ne sont jamais transmises à Google ni utilisées à des fins publicitaires. La page d’inscription n’affiche jamais d’annonces. Détails dans la [politique relative aux cookies](/fr/cookies/).
 
+## Réseau Pegasus (organisations, avocats, demandes d’aide)
+
+- **Ce que nous collectons :** les informations que vous choisissez de publier (nom, zone d’intervention, langues, services, conditions, contact public) et des informations privées utilisées uniquement par nos éditeurs : nom et courriel du représentant, barreau et numéro d’inscription d’un avocat, courriel d’un organisateur.
+- **Ce qui est public :** uniquement les champs indiqués comme publics dans chaque formulaire. Les informations privées ne sont jamais affichées.
+- **Réponses aux demandes :** lorsque vous répondez à une demande, votre nom, votre courriel et votre message sont transmis en privé à l’organisateur et conservés afin de pouvoir traiter d’éventuels abus.
+- **Durée :** les fiches publiées restent en ligne jusqu’à leur retrait via votre lien privé. Les demandes non vérifiées sont supprimées après 30 jours ; les réponses après 12 mois.
+
 ## Vos droits
 
 Vous pouvez demander à accéder à vos données, à les rectifier ou à les supprimer, à en limiter l’usage ou à vous y opposer, ou à les recevoir dans un format portable. Chaque lettre d’information contient un lien de désinscription. Si vous estimez que nous n’avons pas traité vos données correctement, vous pouvez saisir l’autorité de protection des données compétente.

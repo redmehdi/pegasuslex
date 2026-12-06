@@ -30,6 +30,10 @@ Las tipografías se sirven desde nuestro propio servidor. El botón «Compartir 
 
 La entrevista sobre la Barceloneta usa el [reproductor de YouTube con el modo de privacidad mejorada](https://support.google.com/youtube/answer/171780?hl=es). Tu navegador se conecta a YouTube si eliges cargar el reproductor. YouTube gestiona la reproducción y puede mostrar anuncios no personalizados dentro del reproductor.
 
+## Cookie de sesión del equipo editorial
+
+Solo las personas del equipo editorial que inician sesión en el panel de revisión (/admin) reciben una cookie de sesión estrictamente necesaria, limitada a esa zona y que se elimina al cerrar sesión o a las 12 horas. Las personas que visitan el sitio nunca la reciben.
+
 ## Registros del servidor
 
 Como cualquier web, nuestro proveedor de alojamiento puede conservar registros técnicos habituales (por ejemplo, la hora de una petición y la dirección IP) por seguridad y para mantener el servicio. No son cookies y no se usan para perfilar a los visitantes.

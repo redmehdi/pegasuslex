@@ -1,0 +1,67 @@
+---
+import JoinFormShell from '../../../../components/JoinFormShell.astro';
+import Field from '../../../../components/Field.astro';
+import { ROUTES, localeStaticPaths, tn, type Locale } from '../../../../i18n';
+import { COUNTRIES, countryName } from '../../../../lib/display';
+import { FEATURES } from '../../../../data/network-features';
+import { PROFILE_TYPES } from '../../../../lib/server/network';
+
+export const prerender = true;
+export const getStaticPaths = localeStaticPaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const n = tn(locale);
+const F = n.orgForm;
+const opt = n.common.optional;
+const countries = COUNTRIES.map((c) => ({ value: c, label: c === 'XX' ? '…' : countryName(c, locale) }));
+---
+
+<JoinFormShell locale={locale} neutralPath={ROUTES.joinOrg} title={F.title} intro={n.invite.text} action="/api/network/organisation" submit={F.submit}>
+  <Field name="name" label={F.name} required max={160} />
+  <div class="form-row form-row--2">
+    <Field name="profile_type" label={F.type} required options={PROFILE_TYPES.map((t) => ({ value: t, label: n.orgs.types[t] }))} />
+    <Field name="org_website" label={F.website} type="url" max={300} optional={opt} placeholder="https://" />
+  </div>
+  <div class="form-row form-row--2">
+    <Field name="country" label={F.country} required options={countries} />
+    <Field name="region" label={F.region} max={80} optional={opt} />
+  </div>
+  <Field name="city" label={F.city} max={80} optional={opt} />
+  <Field name="service_area" label={F.serviceArea} required max={300} />
+  <Field name="languages" label={F.languages} required max={200} placeholder="Español, العربية, Français…" />
+  <Field name="services" label={F.services} type="textarea" required max={2000} />
+  <Field name="eligibility" label={F.eligibility} type="textarea" required max={2000} />
+  <Field name="how_to_ask" label={F.howToAsk} type="textarea" max={2000} optional={opt} />
+  <fieldset class="group">
+    <legend>{n.orgs.contact}</legend>
+    <p class="private-note">{n.common.publicNote}</p>
+    <div class="form-row form-row--2">
+      <Field name="public_email" label={F.publicEmail} type="email" max={254} optional={opt} />
+      <Field name="public_phone" label={F.publicPhone} type="tel" max={40} optional={opt} />
+    </div>
+    <Field name="public_url" label={F.publicUrl} type="url" max={300} optional={opt} placeholder="https://" />
+  </fieldset>
+  <fieldset class="group">
+    <legend>{n.orgs.resources}</legend>
+    <div class="form-row form-row--2">
+      <Field name="resource_title" label={F.resourceTitle} max={200} optional={opt} />
+      <Field name="resource_url" label={F.resourceUrl} type="url" max={300} optional={opt} placeholder="https://" />
+    </div>
+  </fieldset>
+  <Field name="feature_key" label={F.featureClaim} options={[{ value: '', label: F.featureNone }, ...FEATURES.map((f) => ({ value: f.key, label: f.name }))]} />
+  <fieldset class="group">
+    <legend>{F.repTitle}</legend>
+    <p class="private-note">{n.common.privateNote} {F.repNote}</p>
+    <div class="form-row form-row--2">
+      <Field name="rep_name" label={F.repName} required max={120} />
+      <Field name="rep_role" label={F.repRole} max={120} optional={opt} />
+    </div>
+    <Field name="rep_email" label={F.repEmail} type="email" required max={254} />
+    <div class="field">
+      <label class="check"><input type="checkbox" name="authorised" required /><span>{F.authorised}</span></label>
+      <p class="field-error" data-error-for="authorised" hidden></p>
+    </div>
+  </fieldset>
+</JoinFormShell>

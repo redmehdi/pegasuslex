@@ -17,7 +17,9 @@
     "db:migrate": "node scripts/db.mjs migrate",
     "db:check": "node scripts/db.mjs check",
     "db:cleanup": "node scripts/db.mjs cleanup",
-    "astro": "astro"
+    "astro": "astro",
+    "editor:create": "node scripts/editor.mjs",
+    "db:seed": "node scripts/seed.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.15",

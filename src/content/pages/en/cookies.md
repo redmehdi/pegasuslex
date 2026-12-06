@@ -30,6 +30,10 @@ The fonts are served from our own server. The “Share on WhatsApp” button is 
 
 The Barceloneta interview uses [YouTube’s privacy-enhanced player](https://support.google.com/youtube/answer/171780?hl=en). Your browser connects to YouTube when you choose to load the player. YouTube handles video playback and may show non-personalised ads inside the player.
 
+## Editors’ session cookie
+
+Only members of our editorial team who sign in to the review dashboard (/admin) receive one strictly necessary session cookie, limited to that area and deleted when they sign out or after 12 hours. Visitors never receive it.
+
 ## Server logs
 
 Like any website, our hosting provider may keep standard technical logs (such as the time of a request and the IP address) for security and to keep the service running. These are not cookies and are not used to profile visitors.

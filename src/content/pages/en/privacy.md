@@ -44,6 +44,13 @@ In a MySQL database at the web host of Pegasus Justice (Hostinger), which acts a
 
 Some pages show ads from **Google AdSense**. On those pages, Google (Google Ireland Limited) receives technical data from your browser, such as your IP address, and may use cookies, according to the choices you make in Google’s consent message. Google processes that data under its own responsibility, as explained in its [privacy policy](https://policies.google.com/privacy) and in [how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites). The data you send us through our forms is never shared with Google or used for advertising. The registration page never shows ads. Details in the [cookie policy](/cookies/).
 
+## Pegasus Network (organisations, lawyers, requests for help)
+
+- **What we collect:** the details you choose to publish (name, service area, languages, services, eligibility, public contact) and private details used only by our editors: the representative’s name and email, a lawyer’s professional register and registration number, and an organiser’s email.
+- **What is public:** only the fields marked as public on each form. Private details are never shown on the site.
+- **Responses to requests:** when you respond to a request, your name, email and message are sent privately to the organiser and stored so we can deal with abuse.
+- **How long:** published listings stay until you withdraw them with your private link. Unverified applications are deleted after 30 days; responses after 12 months.
+
 ## Your rights
 
 You can ask to access, correct or delete your data, to restrict or object to its use, or to receive it in a portable format. Every newsletter email includes a link to unsubscribe. If you believe we have not handled your data properly, you can complain to the competent data protection authority.

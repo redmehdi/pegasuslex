@@ -3,17 +3,28 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import InitiativeList from '../../components/InitiativeList.astro';
 import { ADSENSE, adsAllowed } from '../../config/site';
-import { ROUTES, allAlternates, localePath, localeStaticPaths, t, type Locale } from '../../i18n';
+import { ROUTES, allAlternates, localeFromParam, localePath, t, tn } from '../../i18n';
 import { getPage } from '../../lib/content';
+import { formatDate } from '../../lib/display';
+import { listNews, listOpportunities, newsText, type NewsItem, type OppRow } from '../../lib/server/network';
 
-export const prerender = true;
-export const getStaticPaths = localeStaticPaths;
-interface Props {
-  locale: Locale;
-}
-const { locale } = Astro.props;
+// Server-rendered: the homepage shows the latest approved news item and open request.
+export const prerender = false;
+const locale = localeFromParam(Astro.params.lang);
+if (!locale) return new Response(null, { status: 404 });
 const ui = t(locale);
 const h = ui.home;
+const nh = tn(locale).home;
+const nu = tn(locale).newsUi;
+let latest: NewsItem | null = null;
+let opp: OppRow | null = null;
+try {
+  latest = (await listNews())[0] ?? null;
+  opp = (await listOpportunities()).find((o) => o.status === 'open') ?? null;
+} catch {
+  /* database unavailable: show editorial fallbacks */
+}
+const latestText = latest ? newsText(latest, locale) : null;
 const barcelona = await getPage('barceloneta', locale);
 const to = (p: string) => localePath(locale, p);
 const join = to(`${ROUTES.participate}#register`);
@@ -24,10 +35,62 @@ const join = to(`${ROUTES.participate}#register`);
     eyebrow={h.eyebrow}
     title={h.title}
     subtitle={h.subtitle}
-    primary={{ href: join, label: h.ctaPrimary }}
-    secondary={{ href: to(ROUTES.story), label: h.ctaSecondary }}
+    primary={{ href: to(ROUTES.support), label: nh.findSupport }}
+    secondary={{ href: to(ROUTES.join), label: nh.joinNetwork }}
     artLabel={h.artLabel}
   />
+
+  <section class="section section--tint features" aria-label={nh.featureEyebrow}>
+    <div class="wrap">
+      <article class="lead-feature">
+        <p class="eyebrow">{nh.featureEyebrow}</p>
+        <h2><a href={to(ROUTES.redouane)}>{nh.featureTitle}</a></h2>
+        <p>{nh.featureText}</p>
+        <a class="btn btn--primary" href={to(ROUTES.redouane)}>{nh.featureCta}</a>
+      </article>
+      <ul class="trio" role="list">
+        <li>
+          <p class="eyebrow">{nh.guideEyebrow}</p>
+          <h3><a href={to(ROUTES.guideSpain)}>{nh.guideTitle}</a></h3>
+          <p>{nh.guideText}</p>
+          <a class="more" href={to(ROUTES.guideSpain)}>{nh.guideCta}</a>
+        </li>
+        <li>
+          <p class="eyebrow">{nh.newsEyebrow}</p>
+          {latest && latestText ? (
+            <>
+              <h3><a href={to(`${ROUTES.news}${latest.slug}/`)} lang={latestText.lang} dir="auto">{latestText.title}</a></h3>
+              <p class="meta">{nu.types[latest.type]} · <time datetime={latest.published_at}>{formatDate(latest.published_at, locale)}</time></p>
+              <p lang={latestText.lang} dir="auto">{latestText.summary}</p>
+              <a class="more" href={to(`${ROUTES.news}${latest.slug}/`)}>{nh.newsCta}</a>
+            </>
+          ) : (
+            <>
+              <h3><a href={to(ROUTES.news)}>{nu.title}</a></h3>
+              <p>{nu.lede}</p>
+              <a class="more" href={to(ROUTES.news)}>{nh.allNews}</a>
+            </>
+          )}
+        </li>
+        <li>
+          <p class="eyebrow">{nh.contributeEyebrow}</p>
+          {opp ? (
+            <>
+              <h3><a href={to(`${ROUTES.board}${opp.id}/`)} dir="auto">{opp.title}</a></h3>
+              <p class="meta" dir="auto">{opp.org_name} · {opp.location} · {opp.time_needed}</p>
+              <a class="more" href={to(`${ROUTES.board}${opp.id}/`)}>{tn(locale).board.respond}</a>
+            </>
+          ) : (
+            <>
+              <h3><a href={to(ROUTES.board)}>{nh.contributeFallbackTitle}</a></h3>
+              <p>{nh.contributeFallbackText}</p>
+              <a class="more" href={to(ROUTES.join)}>{nh.contributeCta}</a>
+            </>
+          )}
+        </li>
+      </ul>
+    </div>
+  </section>
 
   <section class="section why" aria-labelledby="why">
     <div class="wrap two-col">
@@ -37,7 +100,7 @@ const join = to(`${ROUTES.participate}#register`);
         <p>{h.whyP1}</p>
         <p>{h.whyP2}</p>
         <p><a href={to(ROUTES.story)}>{h.whyLink}</a></p>
-        <p><a href={to(ROUTES.barcelona)}>{barcelona.data.title}</a></p>
+        <p><a href={to(ROUTES.redouane)}>{barcelona.data.title}</a></p>
       </div>
     </div>
   </section>
@@ -93,6 +156,54 @@ const join = to(`${ROUTES.participate}#register`);
       gap: 4rem;
       align-items: start;
     }
+  }
+  .lead-feature {
+    max-width: 52rem;
+    margin-bottom: 2.5rem;
+  }
+  .lead-feature h2 a {
+    text-decoration: none;
+  }
+  .lead-feature p {
+    color: var(--pj-ivory-dim);
+    font-size: clamp(1.1rem, 0.5vw + 1rem, 1.25rem);
+  }
+  .trio {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--pj-line);
+    border: 1px solid var(--pj-line);
+  }
+  @media (min-width: 56rem) {
+    .trio {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .trio li {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    background: var(--pj-black);
+  }
+  .trio h3 {
+    font-size: 1.35rem;
+  }
+  .trio h3 a {
+    text-decoration: none;
+  }
+  .trio p {
+    color: var(--pj-ivory-dim);
+  }
+  .trio .meta {
+    color: var(--pj-ivory-mute);
+    font-size: 0.9rem;
+  }
+  .trio .more {
+    margin-top: auto;
+    font-weight: 700;
   }
   .origin-lead {
     font-family: var(--font-display);

@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import JoinInvite from '../../../components/JoinInvite.astro';
+import { ROUTES, allAlternates, localePath, localeStaticPaths, tn, type Locale } from '../../../i18n';
+
+export const prerender = true;
+export const getStaticPaths = localeStaticPaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const n = tn(locale).network;
+const to = (p: string) => localePath(locale, p);
+const cards = [
+  { href: to(ROUTES.orgs), title: n.orgsTitle, text: n.orgsText },
+  { href: to(ROUTES.lawyers), title: n.lawyersTitle, text: n.lawyersText },
+  { href: to(ROUTES.board), title: n.boardTitle, text: n.boardText },
+  { href: to(ROUTES.join), title: n.joinTitle, text: n.joinText },
+];
+---
+
+<BaseLayout locale={locale} title={n.eyebrow} description={n.lede} alternates={allAlternates(ROUTES.network)}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">{n.eyebrow}</p>
+      <h1>{n.title}</h1>
+      <p class="lede">{n.lede}</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <ul class="cards" role="list">
+        {cards.map((c) => <li><a href={c.href}><h2>{c.title}</h2><p>{c.text}</p></a></li>)}
+      </ul>
+      <JoinInvite locale={locale} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--pj-line);
+    border: 1px solid var(--pj-line);
+  }
+  @media (min-width: 48rem) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .cards a {
+    display: block;
+    height: 100%;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--pj-black);
+    text-decoration: none;
+  }
+  .cards a:hover,
+  .cards a:focus-visible {
+    background: var(--pj-black-2);
+  }
+  .cards h2 {
+    font-size: clamp(1.35rem, 1vw + 1rem, 1.7rem);
+  }
+  .cards p {
+    color: var(--pj-ivory-dim);
+    margin: 0;
+  }
+</style>

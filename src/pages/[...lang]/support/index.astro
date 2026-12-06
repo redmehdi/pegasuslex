@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { ROUTES, allAlternates, localePath, localeStaticPaths, tn, type Locale } from '../../../i18n';
+import { CEDRE_URL } from '../../../data/network-features';
+
+export const prerender = true;
+export const getStaticPaths = localeStaticPaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = tn(locale).support;
+const to = (p: string) => localePath(locale, p);
+const cards = [
+  { href: to(ROUTES.guideSpain), title: s.guideTitle, text: s.guideText },
+  { href: to(ROUTES.orgs), title: s.orgsTitle, text: s.orgsText },
+  { href: to(ROUTES.lawyers), title: s.lawyersTitle, text: s.lawyersText },
+];
+---
+
+<BaseLayout locale={locale} title={s.eyebrow} description={s.lede} alternates={allAlternates(ROUTES.support)}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">{s.eyebrow}</p>
+      <h1>{s.title}</h1>
+      <p class="lede">{s.lede}</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <ul class="cards" role="list">
+        {cards.map((c) => (
+          <li><a href={c.href}><h2>{c.title}</h2><p>{c.text}</p><span class="arrow" aria-hidden="true">→</span></a></li>
+        ))}
+      </ul>
+      <aside class="notice urgent" aria-labelledby="urgent">
+        <h2 id="urgent">{s.urgentTitle}</h2>
+        <p>{s.urgentText}</p>
+        <p><a href="tel:021" dir="ltr">021</a> · <a href="https://wa.me/34628860507" dir="ltr">WhatsApp 628 860 507</a> · <a href={CEDRE_URL} hreflang="es">CEDRE</a></p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cards {
+    list-style: none;
+    margin: 0 0 2.5rem;
+    padding: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--pj-line);
+    border: 1px solid var(--pj-line);
+  }
+  @media (min-width: 56rem) {
+    .cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .cards a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--pj-black);
+    text-decoration: none;
+  }
+  .cards a:hover,
+  .cards a:focus-visible {
+    background: var(--pj-black-2);
+  }
+  .cards h2 {
+    font-size: clamp(1.35rem, 1vw + 1rem, 1.7rem);
+  }
+  .cards p {
+    color: var(--pj-ivory-dim);
+    flex: 1;
+  }
+  .arrow {
+    color: var(--pj-ember-bright);
+    font-size: 1.3rem;
+  }
+  :global([dir='rtl']) .arrow {
+    display: inline-block;
+    transform: scaleX(-1);
+  }
+  .urgent h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+  }
+</style>

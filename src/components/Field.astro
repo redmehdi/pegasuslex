@@ -1,0 +1,68 @@
+---
+/** One form field with label, optional hint and an error slot used by scripts/forms.ts. */
+interface Props {
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'url' | 'tel' | 'date' | 'textarea';
+  required?: boolean;
+  max?: number;
+  hint?: string;
+  optional?: string;
+  options?: readonly { value: string; label: string }[];
+  multiple?: boolean;
+  placeholder?: string;
+  value?: string | null;
+  checkedValues?: readonly string[];
+}
+const { name, label, type = 'text', required = false, max, hint, optional, options, multiple, placeholder, value, checkedValues = [] } = Astro.props;
+const id = `f-${name}`;
+const ltr = type === 'email' || type === 'url' || type === 'tel';
+---
+
+{
+  options && multiple ? (
+    <fieldset class="field checks">
+      <legend>{label}{optional && <span class="optional"> {optional}</span>}</legend>
+      <div class="check-grid">
+        {options.map((o) => (
+          <label class="check"><input type="checkbox" name={name} value={o.value} checked={checkedValues.includes(o.value)} /><span>{o.label}</span></label>
+        ))}
+      </div>
+      <p class="field-error" data-error-for={name} hidden></p>
+    </fieldset>
+  ) : (
+    <div class="field">
+      <label for={id}>{label}{optional && <span class="optional"> {optional}</span>}</label>
+      {options ? (
+        <select class="input" id={id} name={name} required={required}>
+          <option value="" disabled={required} selected={!value}>—</option>
+          {options.map((o) => <option value={o.value} selected={o.value === value}>{o.label}</option>)}
+        </select>
+      ) : type === 'textarea' ? (
+        <textarea class="input" id={id} name={name} required={required} maxlength={max} placeholder={placeholder}>{value ?? ''}</textarea>
+      ) : (
+        <input class="input" id={id} name={name} type={type} required={required} maxlength={max} placeholder={placeholder} dir={ltr ? 'ltr' : undefined} value={value ?? undefined} />
+      )}
+      {hint && <p class="help">{hint}</p>}
+      <p class="field-error" data-error-for={name} hidden></p>
+    </div>
+  )
+}
+
+<style>
+  .checks {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .checks legend {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+  }
+  .check-grid {
+    display: grid;
+    gap: 0.4rem 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  }
+</style>
