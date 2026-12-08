@@ -18,6 +18,7 @@ const nav = [
   { path: ROUTES.network, label: nn.network, match: [ROUTES.network] },
   { path: ROUTES.news, label: nn.news, match: [ROUTES.news] },
   { path: ROUTES.about, label: nn.about, match: [ROUTES.about, ROUTES.initiatives, ROUTES.manifesto, ROUTES.story] },
+  { path: ROUTES.contact, label: nn.contact, match: [ROUTES.contact] },
 ];
 
 const current = splitPath(Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`).path;

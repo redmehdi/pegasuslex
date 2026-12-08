@@ -69,6 +69,7 @@ const article = {
           {orgSlug && <>{item.related_case && ' · '}<a href={localePath(locale, `${ROUTES.orgs}${orgSlug}/`)}>{feature?.name ?? orgSlug}</a></>}
         </p>
       )}
+      <p class="report">{n.contact.newsPrompt} <a href={`${localePath(locale, ROUTES.contact)}#correction`}>{n.contact.newsCta}</a></p>
       {revisions.length > 0 && (
         <section class="revisions" aria-labelledby="revisions">
           <h2 id="revisions">{u.corrections}</h2>
@@ -80,6 +81,10 @@ const article = {
 </BaseLayout>
 
 <style>
+  .report {
+    color: var(--pj-ivory-mute);
+    font-size: 0.95rem;
+  }
   .page-head .eyebrow a {
     color: inherit;
   }

@@ -1,6 +1,12 @@
 ---
+/**
+ * Contact hub: the one place that explains how to reach Pegasus Justice and for what.
+ * Other pages link here (header, footer, about, news corrections, privacy) — often to
+ * a topic anchor such as #correction or #privacy — instead of repeating the details.
+ */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SITE } from '../../config/site';
+import ContactEmail from '../../components/ContactEmail.astro';
+import { SITE, mailto } from '../../config/site';
 import { ROUTES, allAlternates, localePath, localeStaticPaths, tn, type Locale } from '../../i18n';
 
 export const prerender = true;
@@ -11,7 +17,23 @@ interface Props {
 const { locale } = Astro.props;
 const c = tn(locale).contact;
 const to = (p: string) => localePath(locale, p);
-const email = SITE.contactEmail;
+const subject = (s: string) => `${s} — ${SITE.name}`;
+const register = to(`${ROUTES.participate}#register`);
+
+interface Topic { id: string; title: string; text: string; cta: string; href: string; extra?: { href: string; label: string } }
+// Email topics fall back to the registration form when no address is configured.
+const topics: Topic[] = [
+  { id: 'general', ...c.topics.general, href: mailto(subject(c.topics.general.subject)) ?? register },
+  { id: 'correction', ...c.topics.correction, href: mailto(subject(c.topics.correction.subject)) ?? register },
+  { id: 'story', ...c.topics.story, href: register },
+  { id: 'network', ...c.topics.network, href: to(ROUTES.join) },
+  {
+    id: 'privacy',
+    ...c.topics.privacy,
+    href: mailto(subject(c.topics.privacy.subject)) ?? to(ROUTES.privacy),
+    extra: { href: to(ROUTES.privacy), label: c.privacyLink },
+  },
+];
 ---
 
 <BaseLayout locale={locale} title={c.title} description={c.lede} alternates={allAlternates(ROUTES.contact)} pageType="ContactPage">
@@ -22,55 +44,105 @@ const email = SITE.contactEmail;
       <p class="lede">{c.lede}</p>
     </div>
   </header>
+
   <section class="section">
-    <div class="wrap narrow">
-      {
-        email ? (
-          <dl class="contact">
-            <dt>{c.emailLabel}</dt>
-            <dd><a href={`mailto:${email}`} dir="ltr">{email}</a></dd>
-          </dl>
-          <p>{c.emailNote}</p>
-        ) : (
+    <div class="wrap">
+      <div class="narrow">
+      <div class="address">
+        <ContactEmail>
           <p>{c.noEmail}</p>
-        )
-      }
-      <p class="note">{c.urgentNote}</p>
-      <p class="actions">
+        </ContactEmail>
+        {SITE.contactEmail && <p class="address-note">{c.emailNote}</p>}
+      </div>
+
+      <h2 class="topics-title">{c.topicsTitle}</h2>
+      <ul class="topics" role="list">
+        {
+          topics.map((tp) => (
+            <li id={tp.id}>
+              <h3>{tp.title}</h3>
+              <p>{tp.text}</p>
+              <p class="topic-actions">
+                <a class="more" href={tp.href}>{tp.cta}</a>
+                {tp.extra && <a class="more" href={tp.extra.href}>{tp.extra.label}</a>}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <aside class="urgent" aria-labelledby="urgent-title">
+        <h2 id="urgent-title">{c.urgentTitle}</h2>
+        <p>{c.urgentNote}</p>
         <a class="btn btn--primary" href={to(ROUTES.support)}>{c.supportCta}</a>
-        <a class="btn btn--ghost" href={to(ROUTES.join)}>{c.joinCta}</a>
-        <a class="btn btn--ghost" href={to(`${ROUTES.participate}#register`)}>{c.participateCta}</a>
-      </p>
+      </aside>
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
   .narrow {
-    max-width: 44rem;
+    max-width: 46rem;
   }
-  .contact {
-    margin: 0 0 1rem;
-  }
-  .contact dt {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--pj-ivory-mute);
-  }
-  .contact dd {
-    margin: 0.25rem 0 0;
+  .address {
     font-size: 1.35rem;
+    margin-bottom: 2.5rem;
   }
-  .note {
+  .address-note {
+    font-size: 1rem;
     color: var(--pj-ivory-dim);
-    border-inline-start: 2px solid var(--pj-line);
-    padding-inline-start: 1rem;
+    margin-top: 0.5rem;
   }
-  .actions {
+  .topics-title {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+  .topics {
+    list-style: none;
+    margin: 0 0 2.5rem;
+    padding: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--pj-line);
+    border: 1px solid var(--pj-line);
+  }
+  .topics li {
+    background: var(--pj-black);
+    padding: 1.25rem 1.4rem;
+    scroll-margin-top: 6rem;
+  }
+  .topics li:target {
+    outline: 2px solid var(--pj-ember);
+    outline-offset: -2px;
+  }
+  .topics h3 {
+    font-size: 1.25rem;
+    margin: 0 0 0.35rem;
+  }
+  .topics p {
+    margin: 0;
+    color: var(--pj-ivory-dim);
+  }
+  .more {
+    font-weight: 700;
+  }
+  .topic-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 2rem;
+    gap: 0.4rem 1.5rem;
+    margin-top: 0.6rem !important;
+  }
+  .urgent {
+    border-inline-start: 2px solid var(--pj-line);
+    padding-inline-start: 1.25rem;
+  }
+  .urgent h2 {
+    font-size: 1.2rem;
+    margin: 0 0 0.4rem;
+  }
+  .urgent p {
+    color: var(--pj-ivory-dim);
+    margin: 0 0 1rem;
   }
 </style>

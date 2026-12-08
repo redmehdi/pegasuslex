@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../config/site';
+import ContactEmail from './ContactEmail.astro';
 import { ROUTES, localePath, t, tn, type Locale } from '../i18n';
 import Logo from './Logo.astro';
 import NewsletterForm from './NewsletterForm.astro';
@@ -32,9 +32,7 @@ const links = [
     <div>
       <p class="brand"><Logo /> <span dir="ltr" lang="en">Pegasus Justice</span></p>
       <p class="tag">{ui.footer.tagline}</p>
-      {SITE.contactEmail && (
-        <p class="mail"><a href={`mailto:${SITE.contactEmail}`} dir="ltr">{SITE.contactEmail}</a></p>
-      )}
+      <p class="mail"><ContactEmail /></p>
     </div>
     <nav aria-label={ui.a11y.footerNav}>
       <ul>
@@ -81,6 +79,9 @@ const links = [
   }
   .mail {
     margin-top: 0.75rem;
+  }
+  .mail:empty {
+    display: none;
   }
   ul {
     list-style: none;

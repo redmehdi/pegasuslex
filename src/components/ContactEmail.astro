@@ -1,0 +1,27 @@
+---
+/**
+ * The site's contact email as a mailto link — the one place it is rendered, so it
+ * looks and behaves the same everywhere (footer, contact page, privacy, forms).
+ * Renders nothing when PUBLIC_CONTACT_EMAIL is not set at build time; pass a
+ * fallback in the default slot to show something else instead.
+ */
+import { SITE } from '../config/site';
+
+interface Props {
+  /** Pre-filled subject line, so messages arrive sorted. */
+  subject?: string;
+  class?: string;
+}
+const { subject, class: className } = Astro.props;
+const email = SITE.contactEmail;
+const href = email ? `mailto:${email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}` : null;
+---
+
+{href ? <a class:list={['contact-email', className]} href={href} dir="ltr">{email}</a> : <slot />}
+
+<style>
+  .contact-email {
+    overflow-wrap: anywhere;
+    unicode-bidi: isolate;
+  }
+</style>

@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import RegistrationForm from '../../../components/RegistrationForm.astro';
-import { SITE, mailto } from '../../../config/site';
+import { SITE } from '../../../config/site';
+import ContactEmail from '../../../components/ContactEmail.astro';
 import { ROUTES, allAlternates, localePath, localeStaticPaths, t, type Locale } from '../../../i18n';
 
 export const prerender = true;
@@ -12,7 +13,7 @@ interface Props {
 const { locale } = Astro.props;
 const ui = t(locale);
 const p = ui.participate;
-const emailHref = mailto(`${ui.form.kinds.testimonio} — Pegasus Justice`);
+const emailSubject = `${ui.form.kinds.testimonio} — ${SITE.name}`;
 ---
 
 <BaseLayout locale={locale} title={p.eyebrow} description={`${p.title}. ${p.lede}`} alternates={allAlternates(ROUTES.participate)}>
@@ -42,7 +43,7 @@ const emailHref = mailto(`${ui.form.kinds.testimonio} — Pegasus Justice`);
         {
           SITE.contactEmail && (
             <p>
-              {p.preferEmail} <a href={emailHref!} dir="ltr">{SITE.contactEmail}</a>.
+              {p.preferEmail} <ContactEmail subject={emailSubject} />.
             </p>
           )
         }
