@@ -10,6 +10,7 @@ export const netEn = {
     network: 'Pegasus Network',
     news: 'News & reports',
     about: 'About Pegasus',
+    contact: 'Contact',
   },
   home: {
     findSupport: 'Find support',
@@ -189,6 +190,18 @@ export const netEn = {
     networkNote: 'The Pegasus Network is this website’s initiative. The international Pegasus Association is a project in development.',
     reviewFlag: 'Draft founder copy awaiting Redouane’s review.',
     findingTitle: 'What happened when others heard the story',
+  },
+  contact: {
+    eyebrow: 'Contact',
+    title: 'Contact Pegasus Justice',
+    lede: 'Write to us about the site, a correction, a story you want to share or a way to work together.',
+    emailLabel: 'Email',
+    emailNote: 'We read every message. We are a small team, so a reply can take a few days.',
+    noEmail: 'The contact address is not published yet. Use the forms below in the meantime.',
+    urgentNote: 'Pegasus Justice is not a law firm and cannot give legal advice. If you are facing discrimination now, the support page lists offices and lawyers who can help.',
+    supportCta: 'Get support',
+    joinCta: 'Join the network',
+    participateCta: 'Register your interest',
   },
   network: {
     eyebrow: 'Pegasus Network',

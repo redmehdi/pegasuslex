@@ -493,6 +493,28 @@ and reuse status.
 
 ---
 
+## AI agents and machine-readable data
+
+The site describes itself to AI agents as well as to people:
+
+- **robots.txt** declares Content Signals: `search=yes, ai-input=yes, ai-train=no`.
+- **Sitemaps** carry `<lastmod>`: the latest commit date for pre-rendered pages, and row dates for news, organisations and requests (`src/pages/sitemap-live.xml.ts`).
+- **JSON-LD** on every page (`src/lib/structured-data.ts`): Organization, WebSite and the page (AboutPage, ContactPage, CollectionPage, a NewsArticle on news items). Add the organisation's public profiles to `ORG.sameAs` in `src/config/site.ts`.
+- **/llms.txt** summarises the site and links its key pages (`src/lib/agent.ts`).
+- **Homepages** (`/`, `/fr/`, `/es/`, `/ar/`) answer `Accept: text/markdown` with Markdown and send a `Link` header pointing to the Markdown version, llms.txt and the MCP server card (`src/middleware.ts`).
+- **MCP server** at `/mcp`: read-only, stateless JSON-RPC over POST with the tools `get_site_overview`, `list_news`, `list_organisations` and `list_open_requests` (`src/pages/mcp.ts`, `src/lib/server/agent-tools.ts`). It is described at `/.well-known/mcp/server-card.json`.
+- **WebMCP**: every page registers the same tools with `navigator.modelContext` when the browser supports it (`src/scripts/webmcp.ts`). The newsletter form is annotated with `toolname`/`tooldescription`.
+
+Quick checks after a deploy:
+
+```sh
+curl -sI https://pegasuslex.eu/ | grep -i '^link'
+curl -s -H 'Accept: text/markdown' https://pegasuslex.eu/ | head
+curl -s https://pegasuslex.eu/.well-known/mcp/server-card.json | head
+curl -s -X POST https://pegasuslex.eu/mcp -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
 ## Project structure
 
 ```

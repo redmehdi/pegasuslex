@@ -8,6 +8,7 @@ export const netAr: NetDict = {
     network: 'شبكة Pegasus',
     news: 'أخبار وتقارير',
     about: 'عن Pegasus',
+    contact: 'اتصل بنا',
   },
   home: {
     findSupport: 'ابحث عن الدعم',
@@ -187,6 +188,18 @@ export const netAr: NetDict = {
     networkNote: 'شبكة Pegasus هي مبادرة هذا الموقع. أمّا جمعية Pegasus الدولية فمشروع قيد التطوير.',
     reviewFlag: 'مسودّة نصّ المؤسّس بانتظار مراجعة رضوان.',
     findingTitle: 'ماذا حدث حين سمع آخرون القصة',
+  },
+  contact: {
+    eyebrow: 'اتصل بنا',
+    title: 'التواصل مع Pegasus Justice',
+    lede: 'راسلونا بشأن الموقع، أو تصحيح، أو قصة تودّون مشاركتها، أو طريقة للعمل معًا.',
+    emailLabel: 'البريد الإلكتروني',
+    emailNote: 'نقرأ كل رسالة. نحن فريق صغير، لذلك قد يستغرق الرد بضعة أيام.',
+    noEmail: 'لم يُنشر عنوان التواصل بعد. يمكنكم في الأثناء استخدام النماذج أدناه.',
+    urgentNote: 'Pegasus Justice ليست مكتب محاماة ولا تستطيع تقديم استشارة قانونية. إذا كنتم تتعرّضون للتمييز الآن، فصفحة الدعم تضمّ مكاتب ومحامين يمكنهم المساعدة.',
+    supportCta: 'الحصول على الدعم',
+    joinCta: 'الانضمام إلى الشبكة',
+    participateCta: 'سجّلوا اهتمامكم',
   },
   network: {
     eyebrow: 'شبكة Pegasus',

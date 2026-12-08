@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+import { ROUTES, allAlternates, localePath, localeStaticPaths, tn, type Locale } from '../../i18n';
+
+export const prerender = true;
+export const getStaticPaths = localeStaticPaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = tn(locale).contact;
+const to = (p: string) => localePath(locale, p);
+const email = SITE.contactEmail;
+---
+
+<BaseLayout locale={locale} title={c.title} description={c.lede} alternates={allAlternates(ROUTES.contact)} pageType="ContactPage">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h1>{c.title}</h1>
+      <p class="lede">{c.lede}</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap narrow">
+      {
+        email ? (
+          <dl class="contact">
+            <dt>{c.emailLabel}</dt>
+            <dd><a href={`mailto:${email}`} dir="ltr">{email}</a></dd>
+          </dl>
+          <p>{c.emailNote}</p>
+        ) : (
+          <p>{c.noEmail}</p>
+        )
+      }
+      <p class="note">{c.urgentNote}</p>
+      <p class="actions">
+        <a class="btn btn--primary" href={to(ROUTES.support)}>{c.supportCta}</a>
+        <a class="btn btn--ghost" href={to(ROUTES.join)}>{c.joinCta}</a>
+        <a class="btn btn--ghost" href={to(`${ROUTES.participate}#register`)}>{c.participateCta}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .narrow {
+    max-width: 44rem;
+  }
+  .contact {
+    margin: 0 0 1rem;
+  }
+  .contact dt {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--pj-ivory-mute);
+  }
+  .contact dd {
+    margin: 0.25rem 0 0;
+    font-size: 1.35rem;
+  }
+  .note {
+    color: var(--pj-ivory-dim);
+    border-inline-start: 2px solid var(--pj-line);
+    padding-inline-start: 1rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+</style>

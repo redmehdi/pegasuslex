@@ -7,6 +7,7 @@ export const netFr: NetDict = {
     network: 'Réseau Pegasus',
     news: 'Actualités et rapports',
     about: 'À propos de Pegasus',
+    contact: 'Contact',
   },
   home: {
     findSupport: 'Trouver de l’aide',
@@ -186,6 +187,18 @@ export const netFr: NetDict = {
     networkNote: 'Le réseau Pegasus est l’initiative de ce site. L’Association Pegasus internationale est un projet en cours d’élaboration.',
     reviewFlag: 'Texte provisoire du fondateur, en attente de relecture par Redouane.',
     findingTitle: 'Quand d’autres ont entendu son histoire',
+  },
+  contact: {
+    eyebrow: 'Contact',
+    title: 'Contacter Pegasus Justice',
+    lede: 'Écrivez-nous au sujet du site, d’une correction, d’une histoire que vous souhaitez partager ou d’une façon de travailler ensemble.',
+    emailLabel: 'E-mail',
+    emailNote: 'Nous lisons chaque message. Nous sommes une petite équipe : une réponse peut prendre quelques jours.',
+    noEmail: 'L’adresse de contact n’est pas encore publiée. En attendant, utilisez les formulaires ci-dessous.',
+    urgentNote: 'Pegasus Justice n’est pas un cabinet d’avocats et ne peut pas donner de conseil juridique. Si vous subissez une discrimination maintenant, la page d’aide recense des services et des avocats qui peuvent vous aider.',
+    supportCta: 'Trouver de l’aide',
+    joinCta: 'Rejoindre le réseau',
+    participateCta: 'Manifester votre intérêt',
   },
   network: {
     eyebrow: 'Réseau Pegasus',

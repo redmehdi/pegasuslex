@@ -18,7 +18,7 @@ const types = [...new Set(entries.map((e) => e.type))];
 const labels = Object.fromEntries(Array.from({ length: entries.length + 1 }, (_, i) => [i, o.count(i)]));
 ---
 
-<BaseLayout locale={locale} title={o.title} description={o.lede} alternates={allAlternates(ROUTES.orgs)}>
+<BaseLayout locale={locale} title={o.title} description={o.lede} alternates={allAlternates(ROUTES.orgs)} pageType="CollectionPage">
   <header class="page-head">
     <div class="wrap">
       <p class="eyebrow"><a href={localePath(locale, ROUTES.network)}>{n.network.eyebrow}</a></p>

@@ -14,6 +14,19 @@ export const SITE = {
   contactEmail: looksLikeEmail ? rawContact : null,
 } as const;
 
+/**
+ * Facts about the organisation for structured data (JSON-LD), llms.txt and the MCP server.
+ *
+ * FILL IN `sameAs` with the public profiles of Pegasus Justice (social networks,
+ * directories, registries). Agents use them to confirm that those profiles and this
+ * site are the same entity. Only list profiles you control.
+ */
+export const ORG = {
+  founder: { name: 'Redouane Mehdi', path: '/redouane/' },
+  sameAs: [] as string[],
+  languages: ['en', 'fr', 'es', 'ar'],
+} as const;
+
 export function mailto(subject: string): string | null {
   if (!SITE.contactEmail) return null;
   return `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(subject)}`;
@@ -61,6 +74,7 @@ export const AD_EXCLUDED_PATHS = [
   '/form-error/',
   '/privacy/',
   '/cookies/',
+  '/contact/',
 ] as const;
 
 /** True when ads may load on this language-neutral path (e.g. '/manifesto/'). */

@@ -2,6 +2,22 @@
 import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
 import sitemap from '@astrojs/sitemap';
+import { execSync } from 'node:child_process';
+
+/**
+ * When the site content last changed: the date of the latest commit, or the build
+ * time when git is unavailable (e.g. a deploy without .git). Used for sitemap
+ * <lastmod> and exposed to server code as __CONTENT_UPDATED__.
+ */
+const CONTENT_UPDATED = (() => {
+  try {
+    const iso = execSync('git log -1 --format=%cI', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    if (iso) return new Date(iso).toISOString();
+  } catch {
+    /* no git */
+  }
+  return new Date().toISOString();
+})();
 
 /** Pages that must never appear in the sitemap (results, forms, errors). */
 const NOT_IN_SITEMAP = [
@@ -57,9 +73,13 @@ export default defineConfig({
       { hostname: '**.hostingersite.com', protocol: 'https' },
     ],
   },
+  vite: {
+    define: { __CONTENT_UPDATED__: JSON.stringify(CONTENT_UPDATED) },
+  },
   integrations: [
     sitemap({
       filter: (page) => !NOT_IN_SITEMAP.some((p) => page.includes(p)),
+      lastmod: new Date(CONTENT_UPDATED),
       i18n: {
         defaultLocale: 'en',
         locales: { en: 'en', fr: 'fr', es: 'es', ar: 'ar' },

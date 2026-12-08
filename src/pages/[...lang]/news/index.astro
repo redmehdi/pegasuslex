@@ -20,7 +20,7 @@ const labels = Object.fromEntries(Array.from({ length: news.length + 1 }, (_, i)
 const rss = localePath(locale, `${ROUTES.news}rss.xml`);
 ---
 
-<BaseLayout locale={locale} title={u.title} description={u.lede} alternates={allAlternates(ROUTES.news)}>
+<BaseLayout locale={locale} title={u.title} description={u.lede} alternates={allAlternates(ROUTES.news)} pageType="CollectionPage">
   <link slot="head" rel="alternate" type="application/rss+xml" title={`Pegasus Justice — ${u.title}`} href={rss} />
   <header class="page-head">
     <div class="wrap">

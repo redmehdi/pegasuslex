@@ -7,6 +7,7 @@ export const netEs: NetDict = {
     network: 'Red Pegasus',
     news: 'Noticias e informes',
     about: 'Sobre Pegasus',
+    contact: 'Contacto',
   },
   home: {
     findSupport: 'Buscar apoyo',
@@ -186,6 +187,18 @@ export const netEs: NetDict = {
     networkNote: 'La Red Pegasus es la iniciativa de este sitio. La Asociación Pegasus internacional es un proyecto en desarrollo.',
     reviewFlag: 'Borrador del texto del fundador, pendiente de revisión por Redouane.',
     findingTitle: 'Qué pasó cuando otras personas conocieron la historia',
+  },
+  contact: {
+    eyebrow: 'Contacto',
+    title: 'Contactar con Pegasus Justice',
+    lede: 'Escríbenos sobre el sitio, una corrección, una historia que quieras compartir o una forma de trabajar juntos.',
+    emailLabel: 'Correo electrónico',
+    emailNote: 'Leemos todos los mensajes. Somos un equipo pequeño, así que la respuesta puede tardar unos días.',
+    noEmail: 'La dirección de contacto aún no está publicada. Mientras tanto, usa los formularios de abajo.',
+    urgentNote: 'Pegasus Justice no es un despacho de abogados y no puede dar asesoramiento jurídico. Si estás sufriendo discriminación ahora, la página de ayuda recoge oficinas y abogados que pueden ayudarte.',
+    supportCta: 'Buscar ayuda',
+    joinCta: 'Unirse a la red',
+    participateCta: 'Apuntarte',
   },
   network: {
     eyebrow: 'Red Pegasus',

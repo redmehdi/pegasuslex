@@ -1,4 +1,5 @@
 ---
+import { SITE } from '../config/site';
 import { ROUTES, localePath, t, tn, type Locale } from '../i18n';
 import Logo from './Logo.astro';
 import NewsletterForm from './NewsletterForm.astro';
@@ -16,6 +17,7 @@ const links = [
   { path: ROUTES.network, label: nn.network },
   { path: ROUTES.news, label: nn.news },
   { path: ROUTES.about, label: nn.about },
+  { path: ROUTES.contact, label: nn.contact },
   { path: ROUTES.manifesto, label: ui.nav.manifesto },
   { path: ROUTES.participate, label: ui.nav.participate },
   { path: ROUTES.privacy, label: ui.nav.privacy },
@@ -30,6 +32,9 @@ const links = [
     <div>
       <p class="brand"><Logo /> <span dir="ltr" lang="en">Pegasus Justice</span></p>
       <p class="tag">{ui.footer.tagline}</p>
+      {SITE.contactEmail && (
+        <p class="mail"><a href={`mailto:${SITE.contactEmail}`} dir="ltr">{SITE.contactEmail}</a></p>
+      )}
     </div>
     <nav aria-label={ui.a11y.footerNav}>
       <ul>
@@ -73,6 +78,9 @@ const links = [
   }
   .tag {
     max-width: 40ch;
+  }
+  .mail {
+    margin-top: 0.75rem;
   }
   ul {
     list-style: none;

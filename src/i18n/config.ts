@@ -88,6 +88,7 @@ export const ROUTES = {
   joinOpportunity: '/network/join/opportunity/',
   news: '/news/',
   about: '/about/',
+  contact: '/contact/',
   why: '/about/why-we-created-pegasus/',
   verify: '/verify/',
   manage: '/manage/',

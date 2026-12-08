@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ShareWhatsApp from '../../../components/ShareWhatsApp.astro';
 import { LOCALE_LABEL, ROUTES, allAlternates, localeFromParam, localePath, tn } from '../../../i18n';
 import { formatDate } from '../../../lib/display';
+import { ORG_ID } from '../../../lib/structured-data';
 import { featureByKey } from '../../../data/network-features';
 import { listNews, newsRevisions, newsText, type Revision } from '../../../lib/server/network';
 
@@ -25,9 +26,23 @@ const feature = item.org_key ? featureByKey(item.org_key) : null;
 const orgSlug = feature?.slug ?? (item.org_key?.startsWith('org:') ? item.org_key.slice(4) : null);
 const path = `${ROUTES.news}${item.slug}/`;
 const canonical = new URL(localePath(locale, path), Astro.site).href;
+const article = {
+  '@type': 'NewsArticle',
+  '@id': `${canonical}#article`,
+  headline: tx.title.slice(0, 110),
+  description: tx.summary,
+  inLanguage: tx.lang,
+  datePublished: item.published_at,
+  dateModified: item.substantive_updated_at ?? item.published_at,
+  url: canonical,
+  mainEntityOfPage: { '@id': `${canonical}#webpage` },
+  publisher: { '@id': ORG_ID },
+  ...(item.editor ? { editor: { '@type': 'Person', name: item.editor } } : {}),
+  isBasedOn: item.source_url,
+};
 ---
 
-<BaseLayout locale={locale} title={tx.title} description={tx.summary.slice(0, 300)} ogType="article" alternates={allAlternates(path)}>
+<BaseLayout locale={locale} title={tx.title} description={tx.summary.slice(0, 300)} ogType="article" alternates={allAlternates(path)} pageType="ItemPage" jsonLd={[article]}>
   <article>
     <header class="page-head">
       <div class="wrap">

@@ -6,30 +6,62 @@
 import type { APIRoute } from 'astro';
 import { LOCALES, ROUTES, localePath } from '../i18n';
 import { FEATURES } from '../data/network-features';
-import { listNews, listOpportunities, listOrgs } from '../lib/server/network';
+import { listLawyers, listNews, listOpportunities, listOrgs } from '../lib/server/network';
 
 export const prerender = false;
 
+/** YYYY-MM-DD of a date value, or null. */
+const day = (d: Date | string | null | undefined): string | null => {
+  if (!d) return null;
+  const t = new Date(d);
+  return Number.isNaN(t.getTime()) ? null : t.toISOString().slice(0, 10);
+};
+/** The most recent of several dates (YYYY-MM-DD strings compare in order). */
+const newest = (...ds: (string | null)[]): string => ds.filter((d): d is string => !!d).sort().at(-1)!;
+
 export const GET: APIRoute = async ({ site }) => {
   const base = site!.href.replace(/\/$/, '');
-  const paths: { path: string; lastmod?: string }[] = [
-    { path: '/' }, { path: ROUTES.redouane }, { path: ROUTES.news }, { path: ROUTES.orgs },
-    { path: ROUTES.lawyers }, { path: ROUTES.board },
-    ...FEATURES.map((f) => ({ path: `${ROUTES.orgs}${f.slug}/`, lastmod: f.checked })),
+  // Code and editorial copy change with each deploy; database rows carry their own dates.
+  const deployed = day(__CONTENT_UPDATED__)!;
+  const paths: { path: string; lastmod: string }[] = [
+    ...FEATURES.map((f) => ({ path: `${ROUTES.orgs}${f.slug}/`, lastmod: newest(deployed, f.checked) })),
   ];
+  let newsDate: string | null = null;
+  let orgsDate: string | null = null;
+  let lawyersDate: string | null = null;
+  let boardDate: string | null = null;
   try {
-    for (const o of await listOrgs()) if (!o.feature_key) paths.push({ path: `${ROUTES.orgs}${o.slug}/` });
-    for (const n of await listNews()) paths.push({ path: `${ROUTES.news}${n.slug}/`, lastmod: n.substantive_updated_at ?? n.published_at });
-    for (const o of await listOpportunities()) paths.push({ path: `${ROUTES.board}${o.id}/` });
+    for (const o of await listOrgs()) {
+      orgsDate = newest(orgsDate, day(o.published_at));
+      if (!o.feature_key) paths.push({ path: `${ROUTES.orgs}${o.slug}/`, lastmod: newest(deployed, day(o.published_at)) });
+    }
+    for (const n of await listNews()) {
+      const d = n.substantive_updated_at ?? n.published_at;
+      newsDate = newest(newsDate, d);
+      paths.push({ path: `${ROUTES.news}${n.slug}/`, lastmod: d });
+    }
+    for (const o of await listOpportunities()) {
+      boardDate = newest(boardDate, day(o.published_at));
+      paths.push({ path: `${ROUTES.board}${o.id}/`, lastmod: newest(deployed, day(o.published_at)) });
+    }
+    for (const l of await listLawyers()) lawyersDate = newest(lawyersDate, day(l.availability_confirmed_at));
   } catch {
     /* database unavailable: list the fixed pages only */
   }
+  paths.unshift(
+    { path: '/', lastmod: newest(deployed, newsDate, boardDate) },
+    { path: ROUTES.redouane, lastmod: deployed },
+    { path: ROUTES.news, lastmod: newest(deployed, newsDate) },
+    { path: ROUTES.orgs, lastmod: newest(deployed, orgsDate) },
+    { path: ROUTES.lawyers, lastmod: newest(deployed, lawyersDate) },
+    { path: ROUTES.board, lastmod: newest(deployed, boardDate) },
+  );
   const urls = paths
     .flatMap(({ path, lastmod }) =>
       LOCALES.map((l) => {
         const links = LOCALES.map((a) => `<xhtml:link rel="alternate" hreflang="${a}" href="${base}${localePath(a, path)}"/>`).join('')
           + `<xhtml:link rel="alternate" hreflang="x-default" href="${base}${path}"/>`;
-        return `<url><loc>${base}${localePath(l, path)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${links}</url>`;
+        return `<url><loc>${base}${localePath(l, path)}</loc><lastmod>${lastmod}</lastmod>${links}</url>`;
       }),
     )
     .join('');

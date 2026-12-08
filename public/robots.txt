@@ -1,4 +1,8 @@
+# Content Signals (https://contentsignals.org): how automated systems may use this site.
+# search: index and link in search results · ai-input: quote in AI answers with a link ·
+# ai-train: no use for training or fine-tuning AI models.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /admin/
 Disallow: /manage/
@@ -6,3 +10,5 @@ Disallow: /verify/
 
 Sitemap: https://pegasuslex.eu/sitemap-index.xml
 Sitemap: https://pegasuslex.eu/sitemap-live.xml
+
+# Summary for language models: https://pegasuslex.eu/llms.txt

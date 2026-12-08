@@ -17,7 +17,15 @@ const id = `nl-${source}`;
       <h2 id={`${id}-title`} class="nl-title">{n.title}</h2>
       <p class="nl-text">{n.text}</p>
     </div>
-    <form class="form nl-form" method="post" action="/api/newsletter" data-enhance data-network-error={ui.form.networkError}>
+    <form
+      class="form nl-form"
+      method="post"
+      action="/api/newsletter"
+      data-enhance
+      data-network-error={ui.form.networkError}
+      toolname="subscribe_newsletter"
+      tooldescription="Subscribe an email address to the Pegasus Justice newsletter. Requires the person's consent to the privacy policy; a confirmation email is sent before anything else."
+    >
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="source" value={source} />
       <div class="hp" aria-hidden="true">
