@@ -497,7 +497,7 @@ and reuse status.
 
 The site describes itself to AI agents as well as to people:
 
-- **robots.txt** declares Content Signals: `search=yes, ai-input=yes, ai-train=no`.
+- **robots.txt** declares Content Signals (`search=yes, ai-input=yes, ai-train=no`) and names each AI crawler: search engines and assistants are allowed, training crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended…) are refused.
 - **Sitemaps** carry `<lastmod>`: the latest commit date for pre-rendered pages, and row dates for news, organisations and requests (`src/pages/sitemap-live.xml.ts`).
 - **JSON-LD** on every page (`src/lib/structured-data.ts`): Organization, WebSite and the page (AboutPage, ContactPage, CollectionPage, a NewsArticle on news items). Add the organisation's public profiles to `ORG.sameAs` in `src/config/site.ts`.
 - **/llms.txt** summarises the site and links its key pages (`src/lib/agent.ts`).
