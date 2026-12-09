@@ -14,6 +14,19 @@ export const SITE = {
   contactEmail: looksLikeEmail ? rawContact : null,
 } as const;
 
+/**
+ * Facts about the organisation for structured data (JSON-LD), llms.txt and the MCP server.
+ *
+ * FILL IN `sameAs` with the public profiles of Pegasus Justice (social networks,
+ * directories, registries). Agents use them to confirm that those profiles and this
+ * site are the same entity. Only list profiles you control.
+ */
+export const ORG = {
+  founder: { name: 'Redouane Mehdi', path: '/redouane/' },
+  sameAs: [] as string[],
+  languages: ['en', 'fr', 'es', 'ar'],
+} as const;
+
 export function mailto(subject: string): string | null {
   if (!SITE.contactEmail) return null;
   return `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(subject)}`;
@@ -42,14 +55,26 @@ export const ADSENSE = {
   homeMultiplexSlot: '3198741807',
 } as const;
 
-/** Pages that never load ads: the founder's story and its stories, forms, results, policies. */
+/**
+ * Pages that never load ads, in any language: support guides, registrations and
+ * personal submissions, the founder feature, editorial tools and policies.
+ */
 export const AD_EXCLUDED_PATHS = [
   '/our-story/',
+  '/redouane/',
+  '/about/why-we-created-pegasus/',
+  '/support/',
+  '/network/',
+  '/news/submit/',
+  '/verify/',
+  '/manage/',
+  '/admin/',
   '/participate/',
   '/newsletter/',
   '/form-error/',
   '/privacy/',
   '/cookies/',
+  '/contact/',
 ] as const;
 
 /** True when ads may load on this language-neutral path (e.g. '/manifesto/'). */

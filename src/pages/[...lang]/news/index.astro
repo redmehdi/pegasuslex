@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { LOCALE_LABEL, ROUTES, allAlternates, localeFromParam, localePath, tn } from '../../../i18n';
+import { formatDate } from '../../../lib/display';
+import { NEWS_TYPES, listNews, newsText, type NewsItem } from '../../../lib/server/network';
+
+export const prerender = false;
+const locale = localeFromParam(Astro.params.lang);
+if (!locale) return new Response(null, { status: 404 });
+const n = tn(locale);
+const u = n.newsUi;
+let news: NewsItem[] = [];
+let dbOk = true;
+try {
+  news = await listNews();
+} catch {
+  dbOk = false;
+}
+const labels = Object.fromEntries(Array.from({ length: news.length + 1 }, (_, i) => [i, String(i)]));
+const rss = localePath(locale, `${ROUTES.news}rss.xml`);
+---
+
+<BaseLayout locale={locale} title={u.title} description={u.lede} alternates={allAlternates(ROUTES.news)} pageType="CollectionPage">
+  <link slot="head" rel="alternate" type="application/rss+xml" title={`Pegasus Justice — ${u.title}`} href={rss} />
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">{n.nav.news}</p>
+      <h1>{u.title}</h1>
+      <p class="lede">{u.lede}</p>
+      <p class="links"><a href={rss}>{u.rss}</a></p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      {!dbOk && <p class="notice">{n.common.unavailable}</p>}
+      {dbOk && news.length === 0 && <p class="notice">{u.empty}</p>}
+      {news.length > 0 && (
+        <>
+          <form class="filters" data-filter="news-list" hidden aria-label={n.common.filter}>
+            <label class="field"><span>{u.type}</span>
+              <select class="input" name="type"><option value="">{n.common.all}</option>{NEWS_TYPES.map((t) => <option value={t}>{u.types[t]}</option>)}</select>
+            </label>
+            <button class="btn btn--ghost" type="reset">{n.common.reset}</button>
+          </form>
+          <p class="visually-hidden" data-filter-count="news-list" data-labels={JSON.stringify(labels)} role="status" aria-live="polite"></p>
+          <ul id="news-list" class="news" role="list">
+            {news.map((item) => {
+              const tx = newsText(item, locale);
+              return (
+                <li data-type={item.type}>
+                  <p class="meta">
+                    <span class="status status--planned">{u.types[item.type]}</span>
+                    <span dir="auto">{item.territory}</span>
+                    <time datetime={item.published_at}>{formatDate(item.published_at, locale)}</time>
+                  </p>
+                  <h2><a href={localePath(locale, `${ROUTES.news}${item.slug}/`)} lang={tx.lang} dir="auto">{tx.title}</a></h2>
+                  <p lang={tx.lang} dir="auto">{tx.summary}</p>
+                  {!tx.translated && <p class="note">{u.originalLanguage} {LOCALE_LABEL[tx.lang]}</p>}
+                  <p class="note">{n.common.original}: <a href={item.source_url} dir="auto">{item.source_name}</a></p>
+                </li>
+              );
+            })}
+          </ul>
+          <p class="notice" data-filter-empty="news-list" hidden>{n.common.noResults}</p>
+        </>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../../../scripts/filter';
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: end;
+    margin-bottom: 1.5rem;
+  }
+  .filters[hidden],
+  .news > li[hidden] {
+    display: none;
+  }
+  .field span {
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .news {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: 56rem;
+  }
+  .news > li {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--pj-line);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    align-items: center;
+    color: var(--pj-ivory-mute);
+    font-size: 0.92rem;
+  }
+  .news h2 {
+    font-size: clamp(1.35rem, 1vw + 1rem, 1.75rem);
+    margin-bottom: 0.4rem;
+  }
+  .news p {
+    color: var(--pj-ivory-dim);
+  }
+  .note {
+    font-size: 0.9rem;
+    color: var(--pj-ivory-mute) !important;
+    margin: 0.2rem 0 0;
+  }
+</style>

@@ -30,6 +30,10 @@ Les polices sont servies depuis notre propre serveur. Le bouton « Partager sur 
 
 L’entretien sur la Barceloneta utilise le [lecteur YouTube en mode de confidentialité avancé](https://support.google.com/youtube/answer/171780?hl=fr). Votre navigateur se connecte à YouTube si vous choisissez de charger le lecteur. YouTube gère la lecture et peut afficher des annonces non personnalisées dans le lecteur.
 
+## Cookie de session des éditeurs
+
+Seuls les membres de notre équipe éditoriale qui se connectent au tableau de relecture (/admin) reçoivent un cookie de session strictement nécessaire, limité à cet espace et supprimé à la déconnexion ou au bout de 12 heures. Les visiteurs ne le reçoivent jamais.
+
 ## Journaux du serveur
 
 Comme tout site web, notre hébergeur peut conserver des journaux techniques standard (par exemple l’heure d’une requête et l’adresse IP) pour la sécurité et le bon fonctionnement du service. Ce ne sont pas des cookies et ils ne servent pas à profiler les visiteurs.

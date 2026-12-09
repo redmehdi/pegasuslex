@@ -247,6 +247,86 @@ The repository connection, nameservers and production deployment are left for yo
 
 ---
 
+## Site structure and the Pegasus Network
+
+The site is organised around three reasons people visit: *I experienced discrimination*,
+*I want to understand what happened*, *I can help*. Every page below exists in English (`/`),
+French (`/fr/`), Spanish (`/es/`) and Arabic (`/ar/`, right-to-left).
+
+| Main navigation | URL | What it holds |
+| --------------- | --- | ------------- |
+| Get support | `/support/` | Hub → **Housing discrimination in Spain** guide (`/support/housing-discrimination-spain/`), offices & associations, lawyers, CEDRE 021 |
+| Redouane’s story | `/redouane/` | **Permanent URL** of the Barcelona feature: Watch / Listen / Read the report, chapters, dated timeline, press cards, live case updates |
+| Pegasus Network | `/network/` | Organisations & offices (`/network/organisations/`), lawyers (`/network/lawyers/`), Work together board (`/network/work-together/`), registration (`/network/join/`) |
+| News & reports | `/news/` | Sourced updates by type, article pages with a public correction log, RSS per language (`/news/rss.xml`, `/fr/news/rss.xml`…) |
+| About Pegasus | `/about/` | Why we created Pegasus (`/about/why-we-created-pegasus/`, draft founder copy), the idea behind the name (`/our-story/`), Oujda, the association, AI tools, manifesto |
+
+Old URLs redirect (301): `/our-story/barceloneta/` → `/redouane/`, `/directory/` → `/network/organisations/`.
+
+**Sources.** Every fact about Provivienda, Observatori DESCA, CEDRE and Barcelona’s OND is
+checked against the primary source listed in [`docs/sources.md`](docs/sources.md). Important:
+the Provivienda report’s interviewee “Mehdi” is Mehdi El Madyouni, **not** Redouane — only
+page 28 names Redouane Mehdi.
+
+### How the network works (PJ-11 → PJ-15)
+
+```
+Apply (form) → verify email (link + button) → editorial review (/admin) → published
+            → private manage link emailed → update (re-reviewed) or withdraw at any time
+```
+
+- **Organisations** (`/network/join/organisation/`): name, website, type (public office,
+  NGO, migrant-led, housing, research), country, service area, languages, services,
+  eligibility, public contact, optional guide/report. The representative’s name and email are
+  private. Editorial features (Provivienda, Observatori DESCA, Barcelona OND, CEDRE —
+  `src/data/network-features.ts`) show **External resource** until an authorised
+  representative registers, chooses “We are already featured” and is approved: then they
+  show **Network member**.
+- **Lawyers** (`/network/join/lawyer/`): jurisdictions, practice areas, languages,
+  remote/in-person, what they can genuinely offer (free first consultation, reduced fee,
+  pro bono, workshop, referrals only), capacity, public contact. The professional register
+  and number are private; the editor ticks “Registration checked” to publish a **Verified**
+  badge. “Availability last confirmed” updates whenever the lawyer confirms or edits.
+- **Work together** (`/network/join/opportunity/`): who, what, where, language, time,
+  deadline. Responses are sent privately to the organiser (Reply-To = responder); nothing is
+  published. Organisers mark requests Open / Filled / Completed from their manage link.
+- **News**: editors publish sourced updates with translations in `/admin/news/`; approved
+  members submit updates from their manage page. Each record has type (News, Case update,
+  Research report, Community event), territory, original source, publication date, last
+  substantive update, translations and editor. Approving an update immediately refreshes the
+  news index, homepage, RSS, the organisation profile (`org_key`) and the related case page
+  (`related_case`: `redouane` or `hamid`) — these pages are server-rendered, so no rebuild is
+  needed. Editing with a correction note adds a dated public entry under “Corrections and
+  changes”.
+
+All submissions live in MySQL (tables in `db/schema.sql`), never in the Astro content
+collections or `dist/`.
+
+### Editors (`/admin/`)
+
+```bash
+npm run editor:create -- editor@pegasuslex.eu "Editor Name"   # prints a password once
+npm run db:seed                                               # 3 sourced news items (idempotent)
+```
+
+Set `NOTIFY_EMAIL` so editors receive an email when something is waiting for review. The
+dashboard (English only) uses a 12-hour session cookie scoped to `/admin` — the only cookie the
+site itself sets, documented on the cookie page.
+
+### The housing guide (PJ-13)
+
+The incident worksheet runs entirely in the browser: nothing is stored or sent. **Download my
+timeline** builds an HTML file on the device; **Find support near me** opens the directory
+filtered to Spain. The section on recordings is intentionally a placeholder until a
+**qualified local lawyer** has reviewed country-specific guidance.
+
+### Testing the journeys
+
+The five PJ-16 journeys (visitor, association, lawyer, editor, activist) were tested in all
+four languages against a local MariaDB and a mail catcher (98/98 checks). To repeat locally,
+run a throwaway MariaDB and Mailpit, point `DB_*` and `SMTP_*` at them, and **do not** use the
+production `.env`.
+
 ## Content and editorial rules
 
 ### Stories (`src/content/stories/<lang>/*.md`)
@@ -412,6 +492,28 @@ and reuse status.
    script, so the exclusions above are respected.
 
 ---
+
+## AI agents and machine-readable data
+
+The site describes itself to AI agents as well as to people:
+
+- **robots.txt** declares Content Signals (`search=yes, ai-input=yes, ai-train=no`) and names each AI crawler: search engines and assistants are allowed, training crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended…) are refused.
+- **Sitemaps** carry `<lastmod>`: the latest commit date for pre-rendered pages, and row dates for news, organisations and requests (`src/pages/sitemap-live.xml.ts`).
+- **JSON-LD** on every page (`src/lib/structured-data.ts`): Organization, WebSite and the page (AboutPage, ContactPage, CollectionPage, a NewsArticle on news items). Add the organisation's public profiles to `ORG.sameAs` in `src/config/site.ts`.
+- **/llms.txt** summarises the site and links its key pages (`src/lib/agent.ts`).
+- **Homepages** (`/`, `/fr/`, `/es/`, `/ar/`) answer `Accept: text/markdown` with Markdown and send a `Link` header pointing to the Markdown version, llms.txt and the MCP server card (`src/middleware.ts`).
+- **MCP server** at `/mcp`: read-only, stateless JSON-RPC over POST with the tools `get_site_overview`, `list_news`, `list_organisations` and `list_open_requests` (`src/pages/mcp.ts`, `src/lib/server/agent-tools.ts`). It is described at `/.well-known/mcp/server-card.json`.
+- **WebMCP**: every page registers the same tools with `navigator.modelContext` when the browser supports it (`src/scripts/webmcp.ts`). The newsletter form is annotated with `toolname`/`tooldescription`.
+
+Quick checks after a deploy:
+
+```sh
+curl -sI https://pegasuslex.eu/ | grep -i '^link'
+curl -s -H 'Accept: text/markdown' https://pegasuslex.eu/ | head
+curl -s https://pegasuslex.eu/.well-known/mcp/server-card.json | head
+curl -s -X POST https://pegasuslex.eu/mcp -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
 
 ## Project structure
 

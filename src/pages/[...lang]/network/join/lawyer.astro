@@ -1,0 +1,47 @@
+---
+import JoinFormShell from '../../../../components/JoinFormShell.astro';
+import Field from '../../../../components/Field.astro';
+import { ROUTES, localeStaticPaths, tn, type Locale } from '../../../../i18n';
+import { CONTACT_METHODS, LAWYER_AREAS, LAWYER_MODES, LAWYER_OFFERS } from '../../../../lib/server/network';
+
+export const prerender = true;
+export const getStaticPaths = localeStaticPaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const n = tn(locale);
+const F = n.lawyerForm;
+const L = n.lawyers;
+const opt = n.common.optional;
+---
+
+<JoinFormShell locale={locale} neutralPath={ROUTES.joinLawyer} title={F.title} intro={L.offerInvite} action="/api/network/lawyer" submit={F.submit}>
+  <div class="form-row form-row--2">
+    <Field name="name" label={F.name} required max={160} />
+    <Field name="firm" label={F.firm} max={160} optional={opt} />
+  </div>
+  <Field name="jurisdictions" label={F.jurisdictions} required max={300} placeholder="Barcelona, Catalunya, España…" />
+  <Field name="practice_areas" label={F.areas} multiple options={LAWYER_AREAS.map((a) => ({ value: a, label: L.areas[a] }))} />
+  <Field name="languages" label={F.languages} required max={200} placeholder="Español, العربية, Français…" />
+  <Field name="modes" label={F.modes} multiple options={LAWYER_MODES.map((m) => ({ value: m, label: L.modes[m] }))} />
+  <Field name="offers" label={F.offers} multiple options={LAWYER_OFFERS.map((o) => ({ value: o, label: L.offers[o] }))} />
+  <Field name="capacity" label={F.capacity} max={200} optional={opt} />
+  <fieldset class="group">
+    <legend>{L.contactBy}</legend>
+    <p class="private-note">{n.common.publicNote}</p>
+    <div class="form-row form-row--2">
+      <Field name="contact_method" label={F.contactMethod} required options={CONTACT_METHODS.map((c) => ({ value: c, label: F.contactMethods[c] }))} />
+      <Field name="contact_value" label={F.contactValue} required max={300} />
+    </div>
+  </fieldset>
+  <fieldset class="group">
+    <legend>{F.barTitle}</legend>
+    <p class="private-note">{n.common.privateNote} {F.barNote}</p>
+    <div class="form-row form-row--2">
+      <Field name="bar_name" label={F.barName} required max={160} />
+      <Field name="bar_number" label={F.barNumber} required max={60} />
+    </div>
+    <Field name="private_email" label={F.privateEmail} type="email" required max={254} />
+  </fieldset>
+</JoinFormShell>

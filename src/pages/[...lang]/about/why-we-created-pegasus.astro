@@ -1,0 +1,99 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { ROUTES, localePath, localeStaticPaths, tn, type Locale } from '../../../i18n';
+import { getPage, pageAlternates } from '../../../lib/content';
+import { PROVIVIENDA_PASSAGE } from '../../../data/network-features';
+
+export const prerender = true;
+export const getStaticPaths = localeStaticPaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const n = tn(locale);
+const page = await getPage('why-pegasus', locale);
+const { Content } = await render(page);
+const alternates = await pageAlternates('why-pegasus', ROUTES.why);
+---
+
+<BaseLayout locale={locale} title={page.data.title} description={page.data.description} ogType="article" alternates={alternates}>
+  <article>
+    <header class="page-head">
+      <div class="wrap">
+        <p class="eyebrow"><a href={localePath(locale, ROUTES.about)}>{page.data.eyebrow}</a></p>
+        <h1>{page.data.title}</h1>
+        <p class="review" role="note">{n.about.reviewFlag}</p>
+      </div>
+    </header>
+    <div class="wrap body">
+      <div class="prose founder"><Content /></div>
+      <section class="finding" aria-labelledby="finding">
+        <h2 id="finding">{n.about.findingTitle}</h2>
+        <figure>
+          <blockquote><p>{n.redouane.othersQuote}</p></blockquote>
+          <figcaption>{n.redouane.othersQuoteNote} <a href={PROVIVIENDA_PASSAGE} hreflang="es">{n.redouane.othersOriginal}</a></figcaption>
+        </figure>
+        <p>{n.redouane.othersText}</p>
+      </section>
+      <p class="note">{n.about.networkNote}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={localePath(locale, ROUTES.redouane)}>{n.nav.redouane}</a>
+        <a class="btn btn--ghost" href={localePath(locale, ROUTES.join)}>{n.home.joinNetwork}</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .page-head .eyebrow a {
+    color: inherit;
+  }
+  .review {
+    display: inline-block;
+    padding: 0.35rem 0.8rem;
+    border: 1px dashed var(--pj-ember-bright);
+    color: var(--pj-ivory-dim);
+    font-size: 0.9rem;
+  }
+  .body {
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+  }
+  .founder :global(p) {
+    font-size: clamp(1.1rem, 0.5vw + 1rem, 1.25rem);
+    color: var(--pj-ivory-dim);
+  }
+  .founder :global(p:first-child) {
+    color: var(--pj-ivory);
+  }
+  .finding {
+    max-width: var(--measure);
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--pj-line);
+  }
+  .finding blockquote {
+    margin: 0 0 0.5rem;
+    padding-inline-start: 1.1rem;
+    border-inline-start: 3px solid var(--pj-ember);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+  }
+  :global([dir='rtl']) .finding blockquote {
+    font-family: var(--font-ar-body);
+  }
+  .finding figure {
+    margin: 0 0 1rem;
+  }
+  .finding figcaption,
+  .note {
+    color: var(--pj-ivory-mute);
+    font-size: 0.92rem;
+  }
+  .finding > p {
+    color: var(--pj-ivory-dim);
+  }
+  .btn-row {
+    margin-top: 2rem;
+  }
+</style>

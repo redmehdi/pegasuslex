@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import JoinInvite from '../../../../components/JoinInvite.astro';
+import { ROUTES, allAlternates, localeFromParam, localePath, tn } from '../../../../i18n';
+import { directory, entryTokens } from '../../../../lib/directory';
+import { token } from '../../../../lib/display';
+
+export const prerender = false;
+const locale = localeFromParam(Astro.params.lang);
+if (!locale) return new Response(null, { status: 404 });
+const n = tn(locale);
+const o = n.orgs;
+const { entries } = await directory(locale);
+const collator = new Intl.Collator(locale);
+const countries = [...new Map(entries.map((e) => [e.country, e.countryLabel])).entries()].sort((a, b) => collator.compare(a[1], b[1]));
+const languages = [...new Set(entries.flatMap((e) => e.languages))].sort(collator.compare);
+const types = [...new Set(entries.map((e) => e.type))];
+const labels = Object.fromEntries(Array.from({ length: entries.length + 1 }, (_, i) => [i, o.count(i)]));
+---
+
+<BaseLayout locale={locale} title={o.title} description={o.lede} alternates={allAlternates(ROUTES.orgs)} pageType="CollectionPage">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow"><a href={localePath(locale, ROUTES.network)}>{n.network.eyebrow}</a></p>
+      <h1>{o.title}</h1>
+      <p class="lede">{o.lede}</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      <form class="filters" data-filter="org-list" hidden aria-label={n.common.filter}>
+        <label class="field"><span>{o.type}</span>
+          <select class="input" name="type"><option value="">{n.common.all}</option>{types.map((t) => <option value={t}>{o.types[t]}</option>)}</select>
+        </label>
+        <label class="field"><span>{o.country}</span>
+          <select class="input" name="country"><option value="">{n.common.all}</option>{countries.map(([code, label]) => <option value={code}>{label}</option>)}</select>
+        </label>
+        <label class="field"><span>{o.language}</span>
+          <select class="input" name="language"><option value="">{n.common.all}</option>{languages.map((l) => <option value={token(l)}>{l}</option>)}</select>
+        </label>
+        <button class="btn btn--ghost" type="reset">{n.common.reset}</button>
+      </form>
+      <p class="count" data-filter-count="org-list" data-labels={JSON.stringify(labels)} role="status" aria-live="polite">{o.count(entries.length)}</p>
+      <ul id="org-list" class="org-list" role="list">
+        {entries.map((e) => {
+          const tk = entryTokens(e);
+          return (
+            <li data-type={tk.type} data-country={tk.country} data-language={tk.language}>
+              <p class="meta">
+                <span class={e.member ? 'status status--progress' : 'status status--planned'}>{e.member ? n.common.networkMember : n.common.externalResource}</span>
+                <span>{o.types[e.type]}</span>
+              </p>
+              <h2><a href={localePath(locale, `${ROUTES.orgs}${e.slug}/`)}>{e.name}</a></h2>
+              <dl>
+                <div><dt>{n.common.territory}</dt><dd>{e.serviceArea}</dd></div>
+                <div><dt>{o.eligibility}</dt><dd>{e.eligibility}</dd></div>
+                <div><dt>{n.common.languages}</dt><dd>{e.languages.join(', ')}</dd></div>
+              </dl>
+            </li>
+          );
+        })}
+      </ul>
+      <p class="notice" data-filter-empty="org-list" hidden>{n.common.noResults}</p>
+      <JoinInvite locale={locale} />
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../../../../scripts/filter';
+</script>
+
+<style>
+  .page-head .eyebrow a {
+    color: inherit;
+  }
+  .filters {
+    display: grid;
+    gap: 1rem;
+    align-items: end;
+    margin-bottom: 1.25rem;
+    padding: 1.25rem;
+    border: 1px solid var(--pj-line);
+    background: var(--pj-black-2);
+  }
+  @media (min-width: 56rem) {
+    .filters {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    }
+  }
+  .filters[hidden] {
+    display: none;
+  }
+  .field span {
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .count {
+    font-weight: 700;
+    color: var(--pj-ivory-mute);
+  }
+  .org-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--pj-line);
+    border: 1px solid var(--pj-line);
+  }
+  @media (min-width: 56rem) {
+    .org-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .org-list li {
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    background: var(--pj-black);
+  }
+  .org-list li[hidden] {
+    display: none;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--pj-ivory-mute);
+  }
+  .org-list h2 {
+    font-size: clamp(1.3rem, 1vw + 1rem, 1.6rem);
+    margin-bottom: 0.75rem;
+  }
+  dl {
+    margin: 0;
+  }
+  dl div + div {
+    margin-top: 0.6rem;
+  }
+  dt {
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--pj-ivory);
+  }
+  :global([dir='rtl']) dt {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  dd {
+    margin: 0.15rem 0 0;
+    color: var(--pj-ivory-dim);
+  }
+</style>

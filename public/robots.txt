@@ -1,4 +1,58 @@
+# Pegasus Justice — crawler policy
+#
+# Content Signals (https://contentsignals.org): how automated systems may use this site.
+#   search=yes    index and link in search results
+#   ai-input=yes  quote in AI answers, with a link
+#   ai-train=no   no use for training or fine-tuning AI models
+#
+# AI search engines and assistants are welcome. AI training crawlers are refused.
+# A crawler that matches a named group ignores the "*" group, so every allowed
+# group repeats the private paths below.
+
+# --- AI search and answer engines -------------------------------------------
+User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+User-agent: Claude-SearchBot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Disallow: /admin/
+Disallow: /manage/
+Disallow: /verify/
+Allow: /
+
+# --- AI assistants fetching a page for a user -------------------------------
+User-agent: ChatGPT-User
+User-agent: Claude-User
+User-agent: Claude-Web
+User-agent: Perplexity-User
+User-agent: MistralAI-User
+User-agent: Amazonbot
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Disallow: /admin/
+Disallow: /manage/
+Disallow: /verify/
+Allow: /
+
+# --- AI model training: refused ---------------------------------------------
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: Meta-ExternalAgent
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Disallow: /
+
+# --- Everyone else (Googlebot, Bingbot, Applebot…) --------------------------
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Disallow: /admin/
+Disallow: /manage/
+Disallow: /verify/
 Allow: /
 
 Sitemap: https://pegasuslex.eu/sitemap-index.xml
+Sitemap: https://pegasuslex.eu/sitemap-live.xml
+
+# Summary for language models: https://pegasuslex.eu/llms.txt

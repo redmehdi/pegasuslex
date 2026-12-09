@@ -17,7 +17,9 @@
     "db:migrate": "node scripts/db.mjs migrate",
     "db:check": "node scripts/db.mjs check",
     "db:cleanup": "node scripts/db.mjs cleanup",
-    "astro": "astro"
+    "astro": "astro",
+    "editor:create": "node scripts/editor.mjs",
+    "db:seed": "node scripts/seed.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.15",
@@ -26,8 +28,8 @@
     "@fontsource-variable/noto-kufi-arabic": "^5.3.0",
     "@fontsource-variable/noto-naskh-arabic": "^5.3.0",
     "astro": "^7.4.14",
-    "mysql2": "^3.26.1",
-    "nodemailer": "^10.6.3"
+    "mysql2": "^3.26.2",
+    "nodemailer": "^10.6.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

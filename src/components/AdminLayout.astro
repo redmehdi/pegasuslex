@@ -1,0 +1,44 @@
+---
+/** Minimal layout for the editors-only dashboard (English, noindex, no ads, no tracking). */
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} · Pegasus editorial</title>
+  </head>
+  <body>
+    <header><strong>Pegasus Justice — editorial</strong> <nav><a href="/admin/">Queue</a> · <a href="/admin/news/">News</a> · <a href="/">Site</a></nav></header>
+    <main><slot /></main>
+  </body>
+</html>
+
+<style is:global>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 0; background: #f6f5f2; color: #1d1b18; }
+  header { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; padding: .8rem 1.5rem; background: #0b0b0d; color: #f3efe8; }
+  header a { color: #f3efe8; }
+  main { max-width: 72rem; margin: 0 auto; padding: 1.5rem; }
+  h1 { font-size: 1.6rem; } h2 { font-size: 1.25rem; margin-top: 2rem; border-bottom: 2px solid #c43b32; padding-bottom: .3rem; }
+  .card { background: #fff; border: 1px solid #ddd; padding: 1rem 1.25rem; margin: .75rem 0; }
+  .card dl { display: grid; grid-template-columns: 12rem 1fr; gap: .25rem 1rem; margin: .5rem 0; }
+  .card dt { font-weight: 700; } .card dd { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+  .private { background: #fff6e5; }
+  form.inline { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .5rem; }
+  input, textarea, select { font: inherit; padding: .35rem .5rem; }
+  textarea { width: 100%; min-height: 5rem; }
+  button { font: inherit; padding: .4rem .9rem; cursor: pointer; }
+  .ok { background: #2e7d32; color: #fff; border: 0; } .no { background: #b71c1c; color: #fff; border: 0; }
+  .msg { padding: .6rem 1rem; background: #e8f5e9; border-inline-start: 4px solid #2e7d32; }
+  .err { padding: .6rem 1rem; background: #ffebee; border-inline-start: 4px solid #b71c1c; }
+  .grid4 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  label { display: block; font-weight: 600; margin-top: .5rem; }
+  [dir="rtl"] { text-align: right; }
+  table { border-collapse: collapse; width: 100%; background: #fff; } td, th { border: 1px solid #ddd; padding: .4rem .6rem; text-align: start; }
+</style>

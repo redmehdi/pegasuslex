@@ -1,5 +1,5 @@
 ---
-import { ROUTES, localePath, splitPath, t, type Locale } from '../i18n';
+import { ROUTES, localePath, splitPath, t, tn, type Locale } from '../i18n';
 import type { Alternates } from '../lib/content';
 import Logo from './Logo.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
@@ -11,16 +11,18 @@ interface Props {
 const { locale, alternates } = Astro.props;
 const ui = t(locale);
 
+const nn = tn(locale).nav;
 const nav = [
-  { path: ROUTES.story, label: ui.nav.story },
-  { path: ROUTES.initiatives, label: ui.nav.initiatives },
-  { path: ROUTES.directory, label: ui.nav.directory },
-  { path: ROUTES.manifesto, label: ui.nav.manifesto },
-  { path: ROUTES.participate, label: ui.nav.participate },
+  { path: ROUTES.support, label: nn.support, match: [ROUTES.support] },
+  { path: ROUTES.redouane, label: nn.redouane, match: [ROUTES.redouane] },
+  { path: ROUTES.network, label: nn.network, match: [ROUTES.network] },
+  { path: ROUTES.news, label: nn.news, match: [ROUTES.news] },
+  { path: ROUTES.about, label: nn.about, match: [ROUTES.about, ROUTES.initiatives, ROUTES.manifesto, ROUTES.story] },
+  { path: ROUTES.contact, label: nn.contact, match: [ROUTES.contact] },
 ];
 
 const current = splitPath(Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`).path;
-const isCurrent = (path: string) => current.startsWith(path);
+const isCurrent = (match: readonly string[]) => match.some((m) => current.startsWith(m));
 ---
 
 <header class="site-header">
@@ -45,7 +47,7 @@ const isCurrent = (path: string) => current.startsWith(path);
         {
           nav.map((item) => (
             <li>
-              <a href={localePath(locale, item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>
+              <a href={localePath(locale, item.path)} aria-current={isCurrent(item.match) ? 'page' : undefined}>
                 {item.label}
               </a>
             </li>

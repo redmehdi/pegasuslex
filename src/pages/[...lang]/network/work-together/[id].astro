@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { ROUTES, allAlternates, localeFromParam, localePath, t, tn } from '../../../../i18n';
+import { formatDate } from '../../../../lib/display';
+import { opportunity } from '../../../../lib/server/network';
+
+export const prerender = false;
+const locale = localeFromParam(Astro.params.lang);
+const id = Number(Astro.params.id);
+if (!locale || !Number.isInteger(id)) return new Response(null, { status: 404 });
+let opp = null;
+try {
+  opp = await opportunity(id);
+} catch {
+  opp = null;
+}
+if (!opp) return new Response(null, { status: 404 });
+const n = tn(locale);
+const b = n.board;
+const f = t(locale).form;
+const sent = Astro.url.searchParams.get('sent') === '1';
+---
+
+<BaseLayout locale={locale} title={opp.title} description={opp.description.slice(0, 280)} alternates={allAlternates(`${ROUTES.board}${id}/`)}>
+  <article>
+    <header class="page-head">
+      <div class="wrap">
+        <p class="eyebrow"><a href={localePath(locale, ROUTES.board)}>{b.title}</a></p>
+        <p><span class={opp.status === 'open' ? 'status status--progress' : 'status status--planned'}>{b.status[opp.status as 'open']}</span></p>
+        <h1 dir="auto">{opp.title}</h1>
+      </div>
+    </header>
+    <div class="wrap body">
+      <dl class="facts">
+        <div><dt>{b.who}</dt><dd dir="auto">{opp.org_name}</dd></div>
+        <div><dt>{b.where}</dt><dd dir="auto">{opp.location}</dd></div>
+        <div><dt>{b.language}</dt><dd dir="auto">{opp.languages}</dd></div>
+        <div><dt>{b.time}</dt><dd dir="auto">{opp.time_needed}</dd></div>
+        {opp.deadline && <div><dt>{b.deadline}</dt><dd><time datetime={opp.deadline}>{formatDate(opp.deadline, locale)}</time></dd></div>}
+      </dl>
+      <section class="desc">
+        <h2>{b.what}</h2>
+        <p dir="auto" class="pre">{opp.description}</p>
+        {opp.how_respond && (<><h3>{b.howRespond}</h3><p dir="auto" class="pre">{opp.how_respond}</p></>)}
+      </section>
+
+      {opp.status === 'open' ? (
+        <section class="respond" aria-labelledby="respond">
+          <h2 id="respond">{b.respondTitle}</h2>
+          <p class="note">{b.respondNote}</p>
+          {sent && <p class="form-status is-ok" role="status">{n.flow.responseSent}</p>}
+          <form class="form" method="post" action="/api/network/respond" data-enhance data-network-error={f.networkError}>
+            <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="opportunity" value={id} />
+            <div class="hp" aria-hidden="true"><label for="r-website">{f.honeypot}</label><input id="r-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+            <div class="form-row form-row--2">
+              <div class="field"><label for="r-name">{f.name}</label><input class="input" id="r-name" name="name" required maxlength="120" autocomplete="name" /><p class="field-error" data-error-for="name" hidden></p></div>
+              <div class="field"><label for="r-email">{f.email}</label><input class="input" id="r-email" name="email" type="email" required maxlength="254" autocomplete="email" dir="ltr" /><p class="field-error" data-error-for="email" hidden></p></div>
+            </div>
+            <div class="field"><label for="r-message">{b.message}</label><textarea class="input" id="r-message" name="message" required maxlength="3000"></textarea><p class="field-error" data-error-for="message" hidden></p></div>
+            <div class="field">
+              <label class="check"><input type="checkbox" name="consent" required /><span>{n.common.consentBefore} <a href={localePath(locale, ROUTES.privacy)}>{n.common.consentLink}</a>.</span></label>
+              <p class="field-error" data-error-for="consent" hidden></p>
+            </div>
+            <p class="form-status" data-form-status role="status" aria-live="polite" tabindex="-1"></p>
+            <div><button class="btn btn--primary" type="submit" data-busy={n.common.sending}>{b.respond}</button></div>
+          </form>
+        </section>
+      ) : (
+        <p class="notice">{b.closed}</p>
+      )}
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  import '../../../../scripts/forms';
+</script>
+
+<style>
+  .page-head .eyebrow a {
+    color: inherit;
+  }
+  .body {
+    padding-block: clamp(2rem, 5vw, 3rem);
+    max-width: 52rem;
+  }
+  .facts {
+    display: grid;
+    gap: 0.75rem 2rem;
+    margin: 0 0 2rem;
+  }
+  @media (min-width: 40rem) {
+    .facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  dt {
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  dd {
+    margin: 0.1rem 0 0;
+    color: var(--pj-ivory-dim);
+  }
+  .pre {
+    white-space: pre-line;
+    color: var(--pj-ivory-dim);
+  }
+  .respond {
+    margin-top: 2.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--pj-line);
+    background: var(--pj-black-2);
+  }
+  .note {
+    color: var(--pj-ivory-mute);
+  }
+</style>

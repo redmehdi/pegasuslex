@@ -44,6 +44,13 @@ En una base de datos MySQL del alojamiento web de Pegasus Justice (Hostinger), q
 
 Algunas páginas muestran anuncios de **Google AdSense**. En esas páginas, Google (Google Ireland Limited) recibe datos técnicos de tu navegador, como tu dirección IP, y puede usar cookies según las opciones que elijas en el mensaje de consentimiento de Google. Google trata esos datos bajo su propia responsabilidad, como explican su [política de privacidad](https://policies.google.com/privacy?hl=es) y la página sobre [cómo usa Google la información de los sitios que utilizan sus servicios](https://policies.google.com/technologies/partner-sites?hl=es). Los datos que nos envías por nuestros formularios nunca se comparten con Google ni se usan para publicidad. La página de registro nunca muestra anuncios. Más detalles en la [política de cookies](/es/cookies/).
 
+## Red Pegasus (organizaciones, abogados, peticiones de ayuda)
+
+- **Qué recogemos:** los datos que decides publicar (nombre, ámbito, idiomas, servicios, requisitos, contacto público) y datos privados que solo usa el equipo editorial: nombre y correo de la persona representante, colegio y número de colegiación de un abogado, y correo de quien organiza una petición.
+- **Qué es público:** solo los campos marcados como públicos en cada formulario. Los datos privados nunca se muestran.
+- **Respuestas a peticiones:** cuando respondes a una petición, tu nombre, correo y mensaje se envían en privado a quien organiza y se guardan para poder atender posibles abusos.
+- **Cuánto tiempo:** las fichas publicadas se mantienen hasta que las retiras con tu enlace privado. Las solicitudes sin verificar se eliminan a los 30 días; las respuestas, a los 12 meses.
+
 ## Tus derechos
 
 Puedes pedirnos acceder a tus datos, corregirlos, borrarlos, limitar su uso, oponerte a él o recibirlos en un formato portable. Cada boletín incluye un enlace para darte de baja. Si crees que no hemos tratado bien tus datos, puedes reclamar ante la autoridad de protección de datos competente.

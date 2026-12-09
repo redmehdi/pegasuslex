@@ -1,0 +1,197 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { ROUTES, allAlternates, localeFromParam, localePath, tn } from '../../../i18n';
+import { formatDate, token } from '../../../lib/display';
+import { LAWYER_AREAS, LAWYER_MODES, LAWYER_OFFERS, listLawyers, splitCsv, type LawyerRow } from '../../../lib/server/network';
+
+export const prerender = false;
+const locale = localeFromParam(Astro.params.lang);
+if (!locale) return new Response(null, { status: 404 });
+const n = tn(locale);
+const L = n.lawyers;
+let lawyers: LawyerRow[] = [];
+let dbOk = true;
+try {
+  lawyers = await listLawyers();
+} catch {
+  dbOk = false;
+}
+const collator = new Intl.Collator(locale);
+const jurisdictions = [...new Set(lawyers.flatMap((l) => splitCsv(l.jurisdictions)))].sort(collator.compare);
+const languages = [...new Set(lawyers.flatMap((l) => splitCsv(l.languages)))].sort(collator.compare);
+const labels = Object.fromEntries(Array.from({ length: lawyers.length + 1 }, (_, i) => [i, L.count(i)]));
+const contactHref = (l: LawyerRow) =>
+  l.contact_method === 'email' ? `mailto:${l.contact_value}` : l.contact_method === 'phone' ? `tel:${l.contact_value.replace(/\s+/g, '')}` : l.contact_value;
+---
+
+<BaseLayout locale={locale} title={L.title} description={L.lede} alternates={allAlternates(ROUTES.lawyers)}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow"><a href={localePath(locale, ROUTES.network)}>{n.network.eyebrow}</a></p>
+      <h1>{L.title}</h1>
+      <p class="lede">{L.lede}</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap">
+      {!dbOk && <p class="notice">{n.common.unavailable}</p>}
+      {dbOk && lawyers.length === 0 && <p class="notice">{L.empty}</p>}
+      {lawyers.length > 0 && (
+        <>
+          <form class="filters" data-filter="lawyer-list" hidden aria-label={n.common.filter}>
+            <label class="field"><span>{L.jurisdiction}</span>
+              <select class="input" name="jurisdiction"><option value="">{n.common.all}</option>{jurisdictions.map((j) => <option value={token(j)}>{j}</option>)}</select>
+            </label>
+            <label class="field"><span>{L.area}</span>
+              <select class="input" name="area"><option value="">{n.common.all}</option>{LAWYER_AREAS.map((a) => <option value={a}>{L.areas[a]}</option>)}</select>
+            </label>
+            <label class="field"><span>{L.language}</span>
+              <select class="input" name="language"><option value="">{n.common.all}</option>{languages.map((l) => <option value={token(l)}>{l}</option>)}</select>
+            </label>
+            <label class="field"><span>{L.mode}</span>
+              <select class="input" name="mode"><option value="">{n.common.all}</option>{LAWYER_MODES.map((m) => <option value={m}>{L.modes[m]}</option>)}</select>
+            </label>
+            <label class="field"><span>{L.offer}</span>
+              <select class="input" name="offer"><option value="">{n.common.all}</option>{LAWYER_OFFERS.map((x) => <option value={x}>{L.offers[x]}</option>)}</select>
+            </label>
+            <button class="btn btn--ghost" type="reset">{n.common.reset}</button>
+          </form>
+          <p class="count" data-filter-count="lawyer-list" data-labels={JSON.stringify(labels)} role="status" aria-live="polite">{L.count(lawyers.length)}</p>
+          <ul id="lawyer-list" class="lawyer-list" role="list">
+            {lawyers.map((l) => (
+              <li
+                id={`lawyer-${l.id}`}
+                data-jurisdiction={splitCsv(l.jurisdictions).map(token).join('|')}
+                data-area={splitCsv(l.practice_areas).join('|')}
+                data-language={splitCsv(l.languages).map(token).join('|')}
+                data-mode={splitCsv(l.modes).join('|')}
+                data-offer={splitCsv(l.offers).join('|')}
+              >
+                <h2 dir="auto">{l.name}</h2>
+                {l.firm && <p class="firm" dir="auto">{l.firm}</p>}
+                {l.bar_verified === 1 && <p><span class="status status--progress">{n.common.verified}</span> <span class="note">{L.verifiedNote}</span></p>}
+                <ul class="offers" role="list">{splitCsv(l.offers).map((x) => <li>{L.offers[x as keyof typeof L.offers] ?? x}</li>)}</ul>
+                <dl>
+                  <div><dt>{L.jurisdiction}</dt><dd dir="auto">{l.jurisdictions}</dd></div>
+                  <div><dt>{L.area}</dt><dd>{splitCsv(l.practice_areas).map((a) => L.areas[a as keyof typeof L.areas] ?? a).join(', ')}</dd></div>
+                  <div><dt>{L.language}</dt><dd dir="auto">{l.languages}</dd></div>
+                  <div><dt>{L.mode}</dt><dd>{splitCsv(l.modes).map((m) => L.modes[m as keyof typeof L.modes] ?? m).join(', ')}</dd></div>
+                  {l.capacity && <div><dt>{L.capacity}</dt><dd dir="auto">{l.capacity}</dd></div>}
+                  <div><dt>{L.contactBy}</dt><dd><a href={contactHref(l)} dir="ltr">{l.contact_value}</a></dd></div>
+                </dl>
+                {l.availability_confirmed_at && (
+                  <p class="note">{L.confirmed} <time datetime={new Date(l.availability_confirmed_at).toISOString()}>{formatDate(new Date(l.availability_confirmed_at), locale)}</time></p>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p class="notice" data-filter-empty="lawyer-list" hidden>{n.common.noResults}</p>
+        </>
+      )}
+      <aside class="offer" aria-labelledby="offer">
+        <h2 id="offer">{L.offerTitle}</h2>
+        <p>{L.offerInvite}</p>
+        <a class="btn btn--primary" href={localePath(locale, ROUTES.joinLawyer)}>{L.offerTitle}</a>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../../../scripts/filter';
+</script>
+
+<style>
+  .page-head .eyebrow a {
+    color: inherit;
+  }
+  .filters {
+    display: grid;
+    gap: 1rem;
+    align-items: end;
+    margin-bottom: 1.25rem;
+    padding: 1.25rem;
+    border: 1px solid var(--pj-line);
+    background: var(--pj-black-2);
+  }
+  @media (min-width: 56rem) {
+    .filters {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .filters[hidden],
+  .lawyer-list > li[hidden] {
+    display: none;
+  }
+  .field span {
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .count {
+    font-weight: 700;
+    color: var(--pj-ivory-mute);
+  }
+  .lawyer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--pj-line);
+    border: 1px solid var(--pj-line);
+  }
+  @media (min-width: 56rem) {
+    .lawyer-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .lawyer-list > li {
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    background: var(--pj-black);
+  }
+  .lawyer-list h2 {
+    font-size: 1.45rem;
+    margin-bottom: 0.2rem;
+  }
+  .firm,
+  .note {
+    color: var(--pj-ivory-mute);
+    font-size: 0.92rem;
+  }
+  .offers {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .offers li {
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--pj-ember-bright);
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  dl div + div {
+    margin-top: 0.5rem;
+  }
+  dt {
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  dd {
+    margin: 0.1rem 0 0;
+    color: var(--pj-ivory-dim);
+  }
+  .offer {
+    margin-top: 2.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-inline-start: 3px solid var(--pj-ember);
+    background: var(--pj-black-2);
+    max-width: 48rem;
+  }
+  .offer p {
+    color: var(--pj-ivory-dim);
+  }
+</style>

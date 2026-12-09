@@ -1,0 +1,32 @@
+---
+import { CASES, NEWS_TYPES, type NewsItem } from '../lib/server/network';
+import { FEATURES } from '../data/network-features';
+
+interface Props {
+  item?: NewsItem;
+}
+const { item } = Astro.props;
+const langs = [['en', 'English', 'ltr'], ['fr', 'Français', 'ltr'], ['es', 'Español', 'ltr'], ['ar', 'العربية', 'rtl']] as const;
+---
+
+<div class="grid4">
+  <label>Type <select name="type" required>{NEWS_TYPES.map((t) => <option value={t} selected={item?.type === t}>{t}</option>)}</select></label>
+  <label>Territory <input name="territory" required value={item?.territory} placeholder="Barcelona, Spain" /></label>
+  <label>Source (publisher) <input name="source_name" required value={item?.source_name} /></label>
+  <label>Source URL <input name="source_url" type="url" required value={item?.source_url} /></label>
+  <label>Source publication date <input name="published_at" type="date" required value={item?.published_at} /></label>
+  <label>Organisation <select name="org_key"><option value="">—</option>{FEATURES.map((f) => <option value={f.key} selected={item?.org_key === f.key}>{f.name}</option>)}{item?.org_key?.startsWith('org:') && <option value={item.org_key} selected>{item.org_key}</option>}</select></label>
+  <label>Related case <select name="related_case"><option value="">—</option>{CASES.map((c) => <option value={c} selected={item?.related_case === c}>{c}</option>)}</select></label>
+</div>
+<h2>Translations</h2>
+<p><small>Fill in title and summary for each language you publish. Untranslated languages fall back to the original, with a notice.</small></p>
+<div class="grid4">
+  {langs.map(([l, label, dir]) => (
+    <fieldset class="card" dir={dir} lang={l}>
+      <legend>{label}</legend>
+      <label>Title <input name={`title_${l}`} value={item?.translations[l]?.title} style="width:100%" /></label>
+      <label>Summary <textarea name={`summary_${l}`}>{item?.translations[l]?.summary}</textarea></label>
+      <label>Text <textarea name={`body_${l}`}>{item?.translations[l]?.body}</textarea></label>
+    </fieldset>
+  ))}
+</div>

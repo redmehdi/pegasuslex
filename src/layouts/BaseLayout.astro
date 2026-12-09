@@ -9,6 +9,8 @@ import MissingTranslation from '../components/MissingTranslation.astro';
 import { ADSENSE, SITE, adsAllowed } from '../config/site';
 import { LOCALES, OG_LOCALE, dirOf, splitPath, t, type Locale } from '../i18n';
 import type { Alternates } from '../lib/content';
+import { LLMS_PATH, SERVER_CARD_PATH } from '../lib/agent';
+import { ldJson, pageGraph, type PageType } from '../lib/structured-data';
 
 export interface Props {
   locale: Locale;
@@ -23,6 +25,10 @@ export interface Props {
   noindex?: boolean;
   /** Title without the brand suffix (homepages). */
   bareTitle?: boolean;
+  /** schema.org type of this page for JSON-LD (default WebPage). */
+  pageType?: PageType;
+  /** Extra JSON-LD nodes for this page (e.g. a NewsArticle). */
+  jsonLd?: Record<string, unknown>[];
 }
 
 const {
@@ -33,6 +39,8 @@ const {
   ogType = 'website',
   noindex = false,
   bareTitle = false,
+  pageType = 'WebPage',
+  jsonLd = [],
 } = Astro.props;
 
 const ui = t(locale);
@@ -56,7 +64,13 @@ const missing = alternates ? LOCALES.filter((l) => !alternates[l]) : [];
 
 // AdSense: same exclusions in every language (checked on the language-neutral path).
 // No ads on noindex pages (drafts, results, newsletter, 404).
-const showAds = !noindex && adsAllowed(splitPath(path).path);
+const neutralPath = splitPath(path).path;
+const showAds = !noindex && adsAllowed(neutralPath);
+
+const isHome = neutralPath === '/';
+const structuredData = ldJson(
+  pageGraph({ locale, canonical, title: fullTitle, description: desc, type: pageType, isHome, extra: jsonLd }),
+);
 ---
 
 <!doctype html>
@@ -72,6 +86,9 @@ const showAds = !noindex && adsAllowed(splitPath(path).path);
     {xDefault && <link rel="alternate" hreflang="x-default" href={xDefault} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="describedby" href={LLMS_PATH} type="text/plain" title="llms.txt" />
+    <link rel="service-desc" href={SERVER_CARD_PATH} type="application/json" title="MCP server card" />
+    {isHome && <link rel="alternate" type="text/markdown" href={canonical} />}
     <meta name="theme-color" content="#0B0B0D" />
 
     <meta property="og:site_name" content={SITE.name} />
@@ -99,6 +116,7 @@ const showAds = !noindex && adsAllowed(splitPath(path).path);
         />
       )
     }
+    <script type="application/ld+json" set:html={structuredData} />
     <slot name="head" />
   </head>
   <body>
@@ -109,6 +127,9 @@ const showAds = !noindex && adsAllowed(splitPath(path).path);
       <slot />
     </main>
     <Footer locale={locale} />
+    <script>
+      import '../scripts/webmcp';
+    </script>
   </body>
 </html>
 

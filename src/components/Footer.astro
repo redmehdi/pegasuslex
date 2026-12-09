@@ -1,5 +1,6 @@
 ---
-import { ROUTES, localePath, t, type Locale } from '../i18n';
+import ContactEmail from './ContactEmail.astro';
+import { ROUTES, localePath, t, tn, type Locale } from '../i18n';
 import Logo from './Logo.astro';
 import NewsletterForm from './NewsletterForm.astro';
 
@@ -9,10 +10,14 @@ interface Props {
 const { locale } = Astro.props;
 const ui = t(locale);
 const year = new Date().getFullYear();
+const nn = tn(locale).nav;
 const links = [
-  { path: ROUTES.story, label: ui.nav.story },
-  { path: ROUTES.initiatives, label: ui.nav.initiatives },
-  { path: ROUTES.directory, label: ui.nav.directory },
+  { path: ROUTES.support, label: nn.support },
+  { path: ROUTES.redouane, label: nn.redouane },
+  { path: ROUTES.network, label: nn.network },
+  { path: ROUTES.news, label: nn.news },
+  { path: ROUTES.about, label: nn.about },
+  { path: ROUTES.contact, label: nn.contact },
   { path: ROUTES.manifesto, label: ui.nav.manifesto },
   { path: ROUTES.participate, label: ui.nav.participate },
   { path: ROUTES.privacy, label: ui.nav.privacy },
@@ -27,6 +32,7 @@ const links = [
     <div>
       <p class="brand"><Logo /> <span dir="ltr" lang="en">Pegasus Justice</span></p>
       <p class="tag">{ui.footer.tagline}</p>
+      <p class="mail"><ContactEmail /></p>
     </div>
     <nav aria-label={ui.a11y.footerNav}>
       <ul>
@@ -70,6 +76,12 @@ const links = [
   }
   .tag {
     max-width: 40ch;
+  }
+  .mail {
+    margin-top: 0.75rem;
+  }
+  .mail:empty {
+    display: none;
   }
   ul {
     list-style: none;
